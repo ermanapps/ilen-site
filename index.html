@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İlen Games</title>
+<meta name="description" content="İlen Games: bağımsız mobil oyun stüdyosu. Cargo Empire, kendi lojistik imparatorluğunu kurduğun bir yönetim oyunu.">
+<meta property="og:title" content="İlen Games · Cargo Empire">
+<meta property="og:description" content="Kendi lojistik imparatorluğunu kur. Kamyonlar, gemiler, trenler ve uçaklar.">
+<meta property="og:image" content="img/cargo-empire.jpg">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#0b1520;--panel:#122232;--fg:#e8f1f8;--muted:#9fb4c6;--acc:#ffb627;--line:#22394d}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#18324a 0%,var(--bg) 60%);background-color:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+header img{height:44px;width:auto}
+.lang{display:flex;gap:4px}
+.lang button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--fg);border-color:var(--acc)}
+.hero{padding:40px 0 24px;text-align:center}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0 0 12px}
+.hero p{color:var(--muted);max-width:560px;margin:0 auto}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:24px 0}
+.game>img{display:block;width:100%;height:auto}
+.gbody{padding:20px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
+.gbody .ic{width:72px;height:72px;border-radius:16px}
+.gbody h2{margin:0 0 4px;font-size:24px}
+.gbody p{margin:0;color:var(--muted)}
+.badge{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:10px;background:var(--acc);color:#1a1200;font-weight:700;font-size:14px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 20px 20px}
+.shots img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:24px 0 40px}
+.links a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--fg)}
+.links small{display:block;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:13px}
+[data-l]{display:none!important}
+html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!important}
+.links small[data-l]{display:none!important}
+html[lang="tr"] .links small[data-l="tr"],html[lang="en"] .links small[data-l="en"]{display:block!important}
+@media (max-width:520px){.shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 12px 12px}.gbody{padding:16px;grid-template-columns:56px minmax(0,1fr)}.gbody .ic{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/ilen-logo-white.png" alt="İlen Games">
+    <div class="lang"><button data-set="tr">TR</button><button data-set="en">EN</button></div>
+  </header>
+
+  <section class="hero">
+    <h1 data-l="tr">Oynaması keyifli, bırakması zor oyunlar.</h1>
+    <h1 data-l="en">Games that are fun to play and hard to put down.</h1>
+    <p data-l="tr">İlen Games, İstanbul'da kurulan bağımsız bir mobil oyun stüdyosu.</p>
+    <p data-l="en">İlen Games is an independent mobile game studio from Istanbul.</p>
+  </section>
+
+  <article class="game">
+    <img src="img/cargo-empire.jpg" alt="Cargo Empire" width="1024" height="500">
+    <div class="gbody">
+      <img class="ic" src="img/cargo-empire-icon.png" alt="" width="256" height="256">
+      <div>
+        <h2>Cargo Empire</h2>
+        <p data-l="tr">Tek bir kamyonla başla, kendi lojistik imparatorluğunu kur. Teklifleri seç, filonu büyüt, şoförlerini yönet; gemiler, trenler ve uçaklarla dünyaya açıl. 8 dilde.</p>
+        <p data-l="en">Start with a single truck and build your own logistics empire. Pick the best jobs, grow your fleet, manage your drivers, then go global with ships, trains and planes. In 8 languages.</p>
+        <span class="badge" data-l="tr">Yakında Google Play'de</span>
+        <span class="badge" data-l="en">Coming soon to Google Play</span>
+      </div>
+    </div>
+    <div class="shots">
+      <img src="img/shot-1.jpg" alt="" loading="lazy">
+      <img src="img/shot-2.jpg" alt="" loading="lazy">
+      <img src="img/shot-3.jpg" alt="" loading="lazy">
+    </div>
+  </article>
+
+  <nav class="links">
+    <a href="privacy/"><span data-l="tr">Gizlilik politikası</span><span data-l="en">Privacy policy</span><small data-l="tr">Cargo Empire · 8 dil</small><small data-l="en">Cargo Empire · 8 languages</small></a>
+    <a href="mailto:ilengames.dev@gmail.com"><span data-l="tr">Destek ve iletişim</span><span data-l="en">Support and contact</span><small>ilengames.dev@gmail.com</small></a>
+  </nav>
+
+  <footer>© 2026 İlen Games</footer>
+</div>
+<script>
+(function(){
+  var saved; try { saved = localStorage.getItem('ilen-site-lang'); } catch (e) {}
+  var l = saved || ((navigator.language || 'en').slice(0, 2) === 'tr' ? 'tr' : 'en');
+  function set(x){ document.documentElement.lang = x; document.querySelectorAll('[data-set]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === x); }); try { localStorage.setItem('ilen-site-lang', x); } catch (e) {} }
+  document.querySelectorAll('[data-set]').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.set); }); });
+  set(l);
+})();
+</script>
+</body>
+</html>
