@@ -215,6 +215,55 @@ footer a:hover{color:var(--fg)}
 .ticker .move span{padding:0 28px;font:700 18px var(--head);letter-spacing:.04em;text-transform:uppercase;color:#f3d9b0}
 .ticker .move span::before{content:"●";color:var(--acc);margin-right:14px;font-size:10px;vertical-align:middle}
 @keyframes tick{to{transform:translateX(-50%)}}
+
+/* WORLD */
+.world{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);background:#0d2236}
+.world .wcanvas{position:relative}
+.world img{width:100%;height:auto;display:block}
+.world svg{position:absolute;inset:0;width:100%;height:100%}
+.world::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 55% 35%,transparent 50%,rgba(6,14,24,.6)),linear-gradient(180deg,rgba(255,255,255,.04),transparent 30%)}
+.route{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:6 6;animation:flow 1.4s linear infinite}
+.routeg{fill:none;stroke-width:6;stroke-linecap:round;opacity:.28;filter:url(#wglow)}
+.world{background:#09141f}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.pin{fill:#fff;stroke:#0b1520;stroke-width:1.5}
+.pulse{fill:none;stroke:#ffb627;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pin 2.4s ease-out infinite}
+@keyframes pin{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.4)}}
+.wl{font:700 11px var(--font);fill:#fff;paint-order:stroke;stroke:rgba(6,14,24,.85);stroke-width:3px;stroke-linejoin:round}
+.wl.hq{font:800 13px var(--head);fill:var(--acc);letter-spacing:.04em}
+.whint{display:none;text-align:center;margin-top:12px;color:var(--dim);font-size:13px;font-weight:600;letter-spacing:.04em}
+@media (max-width:700px){.whint{display:block}}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:20px;color:var(--muted);font-weight:600;font-size:15px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:8px;vertical-align:middle}
+.wstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.wstats div{text-align:center;padding:18px 10px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.wstats b{display:block;font:800 clamp(30px,4vw,42px)/1 var(--head);color:var(--fg)}
+.wstats span{color:var(--muted);font-size:14px;font-weight:600}
+@media (max-width:700px){.wstats{grid-template-columns:repeat(2,minmax(0,1fr))}.world{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.world::-webkit-scrollbar{display:none}.world .wcanvas{width:900px}.world::after{display:none}.wl{font-size:12px}.wl.hq{font-size:14px}}
+/* FLEET */
+.fleet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.veh{position:relative;padding:18px 16px 16px;border-radius:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.veh:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,182,39,.45),0 20px 40px -20px rgba(0,0,0,.6)}
+.veh .art{position:relative;height:84px;display:grid;place-items:center;margin:22px 0 12px}
+.veh .art::before{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,182,39,.28),transparent);filter:blur(2px)}
+.veh .art img{position:relative;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.veh .art img{max-height:84px;width:auto;max-width:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.veh:hover .art img{transform:translateX(10px)}
+.veh .lv{position:absolute;top:12px;right:12px;font:800 13px var(--head);letter-spacing:.06em;color:var(--acc);background:rgba(255,182,39,.12);padding:3px 8px;border-radius:8px}
+.veh .md{font:700 11px var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.veh h3{font-size:22px;margin:4px 0 6px}
+.veh p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.veh b{color:var(--fg)}
+@media (max-width:900px){.fleet{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(250px,72vw);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:none}.fleet::-webkit-scrollbar{display:none}.veh{scroll-snap-align:center}}
+
+/* SİNEMATİK DOKUNUŞLAR */
+body::before{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.hero h1 span{background-size:200% 100%;background-image:linear-gradient(100deg,#ffe08a 0%,var(--acc) 30%,#fff6d6 45%,var(--acc) 60%,var(--acc2) 100%);animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.scene svg{will-change:transform}
+.sec-head h2{text-shadow:0 10px 40px rgba(0,0,0,.5)}
+.alt::before{content:"";position:absolute;left:50%;top:0;width:min(900px,90vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,182,39,.45),transparent)}
 /* reveal */
 .rv{opacity:0;translate:0 28px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;translate:0 0}
@@ -257,7 +306,8 @@ footer a:hover{color:var(--fg)}
     <ul>
       <li><a href="#fragman"><span data-l="tr">Fragman</span><span data-l="en">Trailer</span></a></li>
       <li><a href="#ozellikler"><span data-l="tr">Oyun</span><span data-l="en">Game</span></a></li>
-            <li><a href="#galeri"><span data-l="tr">Galeri</span><span data-l="en">Gallery</span></a></li>
+            <li><a href="#dunya"><span data-l="tr">Dünya</span><span data-l="en">World</span></a></li>
+      <li><a href="#galeri"><span data-l="tr">Galeri</span><span data-l="en">Gallery</span></a></li>
       <li><a href="#studyo"><span data-l="tr">Stüdyo</span><span data-l="en">Studio</span></a></li>
     </ul>
     <div class="lang" role="group" aria-label="Language"><button data-set="tr">TR</button><button data-set="en">EN</button></div>
@@ -295,7 +345,7 @@ footer a:hover{color:var(--fg)}
       <g id="stars"></g>
       <circle cx="1060" cy="560" r="190" fill="url(#sun)"/>
       <!-- plane -->
-      <g class="fly"><g transform="translate(0 150)">
+      <g class="fly"><g transform="translate(96 150) scale(-1 1)">
         <path d="M0 0l44 -2 14 -10h8l-6 11 22 -1 6 -6h5l-2 8 2 8h-5l-6 -6 -22 -1 6 11h-8l-14 -10z" fill="#c9d6e3"/>
         <circle class="blink" cx="66" cy="-11" r="2.4" fill="#ff5a5a"/>
         <circle class="blink" cx="20" cy="1" r="2" fill="#7dffb1" style="animation-delay:-.5s"/>
@@ -440,6 +490,56 @@ footer a:hover{color:var(--fg)}
           <li><span data-l="tr">Kendi logonu ve renklerini tasarla</span><span data-l="en">Design your own logo and colors</span></li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WORLD -->
+<section class="sec alt" id="dunya">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv"><span data-l="tr">Küresel ağ</span><span data-l="en">Global network</span></div>
+      <h2 class="rv d1"><span data-l="tr">İstanbul'dan dünyaya</span><span data-l="en">From Istanbul to the world</span></h2>
+      <p class="lead rv d2"><span data-l="tr">Rotterdam'a tır, Şanghay'a gemi, Almatı'ya blok tren, Tokyo'ya kargo uçağı. Haritayı kendi rotalarınla ör.</span><span data-l="en">Trucks to Rotterdam, ships to Shanghai, block trains to Almaty, cargo planes to Tokyo. Weave the map with your own routes.</span></p>
+    </div>
+    <div class="world rv">
+      <div class="wcanvas" id="wcanvas"><img src="img/world.jpg" alt="" width="1600" height="690" loading="lazy">
+      <svg id="wmap" viewBox="0 0 943.4 407.5" aria-hidden="true"></svg></div>
+    </div>
+    <div class="whint"><span data-l="tr">← Haritayı kaydır →</span><span data-l="en">← Swipe the map →</span></div>
+    <div class="legend rv d1">
+      <span><i style="background:#ffb627"></i><span data-l="tr">Karayolu</span><span data-l="en">Road</span></span>
+      <span><i style="background:#8ecbff"></i><span data-l="tr">Deniz</span><span data-l="en">Sea</span></span>
+      <span><i style="background:#3ddc97"></i><span data-l="tr">Demiryolu</span><span data-l="en">Rail</span></span>
+      <span><i style="background:#e7b8ff"></i><span data-l="tr">Hava</span><span data-l="en">Air</span></span>
+    </div>
+    <div class="wstats">
+      <div class="rv"><b data-count="26">0</b><span data-l="tr">liman</span><span data-l="en">ports</span></div>
+      <div class="rv d1"><b data-count="20">0</b><span data-l="tr">havalimanı</span><span data-l="en">airports</span></div>
+      <div class="rv d2"><b data-count="14">0</b><span data-l="tr">tren istasyonu</span><span data-l="en">rail stations</span></div>
+      <div class="rv d3"><b data-count="33">0</b><span data-l="tr">yurt dışı şehir</span><span data-l="en">cities abroad</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section class="sec" id="filo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv"><span data-l="tr">Filo</span><span data-l="en">Fleet</span></div>
+      <h2 class="rv d1"><span data-l="tr">Panelvandan mega gemiye</span><span data-l="en">From a van to a mega ship</span></h2>
+      <p class="lead rv d2"><span data-l="tr">Her seviye yeni bir araç ve yeni bir pazar açar. İşte imparatorluğunun yol haritası.</span><span data-l="en">Every level unlocks a new vehicle and a new market. Here's the roadmap of your empire.</span></p>
+    </div>
+    <div class="fleet">
+      <div class="veh rv"><span class="lv"><span data-l="tr">Sv</span><span data-l="en">LV</span> 1</span><div class="art"><img src="img/fleet/van.svg" alt="" loading="lazy"></div><div class="md"><span data-l="tr">Karayolu</span><span data-l="en">Road</span></div><h3><span data-l="tr">Panelvan</span><span data-l="en">Van</span></h3><p><span data-l="tr"><b>1,5 ton</b> · şehir içi kurye işleri. Her şey burada başlar.</span><span data-l="en"><b>1.5 tons</b> · city courier jobs. This is where it all begins.</span></p></div>
+      <div class="veh rv d1"><span class="lv"><span data-l="tr">Sv</span><span data-l="en">LV</span> 1</span><div class="art"><img src="img/fleet/truck.svg" alt="" loading="lazy"></div><div class="md"><span data-l="tr">Karayolu</span><span data-l="en">Road</span></div><h3><span data-l="tr">Kamyon</span><span data-l="en">Truck</span></h3><p><span data-l="tr"><b>10 ton</b> · orta tonajlı işlerin bel kemiği.</span><span data-l="en"><b>10 tons</b> · the backbone of mid-weight hauling.</span></p></div>
+      <div class="veh rv d2"><span class="lv"><span data-l="tr">Sv</span><span data-l="en">LV</span> 3</span><div class="art"><img src="img/fleet/tir.svg" alt="" loading="lazy"></div><div class="md"><span data-l="tr">Karayolu · uluslararası</span><span data-l="en">Road · international</span></div><h3><span data-l="tr">Tır</span><span data-l="en">Semi-truck</span></h3><p><span data-l="tr"><b>24 ton</b> · sınırları aşan uzun yol.</span><span data-l="en"><b>24 tons</b> · long haul across borders.</span></p></div>
+      <div class="veh rv d3"><span class="lv"><span data-l="tr">Sv</span><span data-l="en">LV</span> 5</span><div class="art"><img src="img/fleet/frigo.svg" alt="" loading="lazy"></div><div class="md"><span data-l="tr">Soğuk zincir</span><span data-l="en">Cold chain</span></div><h3><span data-l="tr">Frigorifik Tır</span><span data-l="en">Reefer Truck</span></h3><p><span data-l="tr"><b>22 ton</b> · taze ürün, dondurulmuş gıda, ilaç.</span><span data-l="en"><b>22 tons</b> · fresh produce, frozen food, medicine.</span></p></div>
+      <div class="veh rv"><span class="lv"><span data-l="tr">Sv</span><span data-l="en">LV</span> 7</span><div class="art"><img src="img/fleet/car.svg" alt="" loading="lazy"></div><div class="md"><span data-l="tr">Otomotiv</span><span data-l="en">Automotive</span></div><h3><span data-l="tr">Oto Taşıyıcı</span><span data-l="en">Car Carrier</span></h3><p><span data-l="tr"><b>8 araç</b> · fabrikadan bayiye sıfır otomobil.</span><span data-l="en"><b>8 cars</b> · brand-new cars from factory to dealer.</span></p></div>
+      <div class="veh rv d1"><span class="lv"><span data-l="tr">Sv</span><span data-l="en">LV</span> 8+</span><div class="art"><img src="img/fleet/ship.svg" alt="" loading="lazy"></div><div class="md"><span data-l="tr">Deniz</span><span data-l="en">Sea</span></div><h3><span data-l="tr">Konteyner Gemisi</span><span data-l="en">Container Ship</span></h3><p><span data-l="tr"><b>16.000 TEU'ya kadar</b> · okyanus aşırı hatlar.</span><span data-l="en"><b>Up to 16,000 TEU</b> · ocean-crossing lines.</span></p></div>
+      <div class="veh rv d2"><span class="lv"><span data-l="tr">Sv</span><span data-l="en">LV</span> 9+</span><div class="art"><img src="img/fleet/train.svg" alt="" loading="lazy"></div><div class="md"><span data-l="tr">Demiryolu</span><span data-l="en">Rail</span></div><h3><span data-l="tr">Blok Tren</span><span data-l="en">Block Train</span></h3><p><span data-l="tr"><b>100 TEU'ya kadar</b> · Orta Koridor'dan Çin'e.</span><span data-l="en"><b>Up to 100 TEU</b> · the Middle Corridor to China.</span></p></div>
+      <div class="veh rv d3"><span class="lv"><span data-l="tr">Sv</span><span data-l="en">LV</span> 10+</span><div class="art"><img src="img/fleet/plane.svg" alt="" loading="lazy"></div><div class="md"><span data-l="tr">Hava</span><span data-l="en">Air</span></div><h3><span data-l="tr">Kargo Uçağı</span><span data-l="en">Cargo Plane</span></h3><p><span data-l="tr"><b>100 tona kadar</b> · kıtalar arası saatler içinde.</span><span data-l="en"><b>Up to 100 tons</b> · intercontinental in hours.</span></p></div>
     </div>
   </div>
 </section>
@@ -606,6 +706,46 @@ footer a:hover{color:var(--fg)}
     en:['Fuel price hike incoming: those who stock up win','Gridlock in the Suez Canal, transit fees doubled','Snowstorm in the east: 30% bonus with winter gear','Rival haulier goes bust, trucks for sale at half price','Drivers want a raise','Holiday rush: 50% bonus on food loads','20 km truck queue at the border','The Winter Festival has begun: gift loads and Snow White paint','Sector of the week: cold chain']};
   function setNews(){ var t = document.getElementById('tick'), h = NEWS[lang].map(function(x){ return '<span>' + x + '</span>'; }).join(''); t.innerHTML = h + h; }
   window.__siteReady = true; setVid(); setNews();
+
+  // dünya ağı: İstanbul merkezli hareketli rotalar
+  (function(){
+    var svg = document.getElementById('wmap'); if (!svg) return;
+    var C = {IST:[527.1,117,'İstanbul','Istanbul'], RTM:[443.3,76.3,'Rotterdam','Rotterdam'], NYC:[180.7,118.4,'New York','New York'], LAX:[32.1,143.9,'Los Angeles','Los Angeles'], SSZ:[274,358,'Santos','Santos'], CPT:[491.6,394.8,'Cape Town','Cape Town'], DXB:[614.7,176.3,'Dubai','Dubai'], BOM:[674.6,198.7,'Mumbai','Mumbai'], SIN:[778.6,264.4,'Singapur','Singapore'], SHA:[839.1,154,'Şanghay','Shanghai'], TYO:[899.6,137,'Tokyo','Tokyo'], MOW:[556.1,62.2,'Moskova','Moscow'], ALA:[688.2,108.6,'Almatı','Almaty'], PEK:[821,121,'Pekin','Beijing'], LON:[429.3,78,'Londra','London']};
+    // kıyı ve kanal ara noktaları (boylam, enlem) → oyunun okyanus haritası izdüşümü
+    var KX = Math.cos(25 * Math.PI / 180), SC = Math.min(943.36 / (275 * KX), 460.17 / 111) * .98, OX = (943.36 - 275 * KX * SC) / 2, OY = (460.17 - 111 * SC) / 2;
+    var P = function(lon, lat){ return [OX + (lon + 125) * KX * SC, OY + (66 - lat) * SC]; };
+    var AEG = [25.2,37.4], MED = [[18,36.4],[5,38.6]], GIB = [-7,36.2], SUEZ = [[31.2,33.6],[32.6,29.6],[36.5,23],[43.3,12.7],[51,12.5]];
+    var SEA = {
+      NYC:[AEG].concat(MED,[GIB,[-30,38]]),
+      SSZ:[AEG].concat(MED,[GIB,[-24,26],[-30,6],[-30,-14]]),
+      CPT:[AEG].concat(MED,[GIB,[-24,26],[-27,8],[-10,-8],[2,-24],[12,-34]]),
+      BOM:[AEG].concat(SUEZ,[[64,16]]),
+      SIN:[AEG].concat(SUEZ,[[68,10],[80.5,5.2],[95,6]]),
+      SHA:[AEG].concat(SUEZ,[[68,10],[80.5,5.2],[95,6],[104.5,2.5],[110,10],[118,21],[123,27]])
+    };
+    var smooth = function(pts){ var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+      for (var i = 0; i < pts.length - 1; i++) { var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1); }
+      return d; };
+    var R = [['IST','RTM','#ffb627',.12],['IST','LON','#ffb627',.2],['IST','MOW','#ffb627',-.2],['IST','ALA','#3ddc97',-.15],['ALA','PEK','#3ddc97',-.12],['IST','DXB','#ffb627',.15],
+      ['IST','NYC','#8ecbff'],['IST','SSZ','#8ecbff'],['IST','CPT','#8ecbff'],['IST','BOM','#8ecbff'],['IST','SIN','#8ecbff'],['IST','SHA','#8ecbff'],
+      ['IST','TYO','#e7b8ff',-.22],['IST','LAX','#e7b8ff',-.25]];
+    var h = '<defs><filter id="wglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter><radialGradient id="whq"><stop offset="0" stop-color="#ffb627" stop-opacity=".55"/><stop offset="1" stop-color="#ffb627" stop-opacity="0"/></radialGradient></defs><circle cx="527.1" cy="117" r="70" fill="url(#whq)"/>';
+    R.forEach(function(r, i){ var a = C[r[0]], b = C[r[1]], d;
+      if (SEA[r[1]] && r[2] === '#8ecbff') d = smooth([[a[0], a[1]]].concat(SEA[r[1]].map(function(q){ return P(q[0], q[1]); }), [[b[0], b[1]]]));
+      else { var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], k = r[3], cx = mx - dy * k, cy = my - Math.abs(dx) * Math.abs(k) - 6;
+        d = 'M' + a[0] + ' ' + a[1] + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + b[0] + ' ' + b[1]; }
+      h += '<path class="routeg" d="' + d + '" stroke="' + r[2] + '"/>';
+      h += '<path id="wr' + i + '" class="route" d="' + d + '" stroke="' + r[2] + '" style="animation-delay:-' + (i * .3) + 's"/>';
+      h += '<circle r="3.4" fill="#fff" stroke="' + r[2] + '" stroke-width="2"><animateMotion dur="' + (SEA[r[1]] ? 9 + (i % 4) : 4 + (i % 5)) + 's" repeatCount="indefinite" begin="-' + (i * .7) + 's"><mpath href="#wr' + i + '"/></animateMotion></circle>'; });
+    Object.keys(C).forEach(function(k, i){ var c = C[k], hq = k === 'IST';
+      h += '<circle class="pulse" cx="' + c[0] + '" cy="' + c[1] + '" r="' + (hq ? 9 : 6) + '" style="animation-delay:-' + (i * .37) + 's"/>';
+      h += '<circle class="pin" cx="' + c[0] + '" cy="' + c[1] + '" r="' + (hq ? 4.5 : 3) + '"' + (hq ? ' style="fill:#ffb627"' : '') + '/>';
+      var below = ['IST','LON','SIN','SSZ','SHA','BOM'].indexOf(k) >= 0, ty = c[1] + (below ? 17 : -9), tx = k === 'LAX' ? c[0] + 34 : k === 'TYO' ? c[0] + 4 : k === 'PEK' ? c[0] - 10 : k === 'SHA' ? c[0] + 10 : k === 'RTM' ? c[0] + 6 : k === 'LON' ? c[0] - 14 : c[0];
+      h += '<text class="wl' + (hq ? ' hq' : '') + '" x="' + tx + '" y="' + ty + '" text-anchor="middle"><tspan data-l="tr">' + c[2] + '</tspan><tspan data-l="en">' + c[3] + '</tspan></text>'; });
+    svg.innerHTML = h;
+    var wd = document.querySelector('.world'); if (wd && wd.scrollWidth > wd.clientWidth) wd.scrollLeft = 527.1 / 943.4 * wd.scrollWidth - wd.clientWidth / 2;
+  })();
   // menü arka planı
   var nav = document.getElementById('nav');
   function onScroll(){ nav.classList.toggle('solid', scrollY > 30); }
@@ -619,6 +759,10 @@ footer a:hover{color:var(--fg)}
     document.querySelectorAll('.rv').forEach(function(r){ io.observe(r); });
   } else document.querySelectorAll('.rv').forEach(function(r){ r.classList.add('in'); r.querySelectorAll('[data-count]').forEach(count); });
 
+
+  // paralaks: açılış sahnesi kaydırırken derinlik kazanır
+  var scn = document.querySelector('.scene svg'), phs = document.querySelector('.phones');
+  if (scn && !reduce) addEventListener('scroll', function(){ var y = scrollY; if (y > innerHeight * 1.2) return; scn.style.transform = 'translateY(' + (y * .35).toFixed(1) + 'px) scale(' + (1 + y / 6000).toFixed(4) + ')'; if (phs) phs.style.transform = 'translateY(' + (-y * .12).toFixed(1) + 'px)'; }, {passive: true});
   // galeri
   var tr = document.getElementById('track');
   function step(d){ var w = tr.querySelector('img').getBoundingClientRect().width + 18; tr.scrollBy({left: d * w, behavior: reduce ? 'auto' : 'smooth'}); }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 300 100" aria-hidden="true"><defs><linearGradient id="fp13" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6ecf1"/><stop offset="1" stop-color="#b8c4ce"/></linearGradient></defs>
+    <ellipse cx="150" cy="86" rx="120" ry="3.5" fill="rgba(0,0,0,.3)"/>
+    <path d="M20 40L2 6H16L50 40Z" fill="#0f1d2b"/>
+    <path d="M20 40H260Q290 42 294 57Q290 72 260 72H40Q22 72 14 52Z" fill="url(#fp13)"/>
+    <path d="M30 66H270" stroke="#0f1d2b" stroke-width="4"/>
+    <path d="M264 44L278 46L282 52H264Z" fill="#2c4a66"/>
+    <path d="M121.8 52L174 52L139.2 72H104.39999999999999Z" fill="#c7d1da"/>
+    <rect x="127.6" y="74" width="34" height="12" rx="6" fill="#9aa6b2"/><rect x="157.6" y="76" width="5" height="8" rx="2" fill="#2a3138"/>
+    <svg x="6" y="10" width="22" height="22" viewBox="0 0 40 40"><path d="M20 2L36 8V20C36 30 28 36 20 39C12 36 4 30 4 20V8Z" fill="#0f1d2b"/><path d="M20 2L36 8V20C36 30 28 36 20 39C12 36 4 30 4 20V8Z" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6"/><g fill="#ffb627" stroke="#ffb627" stroke-width="0.6"><path d="M8 13h15v12H8z"/><path d="M23 16h5.5l3.5 4.5V25h-9z"/><circle cx="12.5" cy="27" r="2.8"/><circle cx="27.5" cy="27" r="2.8"/></g></svg>
+    <path d="M87 72V90M240 72V90" stroke="#4d5863" stroke-width="2.5"/>
+    <circle cx="87" cy="92" r="4" fill="#15191d"/><circle cx="240" cy="92" r="4" fill="#15191d"/></svg>
