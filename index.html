@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İlen Games · Cargo Empire</title>
-<meta name="description" content="İlen Games: İstanbul'dan bağımsız mobil oyun stüdyosu. Cargo Empire ile tek kamyondan dünya çapında bir lojistik imparatorluğu kur.">
+<meta name="description" content="İlen Games: İstanbul'dan bağımsız mobil oyun stüdyosu. Cargo Empire ile tek bir panelvandan dünya çapında bir lojistik imparatorluğu kur.">
 <meta name="theme-color" content="#0b1520">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ilengames.com/">
 <meta property="og:title" content="Cargo Empire · İlen Games">
-<meta property="og:description" content="Tek kamyonla başla, kıtaları birbirine bağla. Kamyonlar, gemiler, trenler ve uçaklarla kendi lojistik imparatorluğunu kur.">
+<meta property="og:description" content="Tek bir panelvanla başla, kıtaları birbirine bağla. Kamyonlar, gemiler, trenler ve uçaklarla kendi lojistik imparatorluğunu kur.">
 <meta property="og:image" content="https://ilengames.com/img/cargo-empire.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
@@ -59,8 +59,8 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 /* NAV */
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
 .nav.solid{background:rgba(11,21,32,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
-.nav .logo img{height:36px;width:auto}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:80px}
+.nav .logo img{height:52px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{display:block;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px}
 .nav ul a:hover{color:var(--fg);background:rgba(255,255,255,.06)}
@@ -75,6 +75,9 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .scene svg{width:100%;height:100%;display:block}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,21,32,.92) 0%,rgba(11,21,32,.55) 45%,rgba(11,21,32,.1) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;width:100%}
+.presents{display:flex;align-items:center;gap:14px;color:var(--acc);font:700 15px var(--font);letter-spacing:.22em;text-transform:uppercase}
+.presents img{height:64px;width:auto;filter:drop-shadow(0 4px 16px rgba(0,0,0,.6))}
+@media (max-width:900px){.presents{justify-content:center}}
 .hero h1{font-family:var(--logo);font-weight:400;font-size:clamp(58px,10vw,118px);line-height:.92;margin:14px 0 20px;letter-spacing:.01em;text-transform:none;text-shadow:0 6px 30px rgba(0,0,0,.45)}
 .hero h1 span{display:block;background:linear-gradient(180deg,#ffe08a,var(--acc) 55%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{color:#c9d8e5}
@@ -167,7 +170,7 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 /* STUDIO + CTA */
 .studio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:stretch}
 .studio .about{padding:36px;border-radius:var(--r);background:radial-gradient(120% 120% at 0% 0%,#1d3b57 0%,var(--panel) 60%);box-shadow:inset 0 0 0 1px var(--line)}
-.studio .about img{height:60px;width:auto;margin-bottom:20px}
+.studio .about img{height:86px;width:auto;margin-bottom:20px}
 .studio .about p{color:var(--muted);margin:0 0 12px}
 .contact{display:grid;gap:12px}
 .contact a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:box-shadow .2s,transform .2s}
@@ -189,8 +192,29 @@ footer{border-top:1px solid var(--line);margin-top:clamp(72px,10vw,110px);paddin
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:18px}
 footer a{color:var(--muted);text-decoration:none}
+.fbrand{display:flex;align-items:center;gap:16px}.fbrand img{height:48px;width:auto}
 footer a:hover{color:var(--fg)}
 
+
+/* TRAILER */
+.trailer{padding:clamp(64px,9vw,110px) 0 0}
+.player{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.player video{width:100%;height:100%;display:block;object-fit:cover}
+.player .play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+.player .play>span{width:clamp(72px,10vw,104px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffd15c,var(--acc2));box-shadow:0 0 0 10px rgba(255,182,39,.18),0 20px 50px -10px rgba(255,140,0,.7);animation:pulse 2.2s ease-in-out infinite;transition:transform .2s}
+.player .play:hover>span{transform:scale(1.08)}
+.player .play svg{width:38%;height:38%;margin-left:8%;fill:#2a1800}
+.player .play em{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:700 14px var(--font);letter-spacing:.18em;text-transform:uppercase;color:#fff;font-style:normal;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.player.on .play{display:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 10px rgba(255,182,39,.18),0 20px 50px -10px rgba(255,140,0,.7)}50%{box-shadow:0 0 0 22px rgba(255,182,39,.05),0 20px 50px -10px rgba(255,140,0,.7)}}
+/* TICKER */
+.ticker{margin-top:clamp(56px,8vw,90px);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;background:linear-gradient(90deg,#3a1414,#1a0f14 30%,#122232);border-block:1px solid rgba(255,107,107,.35);overflow:hidden}
+.ticker b{position:relative;z-index:1;padding:14px 18px;background:#e8443a;color:#fff;font:800 18px var(--head);letter-spacing:.12em;text-transform:uppercase;box-shadow:10px 0 24px rgba(0,0,0,.4)}
+.ticker .rail{overflow:hidden;white-space:nowrap}
+.ticker .move{display:inline-flex;gap:0;animation:tick 48s linear infinite}
+.ticker .move span{padding:0 28px;font:700 18px var(--head);letter-spacing:.04em;text-transform:uppercase;color:#f3d9b0}
+.ticker .move span::before{content:"●";color:var(--acc);margin-right:14px;font-size:10px;vertical-align:middle}
+@keyframes tick{to{transform:translateX(-50%)}}
 /* reveal */
 .rv{opacity:0;translate:0 28px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;translate:0 0}
@@ -231,9 +255,9 @@ footer a:hover{color:var(--fg)}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="İlen Games"><img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"></a>
     <ul>
-      <li><a href="#oyun"><span data-l="tr">Oyun</span><span data-l="en">Game</span></a></li>
-      <li><a href="#ozellikler"><span data-l="tr">Özellikler</span><span data-l="en">Features</span></a></li>
-      <li><a href="#galeri"><span data-l="tr">Galeri</span><span data-l="en">Gallery</span></a></li>
+      <li><a href="#fragman"><span data-l="tr">Fragman</span><span data-l="en">Trailer</span></a></li>
+      <li><a href="#ozellikler"><span data-l="tr">Oyun</span><span data-l="en">Game</span></a></li>
+            <li><a href="#galeri"><span data-l="tr">Galeri</span><span data-l="en">Gallery</span></a></li>
       <li><a href="#studyo"><span data-l="tr">Stüdyo</span><span data-l="en">Studio</span></a></li>
     </ul>
     <div class="lang" role="group" aria-label="Language"><button data-set="tr">TR</button><button data-set="en">EN</button></div>
@@ -310,7 +334,7 @@ footer a:hover{color:var(--fg)}
 
   <div class="wrap">
     <div>
-      <div class="eyebrow rv"><span data-l="tr">İlen Games sunar</span><span data-l="en">İlen Games presents</span></div>
+      <div class="presents rv"><img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"><span data-l="tr">sunar</span><span data-l="en">presents</span></div>
       <h1 class="rv d1" lang="en">CARGO<span>EMPIRE</span></h1>
       <p class="lead rv d2" data-l="tr">Tek bir panelvanla başla, kıtaları birbirine bağla. Kamyonlar, gemiler, trenler ve uçaklarla kendi lojistik imparatorluğunu kur.</p>
       <p class="lead rv d2" data-l="en">Start with a single van and connect the continents. Build your own logistics empire with trucks, ships, trains and planes.</p>
@@ -319,7 +343,7 @@ footer a:hover{color:var(--fg)}
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .4.4.6.7.4l10.6-9.4a.5.5 0 0 0 0-.8L4.7 2.2c-.3-.2-.7 0-.7.4Zm12.8 7.1 2.9 1.7c.4.2.4.8 0 1.1l-2.9 1.7-2.6-2.3 2.6-2.2Z"/></svg>
           <span><small data-l="tr">Yakında</small><small data-l="en">Coming soon</small><b>Google Play</b></span>
         </a>
-        <a class="btn ghost" href="#ozellikler"><span data-l="tr">Oyunu keşfet</span><span data-l="en">Explore the game</span> ↓</a>
+        <a class="btn ghost" href="#fragman"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span data-l="tr">Fragmanı izle</span><span data-l="en">Watch the trailer</span></a>
       </div>
       <div class="chips rv d4">
         <span class="chip"><span data-l="tr">Ücretsiz</span><span data-l="en">Free to play</span></span>
@@ -347,12 +371,32 @@ footer a:hover{color:var(--fg)}
   </div>
 </section>
 
+
+<!-- TRAILER -->
+<section class="trailer" id="fragman">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv"><span data-l="tr">Fragman</span><span data-l="en">Trailer</span></div>
+      <h2 class="rv d1"><span data-l="tr">30 saniyede Cargo Empire</span><span data-l="en">Cargo Empire in 30 seconds</span></h2>
+      <p class="lead rv d2"><span data-l="tr">Sesi aç. Tır kornası, gemi düdüğü, raylarda trenler ve gökyüzünde jetler.</span><span data-l="en">Turn the sound on. Air horns, ship horns, trains on the rails and jets in the sky.</span></p>
+    </div>
+    <div class="player rv d2" id="player">
+      <video id="vid" preload="none" playsinline></video>
+      <button class="play" id="playBtn" aria-label="Fragmanı oynat"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><em><span data-l="tr">Sesli izle</span><span data-l="en">Watch with sound</span></em></button>
+    </div>
+  </div>
+  <div class="ticker rv" aria-label="Gündem">
+    <b><span data-l="tr">Gündem</span><span data-l="en">Breaking</span></b>
+    <div class="rail"><div class="move" id="tick"></div></div>
+  </div>
+</section>
+
 <!-- SPOTLIGHT -->
 <section class="sec" id="ozellikler">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow rv"><span data-l="tr">Oyun</span><span data-l="en">Gameplay</span></div>
-      <h2 class="rv d1"><span data-l="tr">Bir kamyondan küresel imparatorluğa</span><span data-l="en">From one truck to a global empire</span></h2>
+      <h2 class="rv d1"><span data-l="tr">Bir panelvandan küresel imparatorluğa</span><span data-l="en">From one van to a global empire</span></h2>
       <p class="lead rv d2"><span data-l="tr">Her teslimat seni büyütür. Doğru yükü seç, filonu genişlet, dünyaya açıl.</span><span data-l="en">Every delivery grows your company. Pick the right loads, expand your fleet, go global.</span></p>
     </div>
 
@@ -508,7 +552,7 @@ footer a:hover{color:var(--fg)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 İlen Games · İstanbul</span>
+    <span class="fbrand"><img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"><span>© 2026 İlen Games · İstanbul</span></span>
     <nav>
       <a href="privacy/"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
       <a href="mailto:ilengames.dev@gmail.com"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a>
@@ -547,10 +591,21 @@ footer a:hover{color:var(--fg)}
     document.querySelectorAll('[data-set]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === l); });
     document.querySelectorAll('img[data-shot]').forEach(function(im){ im.src = 'img/' + l + '-' + im.dataset.shot + '.jpg'; im.alt = 'Cargo Empire'; });
     try { localStorage.setItem('ilen-site-lang', l); } catch (e) {}
+    if (window.__siteReady) { setVid(); setNews(); }
   }
   document.querySelectorAll('[data-set]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
   setLang(lang);
 
+
+  // fragman: dile göre kaynak, sesli oynat
+  var vid = document.getElementById('vid'), pl = document.getElementById('player');
+  function setVid(){ var src = 'video/cargo-empire-' + lang + '.mp4'; if (vid.dataset.src !== src) { vid.dataset.src = src; vid.poster = 'video/cargo-empire-' + lang + '.jpg'; if (!pl.classList.contains('on')) vid.removeAttribute('src'); else { vid.src = src; vid.play(); } } }
+  document.getElementById('playBtn').addEventListener('click', function(){ pl.classList.add('on'); vid.controls = true; vid.src = vid.dataset.src; vid.muted = false; vid.volume = 1; var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); });
+  // gündem şeridi: oyundaki olaylardan
+  var NEWS = {tr:['Akaryakıta zam geliyor: stok yapan kazanır','Süveyş Kanalı\'nda tıkanıklık, geçiş ücretleri 2 katına çıktı','Doğu\'da kar fırtınası: kış ekipmanı alana %30 prim','Rakip nakliye firması iflas etti, kamyonları yarı fiyatına satışta','Şoförler zam istiyor','Bayram öncesi gıda yüklerine %50 prim','Kapıkule\'de 20 km tır kuyruğu','Kış Festivali başladı: hediye yükleri ve Kar Beyazı boya','Haftanın sektörü: soğuk zincir'],
+    en:['Fuel price hike incoming: those who stock up win','Gridlock in the Suez Canal, transit fees doubled','Snowstorm in the east: 30% bonus with winter gear','Rival haulier goes bust, trucks for sale at half price','Drivers want a raise','Holiday rush: 50% bonus on food loads','20 km truck queue at the border','The Winter Festival has begun: gift loads and Snow White paint','Sector of the week: cold chain']};
+  function setNews(){ var t = document.getElementById('tick'), h = NEWS[lang].map(function(x){ return '<span>' + x + '</span>'; }).join(''); t.innerHTML = h + h; }
+  window.__siteReady = true; setVid(); setNews();
   // menü arka planı
   var nav = document.getElementById('nav');
   function onScroll(){ nav.classList.toggle('solid', scrollY > 30); }
