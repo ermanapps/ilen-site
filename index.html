@@ -711,7 +711,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
 
   // fragman: dile göre kaynak, sesli oynat
   var vid = document.getElementById('vid'), pl = document.getElementById('player');
-  function setVid(){ var src = 'video/cargo-empire-trailer.mp4'; if (vid.dataset.src !== src) { vid.dataset.src = src; vid.poster = 'video/cargo-empire-trailer.jpg'; if (!pl.classList.contains('on')) vid.removeAttribute('src'); else { vid.src = src; vid.play(); } } }
+  function setVid(){ var src = 'video/cargo-empire-trailer.mp4?v=4k'; if (vid.dataset.src !== src) { vid.dataset.src = src; vid.poster = 'video/cargo-empire-trailer.jpg?v=4k'; if (!pl.classList.contains('on')) vid.removeAttribute('src'); else { vid.src = src; vid.play(); } } }
   document.getElementById('playBtn').addEventListener('click', function(){ pl.classList.add('on'); vid.controls = true; vid.src = vid.dataset.src; vid.muted = false; vid.volume = 1; var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); });
   // gündem şeridi: oyundaki olaylardan
   var NEWS = {tr:['Akaryakıta zam geliyor: stok yapan kazanır','Süveyş Kanalı\'nda tıkanıklık, geçiş ücretleri 2 katına çıktı','Doğu\'da kar fırtınası: kış ekipmanı alana %30 prim','Rakip nakliye firması iflas etti, kamyonları yarı fiyatına satışta','Şoförler zam istiyor','Bayram öncesi gıda yüklerine %50 prim','Kapıkule\'de 20 km tır kuyruğu','Kış Festivali başladı: hediye yükleri ve Kar Beyazı boya','Haftanın sektörü: soğuk zincir'],
