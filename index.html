@@ -104,7 +104,7 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .hero.paused .sw.on i{animation-play-state:paused}
 @keyframes swbar{to{width:100%}}
 .swlbl{align-self:center;margin-right:6px;font:700 11px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);writing-mode:vertical-rl;transform:rotate(180deg)}
-@media (max-width:900px){.switch{top:88px;bottom:auto}.switch .wrap{justify-content:center}.swlbl{display:none}.slide{padding:170px 0 40px}}
+@media (max-width:900px){.switch{top:88px;bottom:auto}.switch .wrap{justify-content:center}.swlbl{display:none}.slide{padding:170px 0 40px;align-items:start}}
 @media (max-width:520px){.sw{flex:1 1 0;padding:8px 10px 8px 8px;gap:9px}.sw img{width:36px;height:36px;border-radius:10px}.sw b{font-size:16px}.sw small{font-size:11px}.slide{padding-top:160px}}
 @media (max-width:520px){.switch .wrap{gap:6px;padding:0 10px}.sw{padding:8px 6px;gap:7px;min-width:0}.sw img{width:30px;height:30px;border-radius:9px}.sw b{font-size:14px;line-height:1.1;white-space:nowrap}html .switch .sw small[data-l]{display:none!important}.slide{padding-top:140px}}
 .s-moz{--acc:#ffd36b;--acc2:#f0a020;background:radial-gradient(70% 80% at 78% 45%,#3a56d6 0%,#23308a 38%,#121a4a 72%,#0b1124 100%)}
@@ -121,7 +121,7 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .s-moz .phone{border-radius:9%/5.2%}
 @media (max-width:900px){.ftile{opacity:.3}.mtitle{justify-content:center}.s-moz::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(8,12,34,.7) 40%,rgba(8,12,34,.4) 100%)}}
 .s-rift{--acc:#c9b2ff;--acc2:#7b5cff;background:#0f0b1e}
-.s-rift .rbg{position:absolute;inset:0;z-index:-2;background:url(img/cag-kirigi/night.jpg) 62% 50%/cover;animation:kb 30s ease-in-out infinite alternate}
+.s-rift .rbg{position:absolute;inset:0;z-index:-2;background:url(img/cag-kirigi/v3-hero.jpg) 50% 30%/cover;animation:kb 30s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.07)}}
 .s-rift::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,8,28,.92) 0%,rgba(12,8,28,.6) 42%,rgba(12,8,28,.05) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
 .rtitle{font:800 clamp(48px,8.5vw,104px)/.95 var(--head);text-transform:uppercase;margin:16px 0 10px;background:linear-gradient(180deg,#fff 35%,#c9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(140,100,255,.55))}
@@ -530,7 +530,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
       <div class="chips">
         <span class="chip"><span data-l="tr">Yeni oyun</span><span data-l="en">New game</span></span>
         <span class="chip"><span data-l="tr">Android ve iOS yakında</span><span data-l="en">Android &amp; iOS soon</span></span>
-        <span class="chip"><span data-l="tr">Reklamsız</span><span data-l="en">No ads</span></span>
+        <span class="chip"><span data-l="tr">Zorunlu reklam yok</span><span data-l="en">No forced ads</span></span>
       </div>
     </div>
     <div class="phones" aria-hidden="true">
@@ -546,7 +546,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
     <div>
       <div class="presents"><img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"><span data-l="tr">sunar</span><span data-l="en">presents</span></div>
       <h2 class="rtitle">Riftlords</h2>
-      <div class="rtag"><span data-l="tr">Çağ Kırığı · Çağlar arası strateji</span><span data-l="en">Ages at War · Cross-era strategy</span></div>
+      <div class="rtag"><span data-l="tr">Çağ Kırığı · Kart savaşı</span><span data-l="en">Ages at War · Card battles</span></div>
       <p class="lead" data-l="tr" style="margin-top:16px">Zaman yarıldı: Taş Çağı, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında. Kartını at, ordun yürüsün, Kırık'ı tut, düşman kalesini 3 dakikada yık.</p>
       <p class="lead" data-l="en" style="margin-top:16px">Time has cracked: Stone Age, Middle Ages, Future and Aliens on one battlefield. Drop cards, watch your army march, hold the Rift and topple the enemy fort in 3 minutes.</p>
       <div class="ctas">
@@ -558,13 +558,14 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
       </div>
       <div class="chips">
         <span class="chip"><span data-l="tr">Yapım aşamasında</span><span data-l="en">In development</span></span>
-        <span class="chip"><span data-l="tr">4 çağ · 16 birlik</span><span data-l="en">4 eras · 16 units</span></span>
-        <span class="chip"><span data-l="tr">2v2 müttefik/düşman</span><span data-l="en">2v2 allies/enemies</span></span>
+        <span class="chip"><span data-l="tr">4 çağ · 3 dk maç</span><span data-l="en">4 eras · 3-min matches</span></span>
+        <span class="chip"><span data-l="tr">Kupa ligi</span><span data-l="en">Trophy league</span></span>
       </div>
     </div>
-    <div class="screens" aria-hidden="true">
-      <div class="screen a"><img src="img/cag-kirigi/rift-800.jpg" alt="" width="800" height="450"></div>
-      <div class="screen b"><img src="img/cag-kirigi/storm-800.jpg" alt="" width="800" height="450"></div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1"><img src="img/cag-kirigi/v3-home.jpg" alt="" width="540" height="960" loading="lazy"></div>
+      <div class="phone p2"><img src="img/cag-kirigi/v3-battle.jpg" alt="" width="540" height="960" loading="lazy"></div>
+      <div class="phone p3"><img src="img/cag-kirigi/v3-win.jpg" alt="" width="540" height="960" loading="lazy"></div>
     </div>
   </div>
  </div>
