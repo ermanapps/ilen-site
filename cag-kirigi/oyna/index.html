@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f0b1e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Çağ Kırığı — İlen Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-DN4kFdSz.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CXeaMPr2.css">
+</head>
+<body>
+<div id="app"></div>
+
+<div id="loading"><div class="lt">ÇAĞ KIRIĞI</div><div class="lb"><div id="loadBar"></div></div><div id="loadTxt" data-tr="Çağlar yükleniyor…" data-en="Loading the eras…"></div></div>
+
+<div id="menu" class="off">
+  <div class="mc">
+    <div class="logo"><small>İLEN GAMES</small><h1>ÇAĞ KIRIĞI</h1><p data-tr="Zaman yarıldı. Taş Çağı, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında." data-en="Time has cracked. Stone Age, Middle Ages, Future and Aliens on one battlefield."></p></div>
+    <h3 data-tr="Fraksiyonunu seç" data-en="Choose your faction"></h3>
+    <div id="factions"></div>
+    <div class="row">
+      <div id="diff"><button data-v="0" data-tr="Kolay" data-en="Easy"></button><button data-v="1" data-tr="Normal" data-en="Normal"></button><button data-v="2" data-tr="Zor" data-en="Hard"></button></div>
+      <button id="langBtn">TR / EN</button>
+    </div>
+    <div class="mode" data-tr="2v2 Çatışma · Sen + müttefik YZ, iki düşman YZ'ye karşı" data-en="2v2 Skirmish · You + ally AI vs two enemy AIs"></div>
+    <button id="startBtn" data-tr="SAVAŞA BAŞLA" data-en="START BATTLE"></button>
+    <div class="help" data-tr="Sürükle: kamera · Dokun: manga seç · Yere dokun: yürü/saldır · Çift dokun: aynı türün hepsi · Pazara dokun: kervan rotası · İki parmak: yakınlaş" data-en="Drag: camera · Tap: select squad · Tap ground: move/attack · Double-tap: all of type · Tap bazaar: caravan route · Pinch: zoom"></div>
+    <div class="cred" data-tr="Prototip · Karakter modelleri: KayKit (CC0)" data-en="Prototype · Character models: KayKit (CC0)"></div>
+  </div>
+</div>
+
+<div id="hud" class="off">
+  <div class="top">
+    <div class="res"><b id="hudFaction"></b><span>💰 <b id="gold">0</b></span><span>👥 <b id="pop">0</b></span><span>🐪 <b id="cars">0</b></span></div>
+    <div id="rift" class="pill"></div>
+    <div id="clock" class="pill"></div>
+    <button id="menuBtn">☰</button>
+  </div>
+  <canvas id="mini"></canvas>
+  <div class="bottom">
+    <div class="selbar"><span id="selInfo"></span><button id="armyBtn" data-tr="Tüm ordu" data-en="All army"></button><button id="clearBtn">✕</button><span id="route"></span></div>
+    <div id="train"></div>
+  </div>
+  <div id="toasts"></div>
+  <div id="floats"></div>
+  <div id="box"></div>
+</div>
+
+<div id="pause" class="ov off"><div class="card"><h2 data-tr="Duraklatıldı" data-en="Paused"></h2><button id="resumeBtn" data-tr="Devam" data-en="Resume"></button><button id="quitBtn" class="sec" data-tr="Ana menü" data-en="Main menu"></button></div></div>
+<div id="end" class="ov off"><div class="card"><h2 id="endTitle"></h2><div id="endStats"></div><button id="againBtn" data-tr="Tekrar oyna" data-en="Play again"></button></div></div>
+</body>
+</html>

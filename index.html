@@ -22,7 +22,8 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://ilengames.com/#org","name":"İlen Games","url":"https://ilengames.com/","logo":"https://ilengames.com/img/ilen-games-logo.png","email":"ilengames.dev@gmail.com","address":{"@type":"PostalAddress","addressLocality":"İstanbul","addressCountry":"TR"}},
 {"@type":"VideoGame","name":"Cargo Empire","url":"https://ilengames.com/cargo-empire/","image":"https://ilengames.com/img/cargo-empire.jpg","description":"Start with a single van and connect the continents. Build your own logistics empire with trucks, ships, trains and planes.","genre":["Simulation","Strategy","Tycoon"],"gamePlatform":["Android","iOS"],"applicationCategory":"Game","operatingSystem":"Android, iOS","inLanguage":["tr","en","de","fr","es","it","nl","pl"],"publisher":{"@id":"https://ilengames.com/#org"},"author":{"@id":"https://ilengames.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"trailer":{"@type":"VideoObject","name":"Cargo Empire trailer","description":"30-second trailer of Cargo Empire","thumbnailUrl":"https://ilengames.com/video/cargo-empire-trailer.jpg","contentUrl":"https://ilengames.com/video/cargo-empire-trailer.mp4","uploadDate":"2026-12-01","duration":"PT30S"}},
-{"@type":"VideoGame","name":"Mozaika","url":"https://ilengames.com/mozaika/","image":"https://ilengames.com/img/mozaika/og.jpg","description":"An original block puzzle inspired by Turkish tiles.","genre":["Puzzle"],"gamePlatform":["Android","iOS","Web browser"],"applicationCategory":"Game","publisher":{"@id":"https://ilengames.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@type":"VideoGame","name":"Mozaika","url":"https://ilengames.com/mozaika/","image":"https://ilengames.com/img/mozaika/og.jpg","description":"An original block puzzle inspired by Turkish tiles.","genre":["Puzzle"],"gamePlatform":["Android","iOS","Web browser"],"applicationCategory":"Game","publisher":{"@id":"https://ilengames.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"VideoGame","name":"Çağ Kırığı","alternateName":"Riftlords","url":"https://ilengames.com/cag-kirigi/","image":"https://ilengames.com/img/cag-kirigi/og.jpg","description":"A cross-era real-time strategy game: Stone Age, Middle Ages, Future and Aliens on one battlefield.","genre":["Strategy"],"gamePlatform":["Android","iOS","Web browser"],"applicationCategory":"Game","publisher":{"@id":"https://ilengames.com/#org"}}
 ]}
 </script>
 
@@ -105,6 +106,7 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .swlbl{align-self:center;margin-right:6px;font:700 11px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);writing-mode:vertical-rl;transform:rotate(180deg)}
 @media (max-width:900px){.switch{top:88px;bottom:auto}.switch .wrap{justify-content:center}.swlbl{display:none}.slide{padding:170px 0 40px}}
 @media (max-width:520px){.sw{flex:1 1 0;padding:8px 10px 8px 8px;gap:9px}.sw img{width:36px;height:36px;border-radius:10px}.sw b{font-size:16px}.sw small{font-size:11px}.slide{padding-top:160px}}
+@media (max-width:520px){.switch .wrap{gap:6px;padding:0 10px}.sw{padding:8px 6px;gap:7px;min-width:0}.sw img{width:30px;height:30px;border-radius:9px}.sw b{font-size:14px;line-height:1.1;white-space:nowrap}html .switch .sw small[data-l]{display:none!important}.slide{padding-top:140px}}
 .s-moz{--acc:#ffd36b;--acc2:#f0a020;background:radial-gradient(70% 80% at 78% 45%,#3a56d6 0%,#23308a 38%,#121a4a 72%,#0b1124 100%)}
 .s-moz .pat{position:absolute;inset:0;z-index:-1;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffd36b' stroke-width='1.4'%3E%3Cpath d='M48 14l10 24 24 10-24 10-10 24-10-24-24-10 24-10z'/%3E%3Crect x='30' y='30' width='36' height='36' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3Cpath d='M0 0l14 14M96 0L82 14M0 96l14-14M96 96L82 82'/%3E%3C/g%3E%3C/svg%3E");background-size:96px;-webkit-mask-image:radial-gradient(90% 90% at 70% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(90% 90% at 70% 50%,#000 30%,transparent 85%);animation:patmove 60s linear infinite}
 @keyframes patmove{to{background-position:96px 96px}}
@@ -118,6 +120,19 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .s-moz .btn.pri{background:linear-gradient(180deg,#ffe28f,#ffd36b 50%,#f0a020);color:#2b1d00}
 .s-moz .phone{border-radius:9%/5.2%}
 @media (max-width:900px){.ftile{opacity:.3}.mtitle{justify-content:center}.s-moz::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(8,12,34,.7) 40%,rgba(8,12,34,.4) 100%)}}
+.s-rift{--acc:#c9b2ff;--acc2:#7b5cff;background:#0f0b1e}
+.s-rift .rbg{position:absolute;inset:0;z-index:-2;background:url(img/cag-kirigi/night.jpg) 62% 50%/cover;animation:kb 30s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.07)}}
+.s-rift::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,8,28,.92) 0%,rgba(12,8,28,.6) 42%,rgba(12,8,28,.05) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
+.rtitle{font:800 clamp(48px,8.5vw,104px)/.95 var(--head);text-transform:uppercase;margin:16px 0 10px;background:linear-gradient(180deg,#fff 35%,#c9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(140,100,255,.55))}
+.rtag{display:block;font:700 15px var(--font);letter-spacing:.32em;text-transform:uppercase;color:#c9b2ff}
+.s-rift .btn.pri{background:linear-gradient(180deg,#b49bff,#7b5cff 55%,#5a36d6);color:#fff}
+.screens{position:relative;height:min(520px,62vh);min-height:380px}
+.screen{position:absolute;width:min(560px,100%);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.12);animation:float 8s ease-in-out infinite}
+.screen img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.screen.a{right:0;top:4%}.screen.b{left:0;bottom:6%;width:min(420px,78%);animation-delay:-3s}
+.slide:not(.on) .screens{transform:translateX(60px) scale(.96)}.slide .screens{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:900px){.s-rift::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(12,8,28,.75) 40%,rgba(12,8,28,.5) 100%)}.screens{display:none}}
 .scene{position:absolute;inset:0;z-index:-1}
 .scene svg{width:100%;height:100%;display:block}
 .s-cargo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,21,32,.92) 0%,rgba(11,21,32,.55) 45%,rgba(11,21,32,.1) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
@@ -235,7 +250,8 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .cta .lead{margin:0 auto}
 .cta .ctas{justify-content:center}
 
-.pf{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:1100px){.pf{grid-template-columns:1fr 1fr}}
 .pfc{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--g1) 70%,var(--panel)),var(--panel));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 60px -30px rgba(0,0,0,.9);transition:transform .25s,box-shadow .25s}
 .pfc:hover{transform:translateY(-4px);outline:1.5px solid var(--ga);outline-offset:-1.5px;box-shadow:0 40px 70px -30px rgba(0,0,0,.95)}
 .btn>span{display:flex;flex-direction:column;align-items:flex-start}
@@ -256,6 +272,7 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .pfa{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
 .pfa .btn{height:48px;font-size:16px;padding:0 20px}
 .pfc[style*="ffd36b"] .btn.pri{background:linear-gradient(180deg,#ffe28f,#ffd36b 50%,#f0a020)}
+.pfc[style*="a07bff"] .btn.pri{background:linear-gradient(180deg,#b49bff,#7b5cff 55%,#5a36d6);color:#fff}
 .plat{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 @media (max-width:820px){.pf{grid-template-columns:1fr}.pfi{padding:0 20px 22px}}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -385,7 +402,8 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
     <ul>
       <li><a href="#oyunlar"><span data-l="tr">Oyunlarımız</span><span data-l="en">Our games</span></a></li>
       <li><a href="cargo-empire/">Cargo Empire</a></li>
-      <li><a class="navnew" href="mozaika/">Mozaika <em data-l="tr">YENİ</em><em data-l="en">NEW</em></a></li>
+      <li><a href="mozaika/">Mozaika</a></li>
+      <li><a class="navnew" href="cag-kirigi/">Çağ Kırığı <em data-l="tr">YENİ</em><em data-l="en">NEW</em></a></li>
       <li><a href="#yaklasim"><span data-l="tr">Yaklaşım</span><span data-l="en">Approach</span></a></li>
       <li><a href="#studyo"><span data-l="tr">Stüdyo</span><span data-l="en">Studio</span></a></li>
     </ul>
@@ -522,11 +540,40 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
     </div>
   </div>
  </div>
+ <div class="slide s-rift" data-game="cag-kirigi" aria-label="Çağ Kırığı">
+  <div class="rbg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="presents"><img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"><span data-l="tr">sunar</span><span data-l="en">presents</span></div>
+      <h2 class="rtitle">Çağ Kırığı</h2>
+      <div class="rtag"><span data-l="tr">Çağlar arası strateji</span><span data-l="en">Cross-era strategy</span></div>
+      <p class="lead" data-l="tr" style="margin-top:16px">Zaman yarıldı: Taş Çağı, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında. Kervanlarla ticaret yap, ordunu kur, müttefikinle Kırık'ı tut.</p>
+      <p class="lead" data-l="en" style="margin-top:16px">Time has cracked: Stone Age, Middle Ages, Future and Aliens on one battlefield. Trade with caravans, raise your army, hold the Rift with your ally.</p>
+      <div class="ctas">
+        <a class="btn pri" href="cag-kirigi/oyna/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <span><small data-l="tr">Oynanabilir prototip</small><small data-l="en">Playable prototype</small><b data-l="tr">Tarayıcıda oyna</b><b data-l="en">Play in browser</b></span>
+        </a>
+        <a class="btn ghost" href="cag-kirigi/"><span data-l="tr">Oyunu keşfet ›</span><span data-l="en">Discover the game ›</span></a>
+      </div>
+      <div class="chips">
+        <span class="chip"><span data-l="tr">Yapım aşamasında</span><span data-l="en">In development</span></span>
+        <span class="chip"><span data-l="tr">4 çağ · 12 birlik</span><span data-l="en">4 eras · 12 units</span></span>
+        <span class="chip"><span data-l="tr">2v2 müttefik/düşman</span><span data-l="en">2v2 allies/enemies</span></span>
+      </div>
+    </div>
+    <div class="screens" aria-hidden="true">
+      <div class="screen a"><img src="img/cag-kirigi/rift-800.jpg" alt="" width="800" height="450"></div>
+      <div class="screen b"><img src="img/cag-kirigi/storm-800.jpg" alt="" width="800" height="450"></div>
+    </div>
+  </div>
+ </div>
   <div class="switch">
     <div class="wrap" role="tablist">
       <span class="swlbl"><span data-l="tr">Oyunlar</span><span data-l="en">Games</span></span>
       <button class="sw on" role="tab" aria-selected="true" data-go="0" style="--sa:#ffb627"><img src="img/cargo-empire-icon.png" alt="" width="46" height="46"><span><b>Cargo Empire</b><small data-l="tr">Tycoon · Strateji</small><small data-l="en">Tycoon · Strategy</small></span><i></i></button>
-      <button class="sw" role="tab" aria-selected="false" data-go="1" style="--sa:#ffd36b"><img src="img/mozaika/icon-192.png" alt="" width="46" height="46"><span><b>Mozaika</b><small data-l="tr">Bulmaca · Yeni</small><small data-l="en">Puzzle · New</small></span><i></i></button>
+      <button class="sw" role="tab" aria-selected="false" data-go="1" style="--sa:#ffd36b"><img src="img/mozaika/icon-192.png" alt="" width="46" height="46"><span><b>Mozaika</b><small data-l="tr">Bulmaca</small><small data-l="en">Puzzle</small></span><i></i></button>
+      <button class="sw" role="tab" aria-selected="false" data-go="2" style="--sa:#a07bff"><img src="img/cag-kirigi/icon-192.png" alt="" width="46" height="46"><span><b>Çağ Kırığı</b><small data-l="tr">Strateji · Yeni</small><small data-l="en">Strategy · New</small></span><i></i></button>
     </div>
   </div>
 </section>
@@ -561,6 +608,18 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
           <p><span data-l="tr">Türk çinisinden ilham alan özgün bir blok bulmaca: Çini Rozeti kur, Fırın'da güç blokları pişir, Usta'nın Yolu'nda ilerle.</span><span data-l="en">An original block puzzle inspired by Turkish tiles: build Tile Rosettes, bake power blocks in the Kiln, walk the Master's Path.</span></p>
           <ul class="facts"><li><b>3</b><span data-l="tr">güç bloğu</span><span data-l="en">power blocks</span></li><li><b>4</b><span data-l="tr">oyun modu</span><span data-l="en">game modes</span></li><li><b>0</b><span data-l="tr">reklam</span><span data-l="en">ads</span></li></ul>
           <div class="pfa"><a class="btn pri" href="mozaika/oyna/"><span data-l="tr">Hemen oyna</span><span data-l="en">Play now</span></a><a class="btn ghost" href="mozaika/"><span data-l="tr">Oyunu incele</span><span data-l="en">Explore</span></a></div>
+          <div class="plat">Android · iOS · Web</div>
+        </div>
+      </article>
+      <article class="pfc rv d2" style="--ga:#a07bff;--g1:#2a1b5c">
+        <a class="pfb" href="cag-kirigi/" aria-label="Çağ Kırığı"><img src="img/cag-kirigi/feature.jpg" alt="Çağ Kırığı" width="1024" height="500" loading="lazy"><span class="st new"><span data-l="tr">Yapım aşamasında · Prototip</span><span data-l="en">In development · Prototype</span></span></a>
+        <div class="pfi">
+          <img class="ic" src="img/cag-kirigi/icon-512.png" alt="" width="512" height="512" loading="lazy">
+          <div class="gt"><span data-l="tr">Strateji · Gerçek zamanlı</span><span data-l="en">Strategy · Real-time</span></div>
+          <h3>Çağ Kırığı</h3>
+          <p><span data-l="tr">Dört çağ tek savaş alanında: kervanlarla ticaret yap, karşı birliklerle ordu kur, müttefikinle Kırık'ı tut.</span><span data-l="en">Four eras on one battlefield: trade with caravans, counter-build your army, hold the Rift with your ally.</span></p>
+          <ul class="facts"><li><b>4</b><span data-l="tr">çağ</span><span data-l="en">eras</span></li><li><b>12</b><span data-l="tr">birlik</span><span data-l="en">units</span></li><li><b>2v2</b><span data-l="tr">çatışma</span><span data-l="en">skirmish</span></li></ul>
+          <div class="pfa"><a class="btn pri" href="cag-kirigi/oyna/"><span data-l="tr">Prototipi oyna</span><span data-l="en">Play prototype</span></a><a class="btn ghost" href="cag-kirigi/"><span data-l="tr">Oyunu incele</span><span data-l="en">Explore</span></a></div>
           <div class="plat">Android · iOS · Web</div>
         </div>
       </article>
@@ -613,6 +672,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
       <a href="privacy/"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
       <a href="cargo-empire/">Cargo Empire</a>
       <a href="mozaika/">Mozaika</a>
+      <a href="cag-kirigi/">Çağ Kırığı</a>
       <a href="mailto:ilengames.dev@gmail.com"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a>
       <a href="#top"><span data-l="tr">Başa dön ↑</span><span data-l="en">Back to top ↑</span></a>
     </nav>
@@ -726,7 +786,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
     hero.addEventListener('mouseleave',arm);
     var sx=null; hero.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
     hero.addEventListener('touchend',function(e){ if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>60){ hero.classList.add('paused'); go(cur+(dx<0?1:-1)); clearTimeout(t); } },{passive:true});
-    if(/[?#&]mozaika/.test(location.href)) go(1); else arm();
+    if(/[?#&]mozaika/.test(location.href)) go(1); else if(/[?#&]cag-kirigi/.test(location.href)) go(2); else arm();
   })();
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; e.target.classList.add('in'); e.target.querySelectorAll('[data-count]').forEach(count); io.unobserve(e.target); }); }, {threshold: .15});
