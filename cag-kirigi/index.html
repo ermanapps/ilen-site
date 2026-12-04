@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Çağ Kırığı · Strateji · İlen Games</title>
-<meta name="description" content="Çağ Kırığı: zaman yarıldı. Taş Çağı, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında. Ticaret yap, ordu kur, Kırık'ı tut. İlen Games'in yapım aşamasındaki mobil strateji oyunu.">
+<title>Riftlords: Ages at War · Strateji · İlen Games</title>
+<meta name="description" content="Riftlords (Riftlords): zaman yarıldı. Taş Çağı, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında. Ticaret yap, ordu kur, Kırık'ı tut. İlen Games'in yapım aşamasındaki mobil strateji oyunu.">
 <meta name="theme-color" content="#0f0b1e">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ilengames.com/cag-kirigi/">
-<meta property="og:title" content="Çağ Kırığı · Çağlar arası strateji">
+<meta property="og:title" content="Riftlords: Ages at War · Çağlar arası strateji">
 <meta property="og:description" content="Dört çağ, bir savaş alanı. Kervanlarla ticaret yap, ordunu kur, Kırık'ı tut.">
 <meta property="og:image" content="https://ilengames.com/img/cag-kirigi/og.jpg">
 <meta property="og:site_name" content="İlen Games">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="../img/cag-kirigi/icon-192.png">
 <link rel="canonical" href="https://ilengames.com/cag-kirigi/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Çağ Kırığı","alternateName":"Riftlords","url":"https://ilengames.com/cag-kirigi/","image":"https://ilengames.com/img/cag-kirigi/og.jpg","description":"A cross-era real-time strategy game: Stone Age, Middle Ages, Future and Aliens on one battlefield. Trade with caravans, build squads, hold the Rift.","genre":["Strategy","Real-time strategy"],"gamePlatform":["Android","iOS","Web browser"],"applicationCategory":"Game","publisher":{"@type":"Organization","name":"İlen Games","url":"https://ilengames.com/"}}
+{"@context":"https://schema.org","@type":"VideoGame","name":"Riftlords: Ages at War","alternateName":"Riftlords: Çağ Kırığı","url":"https://ilengames.com/cag-kirigi/","image":"https://ilengames.com/img/cag-kirigi/og.jpg","description":"A cross-era real-time strategy game: Stone Age, Middle Ages, Future and Aliens on one battlefield. Trade with caravans, build squads, hold the Rift.","genre":["Strategy","Real-time strategy"],"gamePlatform":["Android","iOS","Web browser"],"applicationCategory":"Game","publisher":{"@type":"Organization","name":"İlen Games","url":"https://ilengames.com/"}}
 </script>
 <link rel="preload" href="../fonts/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -25,6 +25,7 @@
 @font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/*FONTFACE*/
 :root{--bg:#0f0b1e;--bg2:#171230;--panel:#1d1740;--line:rgba(255,255,255,.12);--fg:#f4f1ff;--muted:#c3bbe6;--dim:#8f86b8;--acc:#a07bff;--acc2:#39e6ff;--gold:#ffd35a;--max:1140px;
   --font:'Barlow',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
@@ -54,6 +55,7 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .badge{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(160,123,255,.18);border:1px solid rgba(160,123,255,.5);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#dcd0ff}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 12px var(--acc2);animation:bl 1.6s infinite}
 @keyframes bl{50%{opacity:.3}}
+.h1sub{font-weight:700;letter-spacing:.5em;text-transform:uppercase;color:#c9b6ff;font-size:clamp(13px,2vw,18px);margin:-4px 0 14px;text-shadow:0 0 18px rgba(160,123,255,.6)}
 h1{font-size:clamp(54px,10vw,120px);line-height:.95;margin:18px 0 10px;letter-spacing:.02em;font-weight:700;text-transform:uppercase;background:linear-gradient(180deg,#fff 35%,#c9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(140,100,255,.5))}
 .sub{font-size:clamp(18px,2.2vw,23px);color:var(--muted);max-width:640px;margin:0 0 28px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
@@ -108,7 +110,7 @@ h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:10px 0 14px}
 @media (max-width:880px){.feat{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.feat{grid-template-columns:1fr}}
 
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:r}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:r}
 .road div{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);position:relative}
 .road div.done{border-color:rgba(57,230,255,.55);background:linear-gradient(180deg,rgba(57,230,255,.09),var(--panel))}
 .road small{font-weight:700;letter-spacing:.15em;text-transform:uppercase;font-size:11px;color:var(--dim)}
@@ -141,10 +143,11 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
 </header>
 
 <section class="hero">
-  <div class="bg" role="img" aria-label="Çağ Kırığı"></div>
+  <div class="bg" role="img" aria-label="Riftlords"></div>
   <div class="wrap">
     <span class="badge"><i></i><span data-l="tr">Yapım aşamasında · Oynanabilir prototip</span><span data-l="en">In development · Playable prototype</span></span>
-    <h1>Çağ Kırığı</h1>
+    <h1>Riftlords</h1>
+    <div class="h1sub"><span data-l="tr">Çağ Kırığı</span><span data-l="en">Ages at War</span></div>
     <p class="sub" data-l="tr">Zaman yarıldı. Taş Çağı klanları, Ortaçağ şövalyeleri, geleceğin askerleri ve uzaylı sürüler aynı savaş alanına düştü. Kervanlarla ticaret yap, ordunu kur, Kırık'ı tut.</p>
     <p class="sub" data-l="en">Time has cracked. Stone Age clans, medieval knights, soldiers of the future and alien swarms fell onto one battlefield. Trade with caravans, raise your army, hold the Rift.</p>
     <div class="ctas">
@@ -251,7 +254,8 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
       <h2><span data-l="tr">Nereye gidiyoruz</span><span data-l="en">Where we're heading</span></h2>
     </div>
     <div class="road">
-      <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Oynanabilir prototip</span><span data-l="en">Playable prototype</span></b><p><span data-l="tr">4 çağ, 12 birlik, kervanlar, Kırık, dinamik hava ve gün döngüsü, 2v2 yapay zekâ.</span><span data-l="en">4 eras, 12 units, caravans, the Rift, dynamic weather and day cycle, 2v2 AI.</span></p></div>
+      <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Oynanabilir prototip</span><span data-l="en">Playable prototype</span></b><p><span data-l="tr">4 çağ, 16 birlik, kervanlar, Kırık, dinamik hava ve gün döngüsü, 2v2 yapay zekâ.</span><span data-l="en">4 eras, 16 units, caravans, the Rift, dynamic weather and day cycle, 2v2 AI.</span></p></div>
+      <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Rehber ve paralılar</span><span data-l="en">Guide and mercenaries</span></b><p><span data-l="tr">İlk açılışta adım adım rehber, birlik portreleri, yeni ikonlar ve başka çağlardan gelen paralı birlikler: Barbar, Ninja, Buhar Devi, Buz Devi.</span><span data-l="en">A step-by-step first-run guide, unit portraits, new icons and mercenaries from other eras: Barbarian, Ninja, Steam Clanker, Frost Golem.</span></p></div>
       <div class="rv"><small><span data-l="tr">Sırada</span><span data-l="en">Next</span></small><b><span data-l="tr">Çevrim içi çok oyunculu</span><span data-l="en">Online multiplayer</span></b><p><span data-l="tr">Gerçek oyuncularla 2v2 ve 4'lü serbest savaş, eşleştirme.</span><span data-l="en">2v2 and 4-player free-for-all with real players, matchmaking.</span></p></div>
       <div class="rv"><small><span data-l="tr">Sonra</span><span data-l="en">Then</span></small><b><span data-l="tr">Kahramanlar ve kuşatma</span><span data-l="en">Heroes and sieges</span></b><p><span data-l="tr">Fraksiyon kahramanları, kuşatma makineleri, savaş sisi, yeni haritalar.</span><span data-l="en">Faction heroes, siege engines, fog of war, new maps.</span></p></div>
       <div class="rv"><small><span data-l="tr">Çıkış</span><span data-l="en">Launch</span></small><b>Android · iOS</b><p><span data-l="tr">Mağazalarda çıkış: adil model, kazanmak için ödeme yok.</span><span data-l="en">Store launch: a fair model, no pay-to-win.</span></p></div>

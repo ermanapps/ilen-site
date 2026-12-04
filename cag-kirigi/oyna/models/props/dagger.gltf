@@ -15,24 +15,25 @@
     "nodes" : [
         {
             "mesh" : 0,
-            "name" : "CombatMech_Axe"
+            "name" : "dagger"
         }
     ],
     "materials" : [
         {
-            "name" : "combatMech",
+            "doubleSided" : true,
+            "name" : "rogue",
             "pbrMetallicRoughness" : {
                 "baseColorTexture" : {
                     "index" : 0
                 },
                 "metallicFactor" : 0,
-                "roughnessFactor" : 0.25
+                "roughnessFactor" : 0.5
             }
         }
     ],
     "meshes" : [
         {
-            "name" : "CombatMech_Axe",
+            "name" : "dagger",
             "primitives" : [
                 {
                     "attributes" : {
@@ -55,69 +56,69 @@
     "images" : [
         {
             "mimeType" : "image/png",
-            "name" : "combatmech_texture",
-            "uri" : "combatmech_texture.png"
+            "name" : "rogue_texture",
+            "uri" : "rogue_texture.png"
         }
     ],
     "accessors" : [
         {
             "bufferView" : 0,
             "componentType" : 5126,
-            "count" : 2658,
+            "count" : 207,
             "max" : [
-                0.3142837882041931,
-                1.1071670055389404,
-                0.5039710998535156
+                0.1391316056251526,
+                0.9809512495994568,
+                0.07587061822414398
             ],
             "min" : [
-                -0.31429338455200195,
-                -0.43713101744651794,
-                -0.3591766357421875
+                -0.12016583234071732,
+                -0.22489459812641144,
+                -0.07587060332298279
             ],
             "type" : "VEC3"
         },
         {
             "bufferView" : 1,
             "componentType" : 5126,
-            "count" : 2658,
+            "count" : 207,
             "type" : "VEC2"
         },
         {
             "bufferView" : 2,
             "componentType" : 5126,
-            "count" : 2658,
+            "count" : 207,
             "type" : "VEC3"
         },
         {
             "bufferView" : 3,
             "componentType" : 5123,
-            "count" : 7818,
+            "count" : 516,
             "type" : "SCALAR"
         }
     ],
     "bufferViews" : [
         {
             "buffer" : 0,
-            "byteLength" : 31896,
+            "byteLength" : 2484,
             "byteOffset" : 0,
             "target" : 34962
         },
         {
             "buffer" : 0,
-            "byteLength" : 21264,
-            "byteOffset" : 31896,
+            "byteLength" : 1656,
+            "byteOffset" : 2484,
             "target" : 34962
         },
         {
             "buffer" : 0,
-            "byteLength" : 31896,
-            "byteOffset" : 53160,
+            "byteLength" : 2484,
+            "byteOffset" : 4140,
             "target" : 34962
         },
         {
             "buffer" : 0,
-            "byteLength" : 15636,
-            "byteOffset" : 85056,
+            "byteLength" : 1032,
+            "byteOffset" : 6624,
             "target" : 34963
         }
     ],
@@ -129,8 +130,8 @@
     ],
     "buffers" : [
         {
-            "byteLength" : 100692,
-            "uri" : "CombatMech_Axe.bin"
+            "byteLength" : 7656,
+            "uri" : "dagger.bin"
         }
     ]
 }

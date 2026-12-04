@@ -6,20 +6,20 @@
 <meta name="theme-color" content="#0f0b1e">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Çağ Kırığı — İlen Games</title>
+<title>Riftlords — İlen Games</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-DN4kFdSz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CXeaMPr2.css">
+  <script type="module" crossorigin src="./assets/index-C-ETmX7w.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BhN68Ufg.css">
 </head>
 <body>
 <div id="app"></div>
 
-<div id="loading"><div class="lt">ÇAĞ KIRIĞI</div><div class="lb"><div id="loadBar"></div></div><div id="loadTxt" data-tr="Çağlar yükleniyor…" data-en="Loading the eras…"></div></div>
+<div id="loading"><div class="lt">RIFTLORDS</div><div class="lsub" data-tr="Çağ Kırığı" data-en="Ages at War"></div><div class="lb"><div id="loadBar"></div></div><div id="loadTxt" data-tr="Çağlar yükleniyor…" data-en="Loading the eras…"></div></div>
 
 <div id="menu" class="off">
   <div class="mc">
-    <div class="logo"><small>İLEN GAMES</small><h1>ÇAĞ KIRIĞI</h1><p data-tr="Zaman yarıldı. Taş Çağı, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında." data-en="Time has cracked. Stone Age, Middle Ages, Future and Aliens on one battlefield."></p></div>
+    <div class="logo"><small>İLEN GAMES</small><h1>RIFTLORDS</h1><div class="sub2" data-tr="ÇAĞ KIRIĞI" data-en="AGES AT WAR"></div><p data-tr="Zaman yarıldı. Taş Çağı, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında." data-en="Time has cracked. Stone Age, Middle Ages, Future and Aliens on one battlefield."></p></div>
     <h3 data-tr="Fraksiyonunu seç" data-en="Choose your faction"></h3>
     <div id="factions"></div>
     <div class="row">
@@ -28,29 +28,33 @@
     </div>
     <div class="mode" data-tr="2v2 Çatışma · Sen + müttefik YZ, iki düşman YZ'ye karşı" data-en="2v2 Skirmish · You + ally AI vs two enemy AIs"></div>
     <button id="startBtn" data-tr="SAVAŞA BAŞLA" data-en="START BATTLE"></button>
-    <div class="help" data-tr="Sürükle: kamera · Dokun: manga seç · Yere dokun: yürü/saldır · Çift dokun: aynı türün hepsi · Pazara dokun: kervan rotası · İki parmak: yakınlaş" data-en="Drag: camera · Tap: select squad · Tap ground: move/attack · Double-tap: all of type · Tap bazaar: caravan route · Pinch: zoom"></div>
+    <div class="row"><button id="howBtn" class="link" data-tr="❓ Nasıl oynanır?" data-en="❓ How to play?"></button><button id="tutAgain" class="link" data-tr="🎓 Rehberi yeniden oynat" data-en="🎓 Replay the guide"></button></div>
     <div class="cred" data-tr="Prototip · Karakter modelleri: KayKit (CC0)" data-en="Prototype · Character models: KayKit (CC0)"></div>
   </div>
 </div>
 
 <div id="hud" class="off">
   <div class="top">
-    <div class="res"><b id="hudFaction"></b><span>💰 <b id="gold">0</b></span><span>👥 <b id="pop">0</b></span><span>🐪 <b id="cars">0</b></span></div>
+    <div class="res"><b id="hudFaction"></b><span><i id="icGold"></i><b id="gold">0</b></span><span><i id="icPop"></i><b id="pop">0</b></span><span><i id="icCar"></i><b id="cars">0</b></span></div>
     <div id="rift" class="pill"></div>
     <div id="clock" class="pill"></div>
-    <button id="menuBtn">☰</button>
+    <button id="menuBtn" aria-label="Menü">☰</button>
+    <div id="goal" class="pill goal"></div>
   </div>
   <canvas id="mini"></canvas>
   <div class="bottom">
-    <div class="selbar"><span id="selInfo"></span><button id="armyBtn" data-tr="Tüm ordu" data-en="All army"></button><button id="clearBtn">✕</button><span id="route"></span></div>
+    <div class="selbar"><span id="selInfo"></span><button id="armyBtn"></button><button id="clearBtn" aria-label="Seçimi bırak">✕</button><span id="route"></span></div>
     <div id="train"></div>
   </div>
   <div id="toasts"></div>
   <div id="floats"></div>
   <div id="box"></div>
+  <div id="labels"></div>
 </div>
 
-<div id="pause" class="ov off"><div class="card"><h2 data-tr="Duraklatıldı" data-en="Paused"></h2><button id="resumeBtn" data-tr="Devam" data-en="Resume"></button><button id="quitBtn" class="sec" data-tr="Ana menü" data-en="Main menu"></button></div></div>
+<div id="pause" class="ov off"><div class="card"><h2 data-tr="Duraklatıldı" data-en="Paused"></h2><button id="resumeBtn" data-tr="Devam" data-en="Resume"></button><button id="howBtn2" class="sec" data-tr="❓ Nasıl oynanır" data-en="❓ How to play"></button><button id="quitBtn" class="sec" data-tr="Ana menü" data-en="Main menu"></button></div></div>
 <div id="end" class="ov off"><div class="card"><h2 id="endTitle"></h2><div id="endStats"></div><button id="againBtn" data-tr="Tekrar oyna" data-en="Play again"></button></div></div>
+<div id="how" class="ov off"><div class="card how"><h2 data-tr="Nasıl oynanır" data-en="How to play"></h2><div id="howBody"></div><button id="howClose" data-tr="Tamam" data-en="Got it"></button></div></div>
+<div id="tut" class="off"><div id="tutRing"></div><div id="tutPin"><i></i></div><div id="tutBub" class="off"></div><div id="tutModal" class="off"><div class="tm"></div></div></div>
 </body>
 </html>
