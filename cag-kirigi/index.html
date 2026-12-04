@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Riftlords: Ages at War · Strateji · İlen Games</title>
-<meta name="description" content="Riftlords (Riftlords): zaman yarıldı. Taş Çağı, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında. 3 dakikalık kart savaşları: kartını at, ordun yürüsün, Kırık'ı tut, kaleyi yık. Kupa ligi ve sıralama. İlen Games'in mobil strateji oyunu.">
+<meta name="description" content="Riftlords: Çağ Kırığı. Zaman yarıldı. Taş Çağı, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında. 3 dakikalık kart savaşları: kartını at, ordun yürüsün, Kırık'ı tut, kaleyi yık. Kupa ligi, sıralama ve sandıklardan çıkan paralı ve büyü kartları. İlen Games'in mobil strateji oyunu.">
 <meta name="theme-color" content="#0f0b1e">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ilengames.com/cag-kirigi/">
@@ -110,7 +110,7 @@ h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:10px 0 14px}
 @media (max-width:880px){.feat{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.feat{grid-template-columns:1fr}}
 
-.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:r}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:r}
 .road div{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);position:relative}
 .road div.done{border-color:rgba(57,230,255,.55);background:linear-gradient(180deg,rgba(57,230,255,.09),var(--panel))}
 .road small{font-weight:700;letter-spacing:.15em;text-transform:uppercase;font-size:11px;color:var(--dim)}
@@ -136,7 +136,7 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
       <li><a href="#cagler"><span data-l="tr">Çağlar</span><span data-l="en">Eras</span></a></li>
       <li><a href="#dunya"><span data-l="tr">Dünya</span><span data-l="en">World</span></a></li>
       <li><a href="#yol"><span data-l="tr">Yol haritası</span><span data-l="en">Roadmap</span></a></li>
-      <li><a href="oyna/"><span data-l="tr">Prototipi oyna</span><span data-l="en">Play prototype</span></a></li>
+      <li><a href="oyna/"><span data-l="tr">Hemen oyna</span><span data-l="en">Play now</span></a></li>
     </ul>
     <div class="lang" role="group" aria-label="Language"><button data-set="tr">TR</button><button data-set="en">EN</button></div>
   </div>
@@ -145,19 +145,19 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
 <section class="hero">
   <div class="bg" role="img" aria-label="Riftlords"></div>
   <div class="wrap">
-    <span class="badge"><i></i><span data-l="tr">Yapım aşamasında · Oynanabilir prototip</span><span data-l="en">In development · Playable prototype</span></span>
+    <span class="badge"><i></i><span data-l="tr">Yapım aşamasında · Tarayıcıda oynanabilir</span><span data-l="en">In development · Playable in browser</span></span>
     <h1>Riftlords</h1>
     <div class="h1sub"><span data-l="tr">Çağ Kırığı</span><span data-l="en">Ages at War</span></div>
     <p class="sub" data-l="tr">Zaman yarıldı. Taş Çağı klanları, Ortaçağ şövalyeleri, geleceğin askerleri ve uzaylı sürüler aynı savaş alanına düştü. Kartını at, ordun kendiliğinden yürüsün, Kırık'ı tut, düşman kalesini 3 dakikada yık.</p>
     <p class="sub" data-l="en">Time has cracked. Stone Age clans, medieval knights, soldiers of the future and alien swarms fell onto one battlefield. Drop your cards, watch your army march, hold the Rift and topple the enemy fort in 3 minutes.</p>
     <div class="ctas">
-      <a class="btn pri" href="oyna/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span><small><span data-l="tr">Tarayıcıda · Ücretsiz</span><span data-l="en">In browser · Free</span></small><span data-l="tr">Prototipi oyna</span><span data-l="en">Play the prototype</span></span></a>
+      <a class="btn pri" href="oyna/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span><small><span data-l="tr">Tarayıcıda · Ücretsiz</span><span data-l="en">In browser · Free</span></small><span data-l="tr">Hemen oyna</span><span data-l="en">Play now</span></span></a>
       <a class="btn ghost" href="#cagler"><span data-l="tr">Çağları keşfet ›</span><span data-l="en">Meet the eras ›</span></a>
     </div>
     <div class="chips">
       <span class="chip"><span data-l="tr">Kart savaşı · 3 dk</span><span data-l="en">Card battle · 3 min</span></span>
       <span class="chip"><span data-l="tr">1v1 · kupa ligi</span><span data-l="en">1v1 · trophy league</span></span>
-      <span class="chip"><span data-l="tr">4 çağ · 4 kale · 4 büyü</span><span data-l="en">4 eras · 4 forts · 4 spells</span></span>
+      <span class="chip"><span data-l="tr">4 çağ · 5 paralı · 7 büyü</span><span data-l="en">4 eras · 5 mercenaries · 7 spells</span></span>
       <span class="chip">Android · iOS · Web</span>
     </div>
   </div>
@@ -172,17 +172,17 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
     </div>
     <div class="fac">
       <article class="fc rv" style="--c:#d08a3a"><div class="era"><span data-l="tr">Taş Çağı</span><span data-l="en">Stone Age</span></div><h3><span data-l="tr">Kök Klanı</span><span data-l="en">Root Clan</span></h3>
-        <p><span data-l="tr">Ucuz ve kalabalık. Mangalar 5 kişi, bedeller %20 daha düşük.</span><span data-l="en">Cheap and many. Squads of five, 20% lower cost.</span></p><div class="vs">⚔ <span data-l="tr">Vael'i avlar</span><span data-l="en">Hunts the Vael</span></div>
-        <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Mağara savaşçısı</span><span data-l="en">Caveman</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Balta atan ork</span><span data-l="en">Axe-throwing orc</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Ork Zorba</span><span data-l="en">Orc Brute</span></li></ul></article>
+        <p><span data-l="tr">Kalabalık: piyade ve nişancı mangalarına +1 asker. Büyüsü Kaya Yağmuru.</span><span data-l="en">Numbers: +1 soldier in infantry and ranged squads. Spell: Boulder Storm.</span></p><div class="vs">⚔ <span data-l="tr">Vael'i avlar</span><span data-l="en">Hunts the Vael</span></div>
+        <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Mağara savaşçısı</span><span data-l="en">Caveman</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Balta atan ork</span><span data-l="en">Axe-throwing orc</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Ork Zorba</span><span data-l="en">Orc Brute</span></li><li><b><span data-l="tr">Paralı</span><span data-l="en">Mercenary</span></b> · <span data-l="tr">Kuzey Barbarı</span><span data-l="en">Northern Barbarian</span></li></ul></article>
       <article class="fc rv" style="--c:#e0564c"><div class="era"><span data-l="tr">Ortaçağ</span><span data-l="en">Middle Ages</span></div><h3><span data-l="tr">Demir Hanlık</span><span data-l="en">Iron Khanate</span></h3>
-        <p><span data-l="tr">Zırhlı ve disiplinli. Kalkanlar okları ve mermileri savuşturur.</span><span data-l="en">Armored and disciplined. Shields turn away arrows and bullets.</span></p><div class="vs">⚔ <span data-l="tr">Yıldız Kolordusu'nu yakında ezer</span><span data-l="en">Crushes the Star Corps up close</span></div>
-        <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Kalkanlı şövalye</span><span data-l="en">Shield knight</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Okçu</span><span data-l="en">Archer</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Kara Şövalye</span><span data-l="en">Black Knight</span></li></ul></article>
+        <p><span data-l="tr">Zırhlı ve disiplinli: tüm birlikler +3 zırh. Büyüsü Ok Yağmuru.</span><span data-l="en">Armored and disciplined: +3 armor on every unit. Spell: Arrow Storm.</span></p><div class="vs">⚔ <span data-l="tr">Yıldız Kolordusu'nu yakında ezer</span><span data-l="en">Crushes the Star Corps up close</span></div>
+        <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Kalkanlı şövalye</span><span data-l="en">Shield knight</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Okçu</span><span data-l="en">Archer</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Kara Şövalye</span><span data-l="en">Black Knight</span></li><li><b><span data-l="tr">Paralı</span><span data-l="en">Mercenary</span></b> · <span data-l="tr">Gölge Ninja</span><span data-l="en">Shadow Ninja</span></li></ul></article>
       <article class="fc rv" style="--c:#3aa6ff"><div class="era"><span data-l="tr">Gelecek</span><span data-l="en">Future</span></div><h3><span data-l="tr">Yıldız Kolordusu</span><span data-l="en">Star Corps</span></h3>
-        <p><span data-l="tr">Ateş gücü: menzil +%40, hasar +%15. Ama kırılgan ve pahalı.</span><span data-l="en">Firepower: +40% range, +15% damage. But fragile and costly.</span></p><div class="vs">⚔ <span data-l="tr">Taş Çağı'nı uzaktan biçer</span><span data-l="en">Mows down the Stone Age</span></div>
-        <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Uzay Korucusu</span><span data-l="en">Space Ranger</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Keskin nişancı</span><span data-l="en">Marksman</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Savaş Robotu</span><span data-l="en">Combat Mech</span></li></ul></article>
+        <p><span data-l="tr">Ateş gücü: menzil +%30, hasar +%10. Büyüsü Yörünge Lazeri.</span><span data-l="en">Firepower: +30% range, +10% damage. Spell: Orbital Lance.</span></p><div class="vs">⚔ <span data-l="tr">Taş Çağı'nı uzaktan biçer</span><span data-l="en">Mows down the Stone Age</span></div>
+        <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Uzay Korucusu</span><span data-l="en">Space Ranger</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Keskin nişancı</span><span data-l="en">Marksman</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Savaş Robotu</span><span data-l="en">Combat Mech</span></li><li><b><span data-l="tr">Paralı</span><span data-l="en">Mercenary</span></b> · <span data-l="tr">Buhar Devi</span><span data-l="en">Steam Clanker</span></li></ul></article>
       <article class="fc rv" style="--c:#a05bff"><div class="era"><span data-l="tr">Uzaylı</span><span data-l="en">Alien</span></div><h3><span data-l="tr">Vael Sürüsü</span><span data-l="en">Vael Swarm</span></h3>
-        <p><span data-l="tr">Canlı doku: sürekli can yeniler, %12 daha hızlı hareket eder.</span><span data-l="en">Living tissue: constantly regenerates, moves 12% faster.</span></p><div class="vs">⚔ <span data-l="tr">Asidi Demir zırhı eritir</span><span data-l="en">Acid melts Iron armor</span></div>
-        <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Bitki Savaşçısı</span><span data-l="en">Plant Warrior</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Rift büyücüsü</span><span data-l="en">Rift caster</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Canavar</span><span data-l="en">Monstrosity</span></li></ul></article>
+        <p><span data-l="tr">Canlı doku: sürekli can yeniler, %10 daha hızlı. Büyüsü Asit Sürüsü.</span><span data-l="en">Living tissue: regenerates, moves 10% faster. Spell: Acid Swarm.</span></p><div class="vs">⚔ <span data-l="tr">Asidi Demir zırhı eritir</span><span data-l="en">Acid melts Iron armor</span></div>
+        <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Bitki Savaşçısı</span><span data-l="en">Plant Warrior</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Rift büyücüsü</span><span data-l="en">Rift caster</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Canavar</span><span data-l="en">Monstrosity</span></li><li><b><span data-l="tr">Paralı</span><span data-l="en">Mercenary</span></b> · <span data-l="tr">Buz Devi</span><span data-l="en">Frost Golem</span></li></ul></article>
     </div>
 
     <div class="wheel">
@@ -206,7 +206,7 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
         <h2 style="font-size:clamp(26px,3.4vw,38px)"><span data-l="tr">Ordunu rakibine göre kur</span><span data-l="en">Build your army against your rival</span></h2>
         <div class="tri">
           <div><i>🛡</i><span><b><span data-l="tr">Piyade › Akıncı</span><span data-l="en">Infantry › Shock</span></b><br><span data-l="tr">Kalkan duvarı hücumu kırar.</span><span data-l="en">A shield wall breaks the charge.</span></span></div>
-          <div><i>⚡</i><span><b><span data-l="tr">Akıncı › Nişancı</span><span data-l="en">Shock › Ranged</span></b><br><span data-l="tr">Hücum eden akıncı ilk vuruşta 1,6 kat hasar verir.</span><span data-l="en">A charging shock unit hits for 1.6× on impact.</span></span></div>
+          <div><i>⚡</i><span><b><span data-l="tr">Akıncı › Nişancı</span><span data-l="en">Shock › Ranged</span></b><br><span data-l="tr">Hücum eden akıncı ilk vuruşta 1,5 kat hasar verir.</span><span data-l="en">A charging shock unit hits for 1.5× on impact.</span></span></div>
           <div><i>🏹</i><span><b><span data-l="tr">Nişancı › Piyade</span><span data-l="en">Ranged › Infantry</span></b><br><span data-l="tr">Uzaktan yağan ateş yavaş piyadeyi eritir.</span><span data-l="en">Fire from afar melts slow infantry.</span></span></div>
         </div>
       </div>
@@ -236,12 +236,12 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
       <h2><span data-l="tr">Kartını at, ordun yürüsün, kaleyi yık</span><span data-l="en">Drop cards, march, topple the fort</span></h2>
     </div>
     <div class="feat">
-      <div class="rv"><i>🃏</i><h3><span data-l="tr">Kart at, ordun yürüsün</span><span data-l="en">Drop a card, they march</span></h3><p><span data-l="tr">Enerji dolar, kartı mavi alana sürüklersin. Askerlerin kendiliğinden yürür ve en yakın düşmana saldırır.</span><span data-l="en">Energy fills, you drag a card onto your zone. Your troops march and attack the nearest enemy on their own.</span></p></div>
+      <div class="rv"><i>🃏</i><h3><span data-l="tr">Kart at, ordun yürüsün</span><span data-l="en">Drop a card, they march</span></h3><p><span data-l="tr">Enerji dolar, kartı mavi alana sürüklersin. Askerlerin kendiliğinden yürür ve saldırır. Tek parmakla, 3 dakikalık maçlar.</span><span data-l="en">Energy fills, you drag a card onto your zone. Your troops march and attack on their own. One finger, 3-minute matches.</span></p></div>
       <div class="rv"><i>⚔️</i><h3><span data-l="tr">Karşı kart oyunu</span><span data-l="en">Counter-play</span></h3><p><span data-l="tr">Piyade › Akıncı › Nişancı › Piyade. Çağ çemberi +%25. Doğru kartı doğru anda at.</span><span data-l="en">Infantry › Shock › Ranged › Infantry, plus a +25% era cycle. Play the right card at the right moment.</span></p></div>
       <div class="rv"><i>🌀</i><h3><span data-l="tr">Kırık'ı tut</span><span data-l="en">Hold the Rift</span></h3><p><span data-l="tr">Ortadaki Kırık'ı tutan tarafın Çağ Dalgası dolar: askerleri %30 güçlenir, Kırık düşmana yıldırım atar.</span><span data-l="en">Holding the central Rift charges an Era Surge: +30% damage and Rift lightning on your foes.</span></p></div>
       <div class="rv"><i>🏆</i><h3><span data-l="tr">Kupa ligi ve sıralama</span><span data-l="en">Trophy league and ranks</span></h3><p><span data-l="tr">Taş Çağı'ndan Kırık Efsanesi'ne altı lig. Seri bonusları, sandıklar, günlük görevler ve kart geliştirme.</span><span data-l="en">Six leagues from Stone Age to Rift Legend. Win streaks, chests, daily quests and card upgrades.</span></p></div>
-      <div class="rv"><i>🔊</i><h3><span data-l="tr">Ses ve efektler</span><span data-l="en">Sound and effects</span></h3><p><span data-l="tr">Her silahın kendi sesi, büyü patlamaları, yanan kaleler ve savaş yoğunlaştıkça yükselen müzik.</span><span data-l="en">Every weapon has its own sound, spells explode, forts burn and the music rises as the fight heats up.</span></p></div>
-      <div class="rv"><i>📱</i><h3><span data-l="tr">Mobil için tasarlandı</span><span data-l="en">Built for mobile</span></h3><p><span data-l="tr">Tek parmakla oynanır, 3 dakikalık maçlar, ilk maçta adım adım eğitim.</span><span data-l="en">One-finger play, 3-minute matches and a guided first match.</span></p></div>
+      <div class="rv"><i>🔊</i><h3><span data-l="tr">Ses ve efektler</span><span data-l="en">Sound and effects</span></h3><p><span data-l="tr">Her silahın kendi sesi, ekranı parlatan büyüler, sekerek çarpan şimşekler, buza hapsolan ordular. Seri öldürmelerde ÜÇLÜ, KATLİAM, EFSANE duyuruları.</span><span data-l="en">Every weapon has its own sound; spells flash the screen, lightning leaps between foes, armies freeze in ice. Kill streaks call out TRIPLE, RAMPAGE, LEGENDARY.</span></p></div>
+      <div class="rv"><i>🎴</i><h3><span data-l="tr">Kart koleksiyonu</span><span data-l="en">Card collection</span></h3><p><span data-l="tr">Sandıklardan yeni paralılar ve büyüler çıkar. Usta Mühendis, Zaman Donması, Şifa Pınarı, Zincir Şimşek: destene takıp ordunu kendi tarzına göre kur.</span><span data-l="en">Chests drop new mercenaries and spells. Master Engineer, Time Freeze, Healing Spring, Chain Lightning: slot them in and build the army that fits your style.</span></p></div>
     </div>
   </div>
 </section>
@@ -253,9 +253,9 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
       <h2><span data-l="tr">Nereye gidiyoruz</span><span data-l="en">Where we're heading</span></h2>
     </div>
     <div class="road">
-      <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Oynanabilir prototip</span><span data-l="en">Playable prototype</span></b><p><span data-l="tr">İlk RTS sürümü: 4 çağ, 16 birlik, Kırık ve yapay zekâ. Bu temel üzerine kart savaşı kuruldu.</span><span data-l="en">The first RTS build: 4 eras, 16 units, the Rift and AI. The card battle format was built on it.</span></p></div>
-      <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Rehber ve paralılar</span><span data-l="en">Guide and mercenaries</span></b><p><span data-l="tr">İlk açılışta adım adım rehber, birlik portreleri, yeni ikonlar ve başka çağlardan gelen paralı birlikler: Barbar, Ninja, Buhar Devi, Buz Devi.</span><span data-l="en">A step-by-step first-run guide, unit portraits, new icons and mercenaries from other eras: Barbarian, Ninja, Steam Clanker, Frost Golem.</span></p></div>
+      <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Prototip ve paralılar</span><span data-l="en">Prototype and mercenaries</span></b><p><span data-l="tr">İlk sürüm: 4 çağ, Kırık ve yapay zekâ. Ardından adım adım rehber, birlik portreleri ve başka çağlardan paralılar.</span><span data-l="en">The first build: 4 eras, the Rift and AI. Then a step-by-step guide, unit portraits and mercenaries from other eras.</span></p></div>
       <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Kart savaşı ve kupa ligi</span><span data-l="en">Card battles and trophy league</span></b><p><span data-l="tr">3 dakikalık 1v1 maçlar, dört çağa özgü kaleler ve büyüler, yeni arena grafikleri, oyun içinde üretilen ses ve müzik, sandıklar, günlük görevler.</span><span data-l="en">3-minute 1v1 matches, era-specific forts and spells, a new arena look, in-game generated sound and music, chests and daily quests.</span></p></div>
+      <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Kart koleksiyonu</span><span data-l="en">Card collection</span></b><p><span data-l="tr">5 paralı ve 7 büyüden oluşan koleksiyon, sandıktan kart, yeni büyüler ve daha güçlü efekt ve sesler.</span><span data-l="en">A collection of 5 mercenaries and 7 spells, cards from chests, new spells and punchier effects and sound.</span></p></div>
       <div class="rv"><small><span data-l="tr">Sırada</span><span data-l="en">Next</span></small><b><span data-l="tr">Çevrim içi çok oyunculu</span><span data-l="en">Online multiplayer</span></b><p><span data-l="tr">Gerçek oyuncularla kupa maçları, arkadaş düellosu, sezon ödülleri.</span><span data-l="en">Trophy matches against real players, friend duels, season rewards.</span></p></div>
       <div class="rv"><small><span data-l="tr">Sonra</span><span data-l="en">Then</span></small><b><span data-l="tr">Kahramanlar ve kuşatma</span><span data-l="en">Heroes and sieges</span></b><p><span data-l="tr">Fraksiyon kahramanları, kuşatma makineleri, savaş sisi, yeni haritalar.</span><span data-l="en">Faction heroes, siege engines, fog of war, new maps.</span></p></div>
       <div class="rv"><small><span data-l="tr">Çıkış</span><span data-l="en">Launch</span></small><b>Android · iOS</b><p><span data-l="tr">Mağazalarda çıkış: adil model, kazanmak için ödeme yok.</span><span data-l="en">Store launch: a fair model, no pay-to-win.</span></p></div>
@@ -265,8 +265,8 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
 
 <section class="cta">
   <h2 class="rv"><span data-l="tr">Kırık açık. Komutanını bekliyor.</span><span data-l="en">The Rift is open. It awaits its commander.</span></h2>
-  <p class="lead rv" style="margin:auto"><span data-l="tr">Prototip bilgisayarda ve telefonda tarayıcıdan oynanır. Telefonu yatay tutman önerilir.</span><span data-l="en">The prototype runs in the browser on desktop and phone. Landscape is recommended on phones.</span></p>
-  <div class="ctas rv"><a class="btn pri" href="oyna/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span data-l="tr">Prototipi oyna</span><span data-l="en">Play the prototype</span></a><a class="btn ghost" href="../#oyunlar"><span data-l="tr">Diğer oyunlarımız</span><span data-l="en">Our other games</span></a></div>
+  <p class="lead rv" style="margin:auto"><span data-l="tr">Bilgisayarda ve telefonda tarayıcıdan, indirmeden oynanır. Telefonda dikey tutman yeterli, tek parmakla oynanır.</span><span data-l="en">Plays in the browser on desktop and phone, no download. Hold your phone upright and play with one finger.</span></p>
+  <div class="ctas rv"><a class="btn pri" href="oyna/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span data-l="tr">Hemen oyna</span><span data-l="en">Play now</span></a><a class="btn ghost" href="../#oyunlar"><span data-l="tr">Diğer oyunlarımız</span><span data-l="en">Our other games</span></a></div>
 </section>
 
 <footer>
