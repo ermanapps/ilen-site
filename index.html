@@ -82,7 +82,18 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 @media (max-width:760px){.nav ul{display:none}.lang{margin-left:auto}}
 
 /* HERO */
-.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 64px;overflow:hidden;isolation:isolate}
+.newgame{position:absolute;z-index:5;top:96px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:7px 8px 7px 7px;border-radius:40px;text-decoration:none;color:#fff;white-space:nowrap;
+  background:linear-gradient(90deg,#3a56d6,#2b3a9c);box-shadow:0 0 0 2px #ffd36b,0 12px 30px -8px rgba(58,86,214,.8);animation:ngpulse 2.4s ease-in-out infinite}
+.newgame:hover{filter:brightness(1.12)}
+.newgame img{width:40px;height:40px;border-radius:12px}
+.newgame em{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.16em;color:#ffd36b;line-height:1.1}
+.newgame b{display:block;font-size:15px;line-height:1.2}
+.newgame .ar{background:#ffd36b;color:#2b1d00;font-weight:800;font-size:14px;padding:9px 14px;border-radius:30px}
+@keyframes ngpulse{50%{box-shadow:0 0 0 2px #ffd36b,0 0 26px 2px rgba(255,211,107,.55)}}
+.nav ul a.navnew{color:#ffd36b}
+.nav ul a.navnew em{font-style:normal;font-size:10px;font-weight:800;background:#e8343f;color:#fff;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:2px}
+@media (max-width:520px){.newgame{top:88px}.newgame .ar{display:none}}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px 0 64px;overflow:hidden;isolation:isolate}
 .scene{position:absolute;inset:0;z-index:-1}
 .scene svg{width:100%;height:100%;display:block}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,21,32,.92) 0%,rgba(11,21,32,.55) 45%,rgba(11,21,32,.1) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
@@ -318,6 +329,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
   html{scroll-behavior:auto}
 }
 </style>
+<style>@media (max-width:520px){.hero{padding-top:156px!important}}</style>
 </head>
 <body>
 
@@ -330,6 +342,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
             <li><a href="#dunya"><span data-l="tr">Dünya</span><span data-l="en">World</span></a></li>
       <li><a href="#galeri"><span data-l="tr">Galeri</span><span data-l="en">Gallery</span></a></li>
       <li><a href="#oyunlar"><span data-l="tr">Oyunlarımız</span><span data-l="en">Our games</span></a></li>
+      <li><a class="navnew" href="mozaika/">Mozaika <em data-l="tr">YENİ</em><em data-l="en">NEW</em></a></li>
       <li><a href="#studyo"><span data-l="tr">Stüdyo</span><span data-l="en">Studio</span></a></li>
     </ul>
     <div class="lang" role="group" aria-label="Language"><button data-set="tr">TR</button><button data-set="en">EN</button></div>
@@ -339,6 +352,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
 <main id="top">
 <!-- HERO -->
 <section class="hero">
+  <a class="newgame" href="mozaika/"><img src="img/mozaika/icon-192.png" alt="" width="40" height="40"><span><em data-l="tr">YENİ OYUN</em><em data-l="en">NEW GAME</em><b>Mozaika · <span data-l="tr">Çini Bulmaca</span><span data-l="en">Tile Puzzle</span></b></span><span class="ar"><span data-l="tr">Hemen oyna ›</span><span data-l="en">Play now ›</span></span></a>
   <div class="scene" aria-hidden="true">
     <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
