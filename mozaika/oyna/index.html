@@ -319,6 +319,7 @@
   .gcard .gd{font-size:12px;font-weight:700;opacity:.9;margin-top:3px}
   .gcard .nw{position:absolute;right:-4px;top:-8px;background:#e8343f;color:#fff;font-size:12px;font-weight:900;font-style:italic;padding:3px 10px;border-radius:10px;box-shadow:0 2px 0 #9a1c24}
   .gcard.soon{opacity:.65;cursor:default}
+  .lb{min-width:64px;height:32px;padding:0 12px;border-radius:16px;border:0;background:rgba(0,0,0,.35);color:#fff;font:900 14px inherit;font-family:inherit;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
   .tg{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:14px;background:rgba(0,0,0,.2);margin-bottom:8px;font-weight:800;font-size:14px}
   .sw2{width:52px;height:30px;border-radius:20px;background:rgba(0,0,0,.35);position:relative;border:0;cursor:pointer;transition:background .2s}
   .sw2::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 4px rgba(0,0,0,.3)}
@@ -371,27 +372,27 @@ html,body{overscroll-behavior:none}
     <div class="logo" id="logo">
       <div class="rs"></div>
       <h1 id="logoT"></h1>
-      <p>ÇİNİ BULMACA · İLEN GAMES</p>
+      <p data-i="sub">ÇİNİ BULMACA · İLEN GAMES</p>
     </div>
     <div class="hbest">🏆 <span id="hBest">0</span></div>
     <div class="fest" id="fest">
-      <div class="ft"><span>🌷 Lale Festivali · <span id="fPts">0</span> puan</span><em id="fTime">7g</em></div>
+      <div class="ft"><span data-i="fest">🌷 Lale Festivali · <span id="fPts">0</span> puan</span><em id="fTime">7g</em></div>
       <div class="fb"><i id="fBar"></i><span id="fMs"></span></div>
     </div>
     <div class="menu">
       <button class="btn" id="bClassic">▶ OYNA</button>
     </div>
     <div class="home-grid">
-      <button class="mcard" id="bJourney" style="background:linear-gradient(160deg,#22c7b8,#0d7a8a)"><span class="mi">🕌</span>Usta'nın Yolu<small id="bJLvl">Seviye 1</small><span class="dot on" id="dJ"></span></button>
-      <button class="mcard" id="bDaily" style="background:linear-gradient(160deg,#ef5fa8,#9a2f78)"><span class="mi">🌷</span>Günün Deseni<small id="bDBest">Herkese aynı tahta</small></button>
+      <button class="mcard" id="bJourney" data-i="jour" style="background:linear-gradient(160deg,#22c7b8,#0d7a8a)"><span class="mi">🕌</span>Usta'nın Yolu<small id="bJLvl">Seviye 1</small><span class="dot on" id="dJ"></span></button>
+      <button class="mcard" id="bDaily" data-i="daily" style="background:linear-gradient(160deg,#ef5fa8,#9a2f78)"><span class="mi">🌷</span>Günün Deseni<small id="bDBest">Herkese aynı tahta</small></button>
     </div>
     <div class="hrow">
-      <div class="hb"><button class="ib" id="bGames">🎮<span class="dot on">1</span></button>Oyunlar</div>
-      <div class="hb"><button class="ib" id="hGift">🎁<span class="dot" id="dGift">!</span></button>Ödül</div>
-      <div class="hb"><button class="ib" id="hMiss">🎯<span class="dot" id="dMiss"></span></button>Görevler</div>
-      <div class="hb"><button class="ib" id="hCol">🎨</button>Koleksiyon</div>
-      <div class="hb"><button class="ib" id="hShop">🛒</button>Mağaza</div>
-      <div class="hb"><button class="ib" id="hSet">⚙️</button>Ayarlar</div>
+      <div class="hb"><button class="ib" id="bGames">🎮<span class="dot on">1</span></button><span data-i="bGamesL">Oyunlar</span></div>
+      <div class="hb"><button class="ib" id="hGift">🎁<span class="dot" id="dGift">!</span></button><span data-i="hGiftL">Ödül</span></div>
+      <div class="hb"><button class="ib" id="hMiss">🎯<span class="dot" id="dMiss"></span></button><span data-i="hMissL">Görevler</span></div>
+      <div class="hb"><button class="ib" id="hCol">🎨</button><span data-i="hColL">Koleksiyon</span></div>
+      <div class="hb"><button class="ib" id="hShop">🛒</button><span data-i="hShopL">Mağaza</span></div>
+      <div class="hb"><button class="ib" id="hSet">⚙️</button><span data-i="hSetL">Ayarlar</span></div>
     </div>
   </div>
 </div>
@@ -415,7 +416,7 @@ html,body{overscroll-behavior:none}
       <div class="board" id="board"></div>
       <div class="streak" id="streak">🔥 x2</div>
       <div class="praise" id="praise"></div>
-      <div class="coach" id="coach"><div class="cm"><span class="ci">🧑‍🎨</span><div><div id="coachT"></div><div class="cd" id="coachD"></div></div></div><button id="coachSkip">Geç ›</button></div>
+      <div class="coach" id="coach"><div class="cm"><span class="ci">🧑‍🎨</span><div><div id="coachT"></div><div class="cd" id="coachD"></div></div></div><button id="coachSkip" data-i="skip">Geç ›</button></div>
       <div class="banner" id="banner"></div>
     </div>
     <div class="traywrap">
@@ -434,14 +435,15 @@ html,body{overscroll-behavior:none}
 <div class="ov" id="ovOver"><div class="card" id="oCard">
   <div id="oCrown"></div>
   <h2 id="oTitle">Oyun bitti</h2>
-  <div class="lbl" id="oLbl">Skor</div>
+  <div class="lbl" id="oLbl" data-i="score">Skor</div>
   <div class="sc" id="oScore">0</div>
   <div class="recstat" id="oRec"></div>
   <p id="oNote">Hiçbir parça sığmıyor.</p>
   <div class="btns">
-    <button class="btn g" id="oCont">⚡ Devam et · 🪙 60</button>
+    <button class="btn g" id="oCont" data-i="cont">⚡ Devam et · 🪙 60</button>
     <button class="btn" id="oAgain">▶ Tekrar oyna</button>
-    <button class="btn ghost" id="oHome">Ana menü</button>
+    <button class="btn ghost" id="oShare" data-i="share">📤 Skoru paylaş</button>
+    <button class="btn ghost" id="oHome" data-i="home">Ana menü</button>
   </div>
 </div></div>
 
@@ -450,80 +452,81 @@ html,body{overscroll-behavior:none}
   <div class="stars" id="wStars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
   <div class="rew" id="wRew"></div>
   <div class="btns">
-    <button class="btn" id="wNext">Sonraki seviye ▶</button>
-    <button class="btn ghost" id="wHome">Ana menü</button>
+    <button class="btn" id="wNext" data-i="next">Sonraki seviye ▶</button>
+    <button class="btn ghost" id="wHome" data-i="home">Ana menü</button>
   </div>
 </div></div>
 
 <div class="ov" id="ovGift"><div class="card">
-  <h2>🎁 Günlük Ödül</h2>
-  <p id="gStreak">Her gün gel, ödül büyüsün!</p>
+  <h2 data-i="gift">🎁 Günlük Ödül</h2>
+  <p id="gStreak">…</p>
   <div class="days" id="gDays"></div>
-  <div class="btns"><button class="btn" id="gClaim">Topla!</button><button class="btn ghost" id="gClose">Kapat</button></div>
+  <div class="btns"><button class="btn" id="gClaim" data-i="claim">Topla!</button><button class="btn ghost" id="gClose" data-i="close">Kapat</button></div>
 </div></div>
 
 <div class="ov" id="ovLvl"><div class="card">
   <div style="font-size:64px">🏅</div>
   <h2 id="lTitle">Seviye atladın!</h2>
   <div class="rew" id="lRew"></div>
-  <div class="btns"><button class="btn" id="lOk">Harika!</button></div>
+  <div class="btns"><button class="btn" id="lOk" data-i="great">Harika!</button></div>
 </div></div>
 
 <div class="panel" id="panel">
   <div class="scrim" id="scrim"></div>
   <div class="sheet">
     <div class="tabs">
-      <button class="tab on" data-tab="missions">Görevler</button>
-      <button class="tab" data-tab="collection">Koleksiyon</button>
-      <button class="tab" data-tab="shop">Mağaza</button>
-      <button class="tab" data-tab="games">Oyunlar</button>
-      <button class="tab" data-tab="settings">Ayarlar</button>
+      <button class="tab on" data-tab="missions" data-i="t_missions">Görevler</button>
+      <button class="tab" data-tab="collection" data-i="t_collection">Koleksiyon</button>
+      <button class="tab" data-tab="shop" data-i="t_shop">Mağaza</button>
+      <button class="tab" data-tab="games" data-i="t_games">Oyunlar</button>
+      <button class="tab" data-tab="settings" data-i="t_settings">Ayarlar</button>
     </div>
     <div class="sec on" id="sec-missions">
-      <div class="ph">🌷 Lale Festivali · <span id="fTime2"></span></div>
-      <p style="margin:-6px 0 4px;font-size:12px;color:var(--muted);font-weight:700">Satır patlat (+1), lale topla (+3), yolculuk seviyesi geç (+10). Ödüller otomatik verilir.</p>
+      <div class="ph" data-i="festH">🌷 Lale Festivali · <span id="fTime2"></span></div>
+      <p data-i="festP" style="margin:-6px 0 4px;font-size:12px;color:var(--muted);font-weight:700">Satır patlat (+1), lale topla (+3), yolculuk seviyesi geç (+10). Ödüller otomatik verilir.</p>
       <div class="msl" id="fMsl"></div>
-      <div class="ph" style="margin-top:18px">Günlük Görevler · <span id="missDate"></span></div>
+      <div class="ph" style="margin-top:18px" data-i="missH">Günlük Görevler · <span id="missDate"></span></div>
       <div id="missList"></div>
       <div class="chest" id="chest"><span class="ci">🧰</span><div></div></div>
     </div>
     <div class="sec" id="sec-collection">
-      <div class="ph">Çini Setleri · 🪙 <span id="colCoins">0</span></div>
+      <div class="ph" data-i="setsH">Çini Setleri · 🪙 <span id="colCoins">0</span></div>
       <div class="themes" id="themes"></div>
-      <div class="ph" style="margin-top:18px">Çini Panoları <span style="font-size:12px;color:var(--muted)">· Yolculukta her 10 seviye bir pano</span></div>
+      <div class="ph" style="margin-top:18px" data-i="panoH">Çini Panoları <span style="font-size:12px;color:var(--muted)">· Yolculukta her 10 seviye bir pano</span></div>
       <div class="panos" id="panos"></div>
     </div>
     <div class="sec" id="sec-shop">
-      <div class="ph">Güçlendiriciler · 🪙 <span id="shopCoins">0</span></div>
+      <div class="ph" data-i="shopH">Güçlendiriciler · 🪙 <span id="shopCoins">0</span></div>
       <div class="shop" id="shop"></div>
     </div>
     <div class="sec" id="sec-games">
       <div class="ph">İlen Games</div>
-      <div class="gcard" id="gCargo" style="background:linear-gradient(135deg,#ff9a3c,#e2531f)"><div class="gi">🚚</div><div><div class="gn">Cargo Empire</div><div class="gd">Panelvandan dünya devine: tırlar, gemiler, trenler, uçaklar!</div></div><span class="nw">YENİ</span></div>
-      <div class="gcard soon" style="background:linear-gradient(135deg,#8b4ff0,#5a2aa8)"><div class="gi">🧩</div><div><div class="gn">Çok yakında</div><div class="gd">İlen Games'in yeni oyunu yolda…</div></div></div>
+      <div class="gcard" id="gCargo" style="background:linear-gradient(135deg,#ff9a3c,#e2531f)"><div class="gi">🚚</div><div><div class="gn">Cargo Empire</div><div class="gd" data-i="cargoD">Panelvandan dünya devine: tırlar, gemiler, trenler, uçaklar!</div></div></div>
+      <div class="gcard" id="gWeb" style="background:linear-gradient(135deg,#3a56d6,#1c2457)"><div class="gi">🌐</div><div><div class="gn">ilengames.com</div><div class="gd" data-i="webD">Yeni oyunlar, haberler ve tarayıcıda oyna</div></div></div>
     </div>
     <div class="sec" id="sec-settings">
-      <div class="ph">Ayarlar</div>
-      <div class="tg"><span>🖐️ Hızlı sürükleme<small>Küçük bir parmak hareketiyle parça uzağa gider</small></span> <button class="sw2" id="tgFast"></button></div>
-      <div class="tg">🔊 Ses efektleri <button class="sw2" id="tgSnd"></button></div>
-      <div class="tg">📳 Titreşim <button class="sw2" id="tgVib"></button></div>
-      <div class="tg"><span>🎨 Renk körü modu<small>Her renge ayrı bir şekil ekler</small></span> <button class="sw2" id="tgCb"></button></div>
-      <div class="tg"><span>🪶 Az efekt<small>Eski telefonlarda daha akıcı</small></span> <button class="sw2" id="tgLow"></button></div>
-      <button class="btn ghost" id="sTut" style="width:100%;margin:6px 0 4px;font-size:15px;padding:12px">🎓 Öğreticiyi tekrar oyna</button>
-      <div class="ph" style="margin-top:18px">📊 İstatistikler</div>
+      <div class="ph" data-i="setH">Ayarlar</div>
+      <div class="tg"><span data-i="fast">🖐️ Hızlı sürükleme<small>Küçük bir parmak hareketiyle parça uzağa gider</small></span> <button class="sw2" id="tgFast"></button></div>
+      <div class="tg"><span data-i="snd">🔊 Ses efektleri</span> <button class="sw2" id="tgSnd"></button></div>
+      <div class="tg"><span data-i="vib">📳 Titreşim</span> <button class="sw2" id="tgVib"></button></div>
+      <div class="tg"><span data-i="cb">🎨 Renk körü modu<small>Her renge ayrı bir şekil ekler</small></span> <button class="sw2" id="tgCb"></button></div>
+      <div class="tg"><span data-i="low">🪶 Az efekt<small>Eski telefonlarda daha akıcı</small></span> <button class="sw2" id="tgLow"></button></div>
+      <div class="tg"><span data-i="lang">🌐 Dil · Language<small>Türkçe / English</small></span> <button class="lb" id="tgLang">TR</button></div>
+      <button class="btn ghost" id="sTut" style="width:100%;margin:6px 0 4px;font-size:15px;padding:12px" data-i="tut">🎓 Öğreticiyi tekrar oyna</button>
+      <div class="ph" style="margin-top:18px" data-i="statsH">📊 İstatistikler</div>
       <div class="stats" id="stats"></div>
     </div>
   </div>
 </div>
 
 <div class="ov" id="ovPause"><div class="card">
-  <h2>⏸ Mola</h2>
-  <p>İlerlemen kaydedildi.</p>
+  <h2 data-i="pause">⏸ Mola</h2>
+  <p data-i="saved">İlerlemen kaydedildi.</p>
   <div class="qrow"><button class="qb" id="pqSnd">🔊</button><button class="qb" id="pqVib">📳</button></div>
   <div class="btns">
-    <button class="btn g" id="pResume">▶ Devam</button>
-    <button class="btn" id="pRestart">↻ Yeniden başla</button>
-    <button class="btn ghost" id="pHome">🏠 Ana menü</button>
+    <button class="btn g" id="pResume" data-i="resume">▶ Devam</button>
+    <button class="btn" id="pRestart" data-i="restart">↻ Yeniden başla</button>
+    <button class="btn ghost" id="pHome" data-i="pHome">🏠 Ana menü</button>
   </div>
 </div></div>
 
@@ -536,23 +539,25 @@ const rand = (a,b)=>a+Math.random()*(b-a);
 
 /* ================= VERİ ================= */
 const THEMES = {
-  iznik:  {name:'İznik',          cost:0,   bg:['#4a6be0','#2b3a9c'], board:'#1c2457', cellIn:'#151c48',
+  iznik:  {name:'İznik', en:'Iznik',          cost:0,   bg:['#4a6be0','#2b3a9c'], board:'#1c2457', cellIn:'#151c48',
            pal:['#3a7bea','#22c7b8','#f0524a','#ffc634','#56c25a','#a66cf0','#ff8a3d','#ef5fa8']},
-  kutahya:{name:'Kütahya',        cost:80,  bg:['#f08a3c','#a8361f'], board:'#3b1712', cellIn:'#2e110d',
+  kutahya:{name:'Kütahya', en:'Kütahya',        cost:80,  bg:['#f08a3c','#a8361f'], board:'#3b1712', cellIn:'#2e110d',
            pal:['#e8432f','#ffb020','#1fb8a6','#3fa34d','#2f6fd6','#ff7a59','#c2366b','#8c5cf0']},
-  selcuk: {name:'Selçuklu',       cost:160, bg:['#22b3a0','#0d5f64'], board:'#0d2b2c', cellIn:'#092222',
+  selcuk: {name:'Selçuklu', en:'Seljuk',       cost:160, bg:['#22b3a0','#0d5f64'], board:'#0d2b2c', cellIn:'#092222',
            pal:['#19c2ae','#f2a33a','#d9452f','#4d8fe8','#7fcf54','#f0d35a','#2a8f9e','#b768e0']},
-  lale:   {name:'Osmanlı Lalesi', cost:260, bg:['#e8789f','#b0406f'], board:'#5a1f3d', cellIn:'#4a1832',
+  lale:   {name:'Osmanlı Lalesi', en:'Ottoman Tulip', cost:260, bg:['#e8789f','#b0406f'], board:'#5a1f3d', cellIn:'#4a1832',
            pal:['#ff4f8b','#ffa6c9','#f05454','#ffc23d','#5fc96b','#9a6cf0','#3fb6e6','#ff8a3d']},
-  gece:   {name:'Saray Gecesi',   cost:400, bg:['#3a2a7a','#120c33'], board:'#0d0a26', cellIn:'#0a081e',
+  gece:   {name:'Saray Gecesi', en:'Palace Night',   cost:400, bg:['#3a2a7a','#120c33'], board:'#0d0a26', cellIn:'#0a081e',
            pal:['#7b6cff','#ffd36b','#ff6b9a','#4fe3ff','#9cff7a','#ff9f4f','#c86bff','#6bffd0']},
 };
 // klasik oyunda puan yükseldikçe arka plan "evre" değiştirir
 const PHASES=[null,['#2fb59c','#11706a'],['#e8789f','#a83a6a'],['#f0a03c','#b0481f'],['#8a5cf0','#3e1f9a'],['#3cb0f0','#1a5aa8']];
 const PHASE_NAMES=['','Selçuklu Avlusu','Lale Bahçesi','Kütahya Akşamı','Saray Gecesi','Boğaz Mavisi'];
+const PHASE_EN=['','Seljuk Courtyard','Tulip Garden','Kütahya Evening','Palace Night','Bosphorus Blue'];
 let PALETTE = THEMES.iznik.pal;
 const ITEM_COL = '#f5d99a';
 const ICON = {gem:'💎', star:'⭐', lale:'🌷'};
+const PANOS_EN = ['Tulip Garden','Iznik Rosette','Selimiye','Kütahya Bowl','Topkapı','Rüstem Pasha','Green Tomb','Blue Mosque','Palace Kitchen','Imperial Hall'];
 const PANOS = ['Lale Bahçesi','İznik Rozeti','Selimiye','Kütahya Kâsesi','Topkapı','Rüstem Paşa','Yeşil Türbe','Mavi Cami','Saray Mutfağı','Hünkâr Sofası'];
 const SCOL = ['#ffffff','#3ee8ff','#ffd84a','#ff5ad8','#7dff8a','#ff9a3c'];
 
@@ -588,6 +593,34 @@ if(P.fast===undefined)P.fast=1;
 P.st=Object.assign({games:P.games||0,lines:0,rozet:0,chain:0,power:0},P.st||{});
 if(P.games>0&&!P.tutDone&&P.tut) P.tutDone=1; // eski sürümden gelen oyuncuya öğretici zorlanmaz
 function save(){ LS.set(SAVE,JSON.stringify(P)); }
+
+/* ================= DİL (TR / EN) ================= */
+const LANG=(P.lang==='tr'||P.lang==='en')?P.lang:(/^tr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'tr')?'tr':'en');
+const Lg=(tr,en)=>LANG==='en'?en:tr;
+const EN_STATIC={
+  sub:'TILE PUZZLE · İLEN GAMES', fest:'🌷 Tulip Festival · <span id="fPts">0</span> pts',
+  jour:'<span class="mi">🕌</span>Master\'s Path<small id="bJLvl">Level 1</small><span class="dot on" id="dJ"></span>',
+  daily:'<span class="mi">🌷</span>Daily Pattern<small id="bDBest">Same board for everyone</small>',
+  bGamesL:'Games', hGiftL:'Reward', hMissL:'Missions', hColL:'Collection', hShopL:'Shop', hSetL:'Settings',
+  skip:'Skip ›', score:'Score', cont:'⚡ Continue · 🪙 60', share:'📤 Share score', home:'Main menu', next:'Next level ▶',
+  gift:'🎁 Daily Reward', claim:'Claim!', close:'Close', great:'Awesome!',
+  t_missions:'Missions', t_collection:'Collection', t_shop:'Shop', t_games:'Games', t_settings:'Settings',
+  festH:'🌷 Tulip Festival · <span id="fTime2"></span>', festP:'Clear a line (+1), collect a tulip (+3), beat a Path level (+10). Rewards are given automatically.',
+  missH:'Daily Missions · <span id="missDate"></span>', setsH:'Tile Sets · 🪙 <span id="colCoins">0</span>',
+  panoH:'Tile Panels <span style="font-size:12px;color:var(--muted)">· One panel every 10 Path levels</span>', shopH:'Boosters · 🪙 <span id="shopCoins">0</span>',
+  cargoD:'From a single van to a global giant: trucks, ships, trains, planes!', webD:'New games, news and play in your browser',
+  setH:'Settings', fast:'🖐️ Fast drag<small>A small finger move sends the piece further</small>', snd:'🔊 Sound effects', vib:'📳 Vibration',
+  cb:'🎨 Colour-blind mode<small>Adds a unique shape to each colour</small>', low:'🪶 Reduced effects<small>Smoother on older phones</small>',
+  lang:'🌐 Language · Dil<small>English / Türkçe</small>', tut:'🎓 Replay tutorial', statsH:'📊 Statistics',
+  pause:'⏸ Break', saved:'Your progress is saved.', resume:'▶ Resume', restart:'↻ Restart', pHome:'🏠 Main menu',
+};
+function applyLang(){
+  document.documentElement.lang=LANG;
+  if(LANG==='en'){ document.title='Mozaika — Tile Puzzle';
+    document.querySelectorAll('[data-i]').forEach(el=>{ const v=EN_STATIC[el.dataset.i]; if(v!==undefined) el.innerHTML=v; });
+    const gh=document.getElementById('gHome'); if(gh) gh.setAttribute('aria-label','Pause'); }
+}
+applyLang();
 
 /* ================= MOTİFLER / RENK ================= */
 const MOTIF = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='white'><circle cx='20' cy='20' r='3.4'/><path d='M20 6.5Q24.5 13 20 16.6Q15.5 13 20 6.5ZM20 33.5Q24.5 27 20 23.4Q15.5 27 20 33.5ZM6.5 20Q13 15.5 16.6 20Q13 24.5 6.5 20ZM33.5 20Q27 15.5 23.4 20Q27 24.5 33.5 20Z'/><path opacity='.6' d='M10.5 10.5Q17 12 17.6 17.6Q12 17 10.5 10.5ZM29.5 10.5Q23 12 22.4 17.6Q28 17 29.5 10.5ZM10.5 29.5Q17 28 17.6 22.4Q12 23 10.5 29.5ZM29.5 29.5Q23 28 22.4 22.4Q28 23 29.5 29.5Z'/></g><g fill='none' stroke='white' stroke-width='1.4' opacity='.7'><path d='M0 7A7 7 0 0 0 7 0M33 0A7 7 0 0 0 40 7M40 33A7 7 0 0 0 33 40M7 40A7 7 0 0 0 0 33'/></g></svg>`;
@@ -792,7 +825,7 @@ function addXp(n){
 }
 let lvlAfter=null;
 function showLevelUp(after){ if(!pendingLvl)return false; const L=pendingLvl; pendingLvl=null; lvlAfter=after||null;
-  $('lTitle').textContent='Usta Seviyesi '+L.lvl+'!';
+  $('lTitle').textContent=Lg('Usta Seviyesi ','Master Level ')+L.lvl+'!';
   $('lRew').innerHTML=`<div>🪙 +${L.coins}</div><div>${BICON[L.boost]} +1</div>`;
   $('ovLvl').classList.add('show'); Snd.play('win'); confetti(80); buzz([30,40,60]); return true; }
 $('lOk').onclick=()=>{ Snd.play('tap'); $('ovLvl').classList.remove('show'); const f=lvlAfter; lvlAfter=null; if(f)f(); else refreshHome(); };
@@ -802,29 +835,29 @@ const FMS=[{p:20,c:40},{p:60,b:'shuffle'},{p:120,c:100},{p:200,b:'bomb'},{p:320,
 function weekStart(){ const d=new Date(); d.setHours(0,0,0,0); const k=(d.getDay()+6)%7; d.setDate(d.getDate()-k); return d; }
 function loadFest(){ const w=dayKey(weekStart()); if(!P.fest||P.fest.w!==w){ P.fest={w,pts:0,got:[]}; save(); } }
 function festLeft(){ const e=weekStart(); e.setDate(e.getDate()+7); const ms=e-new Date(), d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5);
-  return d>0?`${d}g ${h}s`:`${h}s ${Math.floor(ms%36e5/6e4)}dk`; }
+  const m=Math.floor(ms%36e5/6e4); return d>0?Lg(`${d}g ${h}s`,`${d}d ${h}h`):Lg(`${h}s ${m}dk`,`${h}h ${m}m`); }
 function festAdd(n){ if(!n)return; loadFest(); P.fest.pts+=n;
   FMS.forEach((m,i)=>{ if(P.fest.pts>=m.p&&!P.fest.got.includes(i)){ P.fest.got.push(i); if(m.c)P.coins+=m.c; if(m.b)P.boost[m.b]=(P.boost[m.b]||0)+1;
-    setTimeout(()=>{ toast(`🌷 Festival ödülü: ${m.c?'+'+m.c+' 🪙 ':''}${m.b?BICON[m.b]+' +1':''}`); petals(26); renderBoost(); renderCoins(); },900); } });
+    setTimeout(()=>{ toast(`🌷 ${Lg('Festival ödülü','Festival reward')}: ${m.c?'+'+m.c+' 🪙 ':''}${m.b?BICON[m.b]+' +1':''}`); petals(26); renderBoost(); renderCoins(); },900); } });
   save(); }
 function renderFest(){ loadFest(); const max=FMS[FMS.length-1].p;
-  $('fPts').textContent=P.fest.pts; $('fTime').textContent='⏱ '+festLeft(); $('fTime2').textContent='⏱ '+festLeft()+' kaldı';
+  $('fPts').textContent=P.fest.pts; $('fTime').textContent='⏱ '+festLeft(); $('fTime2').textContent='⏱ '+festLeft()+Lg(' kaldı',' left');
   $('fBar').style.width=Math.min(100,P.fest.pts/max*100)+'%';
   $('fMs').innerHTML=FMS.map((m,i)=>`<b class="${P.fest.got.includes(i)?'got':''}" style="left:${m.p/max*100}%">${i===FMS.length-1?'🎁':'🧰'}</b>`).join('');
-  $('fMsl').innerHTML=FMS.map((m,i)=>`<div class="${P.fest.got.includes(i)?'got':''}"><span>${m.b&&!m.c?BICON[m.b]:i===FMS.length-1?'🎁':'🪙'}</span>${m.p} puan<br>${m.c?'+'+m.c:''}${m.c&&m.b?'+':''}${m.b?BICON[m.b]:''}</div>`).join(''); }
+  $('fMsl').innerHTML=FMS.map((m,i)=>`<div class="${P.fest.got.includes(i)?'got':''}"><span>${m.b&&!m.c?BICON[m.b]:i===FMS.length-1?'🎁':'🪙'}</span>${m.p} ${Lg('puan','pts')}<br>${m.c?'+'+m.c:''}${m.c&&m.b?'+':''}${m.b?BICON[m.b]:''}</div>`).join(''); }
 $('fest').onclick=()=>openPanel('missions');
 
 /* ================= GÖREVLER ================= */
 const MPOOL = [
-  {id:'lines', text:n=>`${n} satır/sütun patlat`,        goals:[8,12,16], reward:15},
-  {id:'double',text:n=>`${n} kez tek hamlede 2+ temizle`, goals:[2,3],    reward:20},
-  {id:'score', text:n=>`Tek oyunda ${n} puan yap`,        goals:[500,800,1200], reward:18},
-  {id:'place', text:n=>`${n} parça yerleştir`,            goals:[30,45],  reward:12},
-  {id:'power', text:n=>`${n} güç bloğu kullan`,           goals:[2,3],    reward:20},
-  {id:'pure',  text:n=>`${n} saf renk temizliği yap`,     goals:[1,2],    reward:25},
-  {id:'combo', text:n=>`x${n} komboya ulaş`,              goals:[3,4,5],  reward:20},
-  {id:'rozet', text:n=>`${n} Çini Rozeti yap`,           goals:[2,3,5],  reward:20},
-  {id:'jwin',  text:n=>`Yolculukta ${n} seviye geç`,      goals:[1,2],    reward:25},
+  {id:'lines', text:n=>Lg(`${n} satır/sütun patlat`,`Clear ${n} rows/columns`),                 goals:[8,12,16], reward:15},
+  {id:'double',text:n=>Lg(`${n} kez tek hamlede 2+ temizle`,`Clear 2+ at once, ${n} times`),     goals:[2,3],    reward:20},
+  {id:'score', text:n=>Lg(`Tek oyunda ${n} puan yap`,`Score ${n} in one game`),                 goals:[500,800,1200], reward:18},
+  {id:'place', text:n=>Lg(`${n} parça yerleştir`,`Place ${n} pieces`),                          goals:[30,45],  reward:12},
+  {id:'power', text:n=>Lg(`${n} güç bloğu kullan`,`Use ${n} power blocks`),                     goals:[2,3],    reward:20},
+  {id:'pure',  text:n=>Lg(`${n} saf renk temizliği yap`,`Make ${n} pure-colour clears`),        goals:[1,2],    reward:25},
+  {id:'combo', text:n=>Lg(`Zincir ×${n} yap`,`Reach a ×${n} chain`),                            goals:[3,4,5],  reward:20},
+  {id:'rozet', text:n=>Lg(`${n} Çini Rozeti yap`,`Make ${n} Tile Rosettes`),                    goals:[2,3,5],  reward:20},
+  {id:'jwin',  text:n=>Lg(`Usta'nın Yolu'nda ${n} seviye geç`,`Beat ${n} Master's Path levels`), goals:[1,2],    reward:25},
 ];
 function loadDaily(){
   const key=dayKey();
@@ -840,10 +873,10 @@ function missBump(id,by,isMax){
   let changed=false;
   P.daily.missions.forEach(m=>{ if(m.id!==id||m.done)return;
     m.prog=isMax?Math.max(m.prog,by):m.prog+by;
-    if(m.prog>=m.goal){ m.prog=m.goal; m.done=true; P.coins+=m.reward; changed=true; toast(`🎯 Görev tamam: +${m.reward} 🪙`); } });
+    if(m.prog>=m.goal){ m.prog=m.goal; m.done=true; P.coins+=m.reward; changed=true; toast(`🎯 ${Lg('Görev tamam','Mission complete')}: +${m.reward} 🪙`); } });
   if(changed){ renderCoins();
     if(!P.daily.chest&&P.daily.missions.every(m=>m.done)){ P.daily.chest=true; const k=['hammer','shuffle','bomb'][Math.floor(Math.random()*3)];
-      P.coins+=50; P.boost[k]++; setTimeout(()=>{ toast(`🧰 Sandık açıldı: +50 🪙 ve ${BICON[k]}`); confetti(60); Snd.play('win'); renderBoost(); renderCoins(); },1400); } }
+      P.coins+=50; P.boost[k]++; setTimeout(()=>{ toast(`🧰 ${Lg('Sandık açıldı: +50 🪙 ve','Chest opened: +50 🪙 and')} ${BICON[k]}`); confetti(60); Snd.play('win'); renderBoost(); renderCoins(); },1400); } }
   save();
 }
 
@@ -856,9 +889,9 @@ function openGift(){
   const el=$('gDays'); el.innerHTML='';
   GIFTS.forEach((g,i)=>{ const d=document.createElement('div'); d.className='day'+(g.big?' big':'');
     if(i<today||(!avail&&i===today))d.classList.add('got'); if(avail&&i===today)d.classList.add('today');
-    d.innerHTML=`Gün ${i+1}<span class="di">${g.big?'🎁':g.b?BICON[g.b]:'🪙'}</span>${g.big?'200 🪙 + 💣':g.c?g.c:'x1'}`;
+    d.innerHTML=`${Lg('Gün','Day')} ${i+1}<span class="di">${g.big?'🎁':g.b?BICON[g.b]:'🪙'}</span>${g.big?'200 🪙 + 💣':g.c?g.c:'x1'}`;
     el.appendChild(d); });
-  $('gStreak').textContent=avail?`Seri: ${today} gün · Bugünün ödülü hazır!`:'Bugünkü ödülü aldın. Yarın yine gel!';
+  $('gStreak').textContent=avail?Lg(`Seri: ${today} gün · Bugünün ödülü hazır!`,`Streak: ${today} days · Today's reward is ready!`):Lg('Bugünkü ödülü aldın. Yarın yine gel!','You claimed today\'s reward. Come back tomorrow!');
   $('gClaim').style.display=avail?'':'none';
   $('ovGift').classList.add('show');
 }
@@ -904,13 +937,13 @@ function startGame(m,fresh,isTut){
   $('score').textContent=score;
   $('score').style.display=m==='journey'?'none':'';
   $('goals').classList.toggle('on',m==='journey');
-  $('modeLbl').textContent = m==='daily'?'GÜNÜN DESENİ · '+dayKey():m==='journey'?"USTA'NIN YOLU · SEVİYE "+P.jl:'SERBEST ATÖLYE';
-  $('best').textContent = m==='journey'?('Sv. '+P.jl):Math.max(prevBest,score);
+  $('modeLbl').textContent = m==='daily'?Lg('GÜNÜN DESENİ · ','DAILY PATTERN · ')+dayKey():m==='journey'?Lg("USTA'NIN YOLU · SEVİYE ","MASTER'S PATH · LEVEL ")+P.jl:Lg('SERBEST ATÖLYE','FREE WORKSHOP');
+  $('best').textContent = m==='journey'?(Lg('Sv. ','Lv. ')+P.jl):Math.max(prevBest,score);
   ['ovOver','ovWin'].forEach(i=>$(i).classList.remove('show'));
   ['praise','banner'].forEach(i=>{ $(i).classList.remove('show'); $(i).innerHTML=''; }); bw.querySelectorAll('.pts,.beam,.ring').forEach(e=>e.remove());
   setCombo(run?combo:0); buildBoard(); renderCoins(); renderBoost(); setHint(''); boardEl.classList.remove('hammer'); $('bHammer').classList.remove('on');
   show('game');
-  if(run){ setKiln(run.kiln||0,true); renderTray(true); if(tray.every(t=>!t)) newTray(true); else checkDeadEnd(); toast('▶ Kaldığın yerden devam',true); }
+  if(run){ setKiln(run.kiln||0,true); renderTray(true); if(tray.every(t=>!t)) newTray(true); else checkDeadEnd(); toast(Lg('▶ Kaldığın yerden devam','▶ Picking up where you left off'),true); }
   else { setKiln(0,true); if(!isTut){ newTray(true); P.games++; P.st.games++; } }
   save();
 }
@@ -964,11 +997,11 @@ function winLevel(){
   P.coins+=coinsW; addXp(xpW); festAdd(10);
   P.jstars[L]=Math.max(P.jstars[L]||0,stars); P.jl=L+1; save();
   missBump('jwin',1);
-  $('wTitle').textContent=`Seviye ${L} tamam!`;
+  $('wTitle').textContent=Lg(`Seviye ${L} tamam!`,`Level ${L} complete!`);
   const ss=[...$('wStars').children]; ss.forEach(s=>s.classList.remove('on'));
   ss.forEach((s,i)=>{ if(i<stars) setTimeout(()=>{ s.classList.add('on'); Snd.play('collect'); const r=s.getBoundingClientRect(); sparkle(r.left+r.width/2,r.top+r.height/2,16); buzz(15); },400+i*300); });
   let rew=`<div>🪙 +${coinsW}</div><div>✨ +${xpW} XP</div>`;
-  if(L%10===0){ const pi=Math.floor(L/10)-1; P.coins+=100; save(); rew+=`<div>🖼️ ${PANOS[pi%PANOS.length]} +100 🪙</div>`; }
+  if(L%10===0){ const pi=Math.floor(L/10)-1; P.coins+=100; save(); rew+=`<div>🖼️ ${Lg(PANOS,PANOS_EN)[pi%PANOS.length]} +100 🪙</div>`; }
   $('wRew').innerHTML=rew;
   $('ovWin').classList.add('show'); Snd.play('win'); confetti(140); petals(20); buzz([30,40,30,40,80]);
   renderCoins();
@@ -1126,7 +1159,7 @@ function explodeCells(cells,origin,{power=1,delayStep=22,base=60,num=0}={}){
     grid[r][c]=null;
   });
 }
-const PRAISE=['Güzel!','Usta işi!','Nefis!','Göz kamaştırıcı!','Şaheser!','Efsane!','Ustalar ustası!'];
+const PRAISE=Lg(['Güzel!','Usta işi!','Nefis!','Göz kamaştırıcı!','Şaheser!','Efsane!','Ustalar ustası!'],['Nice!','Masterful!','Lovely!','Dazzling!','Masterpiece!','Legendary!','Master of masters!']);
 /* Çini Rozeti: farklı parçalardan oluşan, aynı renkte 2x2 kare (✦ joker her renge uyar) */
 function findRosettes(g,placed){
   const cells=[], seen=new Set(), sq=new Set();
@@ -1148,7 +1181,7 @@ function addKiln(n){
   if(n<=0)return; let v=kiln+n;
   while(v>=KILN_MAX){ v-=KILN_MAX; const s=tutStep?SPECIALS[0]:SPECIALS[Math.floor(rngFn()*SPECIALS.length)]; kilnQ.push({cells:[[0,0]],color:PALETTE[3],special:s.special,sym:s.sym});
     setTimeout(()=>{ Snd.play('kiln'); const r=$('kiln').getBoundingClientRect(); sparkle(r.left+r.width/2,r.top+r.height/2,30,['#fff1a8','#ffb020','#ff6a2a']);
-      banner(`<div class="cr">🔥</div><div class="rib">Fırından çıktı: ${s.sym}</div>`,1500); buzz([20,30,50]); flushKiln(); },500); }
+      banner(`<div class="cr">🔥</div><div class="rib">${Lg('Fırından çıktı','Fresh from the kiln')}: ${s.sym}</div>`,1500); buzz([20,30,50]); flushKiln(); },500); }
   setKiln(v);
 }
 function flushKiln(){ if(ended||!kilnQ.length||!tray)return; const i=tray.findIndex(t=>!t); if(i<0||tray.every(t=>!t))return;
@@ -1192,28 +1225,28 @@ function resolveLines(placed){
   shake(Math.min(3.2,.6+tot*.5+(combo-1)*.15));
   buzz(tot>=2?[20,30,40]:25);
   if(combo>=3) petals(8+combo*2);
-  if(perfect){ setTimeout(()=>{ banner(`<div class="cr">✨</div><div class="rib">TAHTA TERTEMİZ!</div><div class="num">+300</div>`,2000); Snd.play('win'); confetti(100); petals(30); },350); }
+  if(perfect){ setTimeout(()=>{ banner(`<div class="cr">✨</div><div class="rib">${Lg('TAHTA TERTEMİZ!','SPOTLESS BOARD!')}</div><div class="num">+300</div>`,2000); Snd.play('win'); confetti(100); petals(30); },350); }
   else showPraise(lines,combo,pure,null,rz.count);
   setCombo(combo);
   return lines+rz.count;
 }
 function showPraise(lines,c,pure,special,rz=0){
   const el=$('praise'); let html='';
-  if(special==='bomb')html='<span class="t fx">💥 Patlama!</span>';
-  else if(special==='rainbow')html='<span class="t rz">🌈 Renk Seli!</span>';
-  else if(special==='hammer')html='<span class="t fx">🔨 Kırıldı!</span>';
+  if(special==='bomb')html=`<span class="t fx">💥 ${Lg('Patlama!','Boom!')}</span>`;
+  else if(special==='rainbow')html=`<span class="t rz">🌈 ${Lg('Renk Seli!','Colour Flood!')}</span>`;
+  else if(special==='hammer')html=`<span class="t fx">🔨 ${Lg('Kırıldı!','Smashed!')}</span>`;
   else{
-    if(c>=2) html=`<span class="t">Zincir <b>×${c}</b></span>`;
-    else if(rz&&!lines) html=`<span class="t rz">Çini Rozeti${rz>1?' <b>×'+rz+'</b>':'!'}</span>`;
-    else { const lvl=Math.min(PRAISE.length-1,(lines-1)*2+(rz?1:0)); html=`<span class="t">${lines>=3?lines+' Kat! ':lines===2?'Çifte! ':''}${PRAISE[lvl]}</span>`; }
-    let sub=''; if(rz&&(lines||c>=2)) sub+=`<small>🏵️ Çini Rozeti +${rz*40}</small>`;
-    if(pure>0) sub+=`<small>✨ Saf renk +${pure*50}</small>`;
+    if(c>=2) html=`<span class="t">${Lg('Zincir','Chain')} <b>×${c}</b></span>`;
+    else if(rz&&!lines) html=`<span class="t rz">${Lg('Çini Rozeti','Tile Rosette')}${rz>1?' <b>×'+rz+'</b>':'!'}</span>`;
+    else { const lvl=Math.min(PRAISE.length-1,(lines-1)*2+(rz?1:0)); html=`<span class="t">${lines>=3?lines+Lg(' Kat! ','-Line! '):lines===2?Lg('Çifte! ','Double! '):''}${PRAISE[lvl]}</span>`; }
+    let sub=''; if(rz&&(lines||c>=2)) sub+=`<small>🏵️ ${Lg('Çini Rozeti','Tile Rosette')} +${rz*40}</small>`;
+    if(pure>0) sub+=`<small>✨ ${Lg('Saf renk','Pure colour')} +${pure*50}</small>`;
     if(sub) html+=`<div class="sub">${sub}</div>`;
   }
   el.innerHTML=html; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
 }
 function setCombo(c){
-  const s=$('streak'); if(c>=2){ s.textContent='⛓️ Zincir ×'+c; s.classList.add('on'); bumpEl(s); } else s.classList.remove('on');
+  const s=$('streak'); if(c>=2){ s.textContent=Lg('⛓️ Zincir ×','⛓️ Chain ×')+c; s.classList.add('on'); bumpEl(s); } else s.classList.remove('on');
   $('bordure').classList.toggle('on',c>=2);
   document.documentElement.style.setProperty('--glow',Math.min(1,Math.max(0,(c-1)*.25)));
 }
@@ -1227,7 +1260,7 @@ function checkPhase(){
   if(mode==='journey')return;
   const ph=Math.min(PHASES.length-1,Math.floor(score/1500));
   if(ph>phase){ phase=ph; setBg(PHASES[ph]); Snd.play('phase'); petals(30);
-    setTimeout(()=>banner(`<div class="cr">🌷</div><div class="rib">${PHASE_NAMES[ph]}</div>`,1800),300); }
+    setTimeout(()=>banner(`<div class="cr">🌷</div><div class="rib">${Lg(PHASE_NAMES,PHASE_EN)[ph]}</div>`,1800),300); }
 }
 function afterMove(idx){
   rollScore(); pieces++;
@@ -1235,7 +1268,7 @@ function afterMove(idx){
   if(mode==='daily'&&score>P.daily.best){P.daily.best=score;}
   if(mode!=='journey'){ $('best').textContent=Math.max(prevBest,score);
     if(!bestShown&&prevBest>0&&score>prevBest){ bestShown=true;
-      setTimeout(()=>{ banner(`<div class="cr">🏆</div><div class="rib">YENİ REKOR!</div><div class="num">${score}</div>`,2100); Snd.play('record'); confetti(80); buzz([30,40,60]); },500); } }
+      setTimeout(()=>{ banner(`<div class="cr">🏆</div><div class="rib">${Lg('YENİ REKOR!','NEW RECORD!')}</div><div class="num">${score}</div>`,2100); Snd.play('record'); confetti(80); buzz([30,40,60]); },500); } }
   checkPhase(); save();
   missBump('score',score,true); missBump('combo',maxCombo,true);
   if(idx!==null){ tray[idx]=null; renderTray(false); }
@@ -1283,24 +1316,24 @@ function placeSpecial(idx,p,row,col){
 function checkDeadEnd(){ if(!ended&&tray.some(t=>t)&&!tray.some(fitsAnywhere)) gameOver(); }
 function gameOver(){
   if(ended)return; ended=true; setCombo(0); clearRun();
-  setHint('Sığacak yer kalmadı…'); Snd.play('bad'); buzz(40);
+  setHint(Lg('Sığacak yer kalmadı…','No room left…')); Snd.play('bad'); buzz(40);
   setTimeout(()=>{ for(let r=0;r<N;r++)for(let c=0;c<N;c++){ const d=cellAt(r,c); setTimeout(()=>d.classList.add('dead'),(r+c)*35); } },700);
   addXp(score/10); save();
   setTimeout(()=>{
     setHint('');
     const rec=mode!=='journey'&&score>prevBest&&score>0;
     $('oCard').classList.toggle('rec',rec);
-    $('oCrown').innerHTML=rec?'<div class="medal"><div class="rays"></div><div class="disc"><span>🏆</span></div></div><div class="bestT">Şaheser!</div>':'';
+    $('oCrown').innerHTML=rec?'<div class="medal"><div class="rays"></div><div class="disc"><span>🏆</span></div></div><div class="bestT">'+Lg('Şaheser!','Masterpiece!')+'</div>':'';
     $('oTitle').style.display=rec?'none':'';
-    $('oTitle').textContent=mode==='journey'?'Yer kalmadı!':mode==='daily'?'Günlük bitti':'Oyun bitti';
+    $('oTitle').textContent=mode==='journey'?Lg('Yer kalmadı!','Out of room!'):mode==='daily'?Lg('Günlük bitti','Daily done'):Lg('Oyun bitti','Game over');
     $('oLbl').style.display=mode==='journey'?'none':'';
-    $('oScore').textContent=mode==='journey'?`${goalsLeft().reduce((a,t)=>a+goals[t].need-goals[t].got,0)} hedef kaldı`:score;
+    $('oScore').textContent=mode==='journey'?`${goalsLeft().reduce((a,t)=>a+goals[t].need-goals[t].got,0)} ${Lg('hedef kaldı','goals left')}`:score;
     $('oScore').style.fontSize=mode==='journey'?'30px':'';
     $('oRec').style.display=rec&&prevBest>0?'':'none';
-    if(rec&&prevBest>0){ const pct=Math.round((score-prevBest)/prevBest*100); $('oRec').innerHTML=`Önceki rekor: ${prevBest} <b>+${score-prevBest} · %${pct}</b>`; }
-    $('oNote').textContent=rec?(prevBest>0?'Yeni rekor! Bu pano müzelik.':'İlk rekorun!'):mode==='journey'?'Az kaldı! Devam et ya da tekrar dene.':'Hiçbir parça sığmıyor.';
+    if(rec&&prevBest>0){ const pct=Math.round((score-prevBest)/prevBest*100); $('oRec').innerHTML=`${Lg('Önceki rekor','Previous best')}: ${prevBest} <b>+${score-prevBest} · ${Lg('%'+pct,pct+'%')}</b>`; }
+    $('oNote').textContent=rec?(prevBest>0?Lg('Yeni rekor! Bu pano müzelik.','New record! This board belongs in a museum.'):Lg('İlk rekorun!','Your first record!')):mode==='journey'?Lg('Az kaldı! Devam et ya da tekrar dene.','So close! Continue or try again.'):Lg('Hiçbir parça sığmıyor.','No piece fits.');
     $('oCont').style.display=contUsed?'none':''; $('oCont').disabled=P.coins<60;
-    $('oAgain').textContent=mode==='journey'?'▶ Tekrar dene':'▶ Tekrar oyna';
+    $('oAgain').textContent=mode==='journey'?Lg('▶ Tekrar dene','▶ Try again'):Lg('▶ Tekrar oyna','▶ Play again'); $('oShare').style.display=mode==='journey'||score<=0?'none':'';
     $('ovOver').classList.add('show');
     if(rec){ Snd.play('record'); confetti(); petals(24); buzz([30,40,30,40,80]); } else { Snd.play('over'); buzz(60); }
   },1500);
@@ -1314,18 +1347,28 @@ $('oCont').onclick=()=>{
   Snd.play('bomb'); shake(2.5); showPraise(0,0,0,'bomb');
   setTimeout(()=>{ checkWin(); if(!ended)newTray(); },500);
 };
+$('oShare').onclick=()=>{ Snd.play('tap'); shareScore(); };
+function shareScore(){
+  const url='https://ilengames.com/mozaika/oyna/';
+  const text=mode==='daily'?Lg(`Günün Deseni'nde ${score} puan yaptım! 🌷 Bugün herkese aynı tahta, sen kaç yaparsın?`,`I scored ${score} on today's Daily Pattern in Mozaika! 🌷 Same board for everyone. Can you beat it?`)
+    :Lg(`Mozaika'da ${score} puan yaptım! 🏵️ Geçebilir misin?`,`I scored ${score} in Mozaika! 🏵️ Can you beat it?`);
+  const S=PLG('Share');
+  const done=()=>{}, copy=()=>{ try{ navigator.clipboard.writeText(text+' '+url).then(()=>toast(Lg('📋 Panoya kopyalandı','📋 Copied to clipboard'),true),()=>{}); }catch(e){} };
+  try{ if(S&&PLATFORM!=='web'){ S.share({title:'Mozaika',text,url,dialogTitle:Lg('Skoru paylaş','Share score')}).then(done,done); return; }
+    if(navigator.share){ navigator.share({title:'Mozaika',text,url}).then(done,()=>{}); return; } }catch(e){}
+  copy(); }
 $('oAgain').onclick=()=>{ Snd.play('tap'); $('ovOver').classList.remove('show'); startGame(mode); };
 $('oHome').onclick=()=>{ Snd.play('tap'); $('ovOver').classList.remove('show'); goHome(); };
 
 /* ---------- güçlendiriciler ---------- */
 const BICON={hammer:'🔨',shuffle:'🔄',bomb:'💣'};
 const BPRICE={hammer:40,shuffle:30,bomb:60};
-const BNAME={hammer:'Çekiç',shuffle:'Yenile',bomb:'Bomba'};
+const BNAME=Lg({hammer:'Çekiç',shuffle:'Yenile',bomb:'Bomba'},{hammer:'Hammer',shuffle:'Refresh',bomb:'Bomb'});
 function renderBoost(){ ['hammer','shuffle','bomb'].forEach(k=>{ const q=$('q'+k[0].toUpperCase()+k.slice(1)); const n=P.boost[k]||0;
   q.textContent=n>0?n:'🪙'+BPRICE[k]; q.classList.toggle('buy',n<=0); }); }
 function useBoost(k){
   if(ended)return false;
-  if((P.boost[k]||0)<=0){ if(P.coins<BPRICE[k]){ toast('Yeterli altın yok',true); Snd.play('bad'); return false; } P.coins-=BPRICE[k]; P.boost[k]=1; renderCoins(); }
+  if((P.boost[k]||0)<=0){ if(P.coins<BPRICE[k]){ toast(Lg('Yeterli altın yok','Not enough coins'),true); Snd.play('bad'); return false; } P.coins-=BPRICE[k]; P.boost[k]=1; renderCoins(); }
   return true;
 }
 function consume(k){ P.boost[k]--; save(); renderBoost(); missBump('power',1); }
@@ -1334,7 +1377,7 @@ function hammerOff(){ hammer=false; $('bHammer').classList.remove('on'); boardEl
 $('bHammer').onclick=()=>{
   if(hammer){ hammerOff(); return; }
   if(!useBoost('hammer'))return; renderBoost();
-  hammer=true; $('bHammer').classList.add('on'); boardEl.classList.add('hammer'); setHint('🔨 Kırmak istediğin karoya dokun'); Snd.play('tap');
+  hammer=true; $('bHammer').classList.add('on'); boardEl.classList.add('hammer'); setHint(Lg('🔨 Kırmak istediğin karoya dokun','🔨 Tap the tile you want to smash')); Snd.play('tap');
 };
 boardEl.addEventListener('pointerdown',e=>{
   if(!hammer)return; const d=e.target.closest('.c'); if(!d)return;
@@ -1367,20 +1410,20 @@ function refreshHome(){
   loadDaily(); renderFest();
   $('hLvl').textContent=P.lvl; const need=xpNeed(P.lvl); $('hXp').style.width=Math.min(100,P.xp/need*100)+'%'; $('hXpT').textContent=P.xp+'/'+need;
   $('hCoins').textContent=P.coins; $('hBest').textContent=P.best;
-  $('bJLvl').textContent='Seviye '+P.jl; $('bDBest').textContent=P.daily.best?'🏆 '+P.daily.best:'Herkese aynı tahta';
+  $('bJLvl').textContent=Lg('Seviye ','Level ')+P.jl; $('bDBest').textContent=P.daily.best?'🏆 '+P.daily.best:Lg('Herkese aynı tahta','Same board for everyone');
     $('dGift').classList.toggle('on',giftAvailable());
   const left=P.daily.missions.filter(m=>!m.done).length; $('dMiss').textContent=left; $('dMiss').classList.toggle('on',left>0);
   document.querySelector('#bGames .dot').classList.toggle('on',!P.seenGames);
   const rc=runFor('classic'), rj=runFor('journey'), rd=runFor('daily');
-  $('bClassic').innerHTML=rc?`▶ DEVAM ET <small style="display:block;font-size:13px;font-style:normal;opacity:.9;letter-spacing:0">Skor ${rc.score} · yeni oyun için Mola › Yeniden başla</small>`:'▶ OYNA';
-  if(rj) $('bJLvl').textContent='Seviye '+P.jl+' · devam';
-  if(rd) $('bDBest').textContent='Devam · '+rd.score;
+  $('bClassic').innerHTML=rc?`${Lg('▶ DEVAM ET','▶ CONTINUE')} <small style="display:block;font-size:13px;font-style:normal;opacity:.9;letter-spacing:0">${Lg(`Skor ${rc.score} · yeni oyun için Mola › Yeniden başla`,`Score ${rc.score} · new game: Pause › Restart`)}</small>`:Lg('▶ OYNA','▶ PLAY');
+  if(rj) $('bJLvl').textContent=Lg('Seviye ','Level ')+P.jl+Lg(' · devam',' · continue');
+  if(rd) $('bDBest').textContent=Lg('Devam · ','Continue · ')+rd.score;
 }
 function goHome(){ endTutorial(); $('ovPause').classList.remove('show'); show('home'); ended=true; hammerOff(); setCombo(0); setBg(THEMES[P.theme].bg); refreshHome();
   if(!showLevelUp()&&giftAvailable()) setTimeout(openGift,350); }
 function buildLogo(){
   // logo: her harf bir İznik karosu
-  const word='MOZAİKA', cols=['#3a7bea','#22c7b8','#f0524a','#ffc634','#56c25a','#a66cf0','#ef5fa8'];
+  const word=Lg('MOZAİKA','MOZAIKA'), cols=['#3a7bea','#22c7b8','#f0524a','#ffc634','#56c25a','#a66cf0','#ef5fa8'];
   const h=$('logoT'); h.innerHTML='';
   [...word].forEach((ch,i)=>{ const t=document.createElement('div'); t.className='pb'; setTile(t,cols[i]);
     t.style.animationDelay=(i*.16)+'s'; t.style.setProperty('--rot',(i%2?-4:4)+'deg'); t.innerHTML=`<span>${ch}</span>`; h.appendChild(t); });
@@ -1393,9 +1436,11 @@ $('bJourney').onclick=()=>{ Snd.play('tap'); startGame('journey'); };
 $('bDaily').onclick=()=>{ Snd.play('tap'); startGame('daily'); };
 $('bGames').onclick=()=>{ P.seenGames=1; save(); openPanel('games'); refreshHome(); };
 $('gCargo').onclick=()=>{ Snd.play('tap');
-  if(PLATFORM==='ios'){ toast('Cargo Empire çok yakında App Store\'da!',true); return; }
-  const url='https://play.google.com/store/apps/details?id=com.ilengames.cargoempire';
-  try{ if(PLATFORM==='android') location.href=url; else window.open(url,'_blank'); }catch(e){} };
+  if(PLATFORM==='ios'){ toast(Lg('Cargo Empire çok yakında App Store\'da!','Cargo Empire is coming soon to the App Store!'),true); return; }
+  openUrl('https://play.google.com/store/apps/details?id=com.ilengames.cargoempire'); };
+$('gWeb').onclick=()=>{ Snd.play('tap'); openUrl('https://ilengames.com/'+(LANG==='en'?'?lang=en':'')); };
+function openUrl(url){ const B=PLG('Browser');
+  try{ if(B&&PLATFORM!=='web'){ B.open({url}); return; } if(PLATFORM==='android') location.href=url; else window.open(url,'_blank'); }catch(e){} }
 $('hGift').onclick=()=>{ Snd.play('tap'); openGift(); };
 $('hMiss').onclick=()=>openPanel('missions');
 $('hCol').onclick=()=>openPanel('collection');
@@ -1409,12 +1454,13 @@ function renderMissions(){
   P.daily.missions.forEach(m=>{
     const row=document.createElement('div'); row.className='mrow'+(m.done?' done':'');
     const pct=Math.min(100,Math.round(m.prog/m.goal*100));
-    row.innerHTML=`<div class="mi"><div class="mt">${m.done?'✅ ':''}${m.text}</div><div class="mp"><i style="width:${pct}%"></i></div></div>
-      <div class="mr">${m.done?'Alındı':('+'+m.reward+' 🪙')}<br><small style="color:var(--muted)">${Math.min(m.prog,m.goal)}/${m.goal}</small></div>`;
+    const mp=MPOOL.find(x=>x.id===m.id), mtext=mp?mp.text(m.goal):m.text;
+    row.innerHTML=`<div class="mi"><div class="mt">${m.done?'✅ ':''}${mtext}</div><div class="mp"><i style="width:${pct}%"></i></div></div>
+      <div class="mr">${m.done?Lg('Alındı','Claimed'):('+'+m.reward+' 🪙')}<br><small style="color:var(--muted)">${Math.min(m.prog,m.goal)}/${m.goal}</small></div>`;
     el.appendChild(row);
   });
   $('chest').style.opacity=P.daily.chest?.5:1;
-  $('chest').querySelector('div').innerHTML=P.daily.chest?'✅ Bugünün sandığı açıldı! Yarın yeni görevler.':'Üç görevi bitir, <b>sandığı</b> aç: 🪙 50 + rastgele güçlendirici';
+  $('chest').querySelector('div').innerHTML=P.daily.chest?Lg('✅ Bugünün sandığı açıldı! Yarın yeni görevler.','✅ Today\'s chest is open! New missions tomorrow.'):Lg('Üç görevi bitir, <b>sandığı</b> aç: 🪙 50 + rastgele güçlendirici','Finish all three missions to open the <b>chest</b>: 🪙 50 + a random booster');
 }
 function renderThemes(){
   const el=$('themes'); el.innerHTML='';
@@ -1424,24 +1470,24 @@ function renderThemes(){
     const sw=document.createElement('div'); sw.className='sw'; sw.style.background=`linear-gradient(180deg,${t.bg[0]},${t.bg[1]})`;
     t.pal.forEach(c=>{ const i=document.createElement('i'); setTile(i,c); sw.appendChild(i); });
     card.appendChild(sw);
-    card.insertAdjacentHTML('beforeend',`<div class="tn">${t.name}</div><div class="tc">${owned?'Çini seti':('🪙 '+t.cost)}</div>`);
+    card.insertAdjacentHTML('beforeend',`<div class="tn">${Lg(t.name,t.en)}</div><div class="tc">${owned?Lg('Çini seti','Tile set'):('🪙 '+t.cost)}</div>`);
     const btn=document.createElement('button');
-    if(owned){ btn.className='use'+(active?' active':''); btn.textContent=active?'Kullanılıyor':'Kullan';
+    if(owned){ btn.className='use'+(active?' active':''); btn.textContent=active?Lg('Kullanılıyor','In use'):Lg('Kullan','Use');
       btn.onclick=()=>{ Snd.play('tap'); applyTheme(id); renderThemes(); }; }
-    else { btn.className='buy'; btn.textContent='Aç'; btn.disabled=P.coins<t.cost;
+    else { btn.className='buy'; btn.textContent=Lg('Aç','Unlock'); btn.disabled=P.coins<t.cost;
       btn.onclick=()=>{ if(P.coins<t.cost)return; P.coins-=t.cost; P.unlocked.push(id); applyTheme(id); renderCoins(); renderThemes();
-        Snd.play('win'); const r=btn.getBoundingClientRect(); sparkle(r.left+r.width/2,r.top,30); confetti(60); toast(t.name+' açıldı! 🎉',true); }; }
+        Snd.play('win'); const r=btn.getBoundingClientRect(); sparkle(r.left+r.width/2,r.top,30); confetti(60); toast(Lg(t.name+' açıldı! 🎉',t.en+' unlocked! 🎉'),true); }; }
     card.appendChild(btn); el.appendChild(card);
   });
   const pe=$('panos'); pe.innerHTML='';
-  PANOS.forEach((name,pi)=>{
+  Lg(PANOS,PANOS_EN).forEach((name,pi)=>{
     const lo=pi*10+1, done=Math.max(0,Math.min(10,P.jl-lo));
     const card=document.createElement('div'); card.className='pano';
     const art=document.createElement('div'); art.className='art';
     const r=mulberry32(pi*31+7), pal=Object.values(THEMES)[pi%5].pal;
     for(let k=0;k<16;k++){ const i=document.createElement('i'); if(k<Math.round(done*1.6)) setTile(i,pal[Math.floor(r()*pal.length)]); else i.className='off'; art.appendChild(i); }
     card.appendChild(art);
-    card.insertAdjacentHTML('beforeend',`<div class="tn">${done>=10?'🏆 ':''}${name}</div><div class="tc">Seviye ${lo}–${lo+9} · ${done}/10</div>`);
+    card.insertAdjacentHTML('beforeend',`<div class="tn">${done>=10?'🏆 ':''}${name}</div><div class="tc">${Lg('Seviye','Levels')} ${lo}–${lo+9} · ${done}/10</div>`);
     pe.appendChild(card);
   });
 }
@@ -1449,7 +1495,7 @@ function renderShop(){
   const el=$('shop'); el.innerHTML='';
   ['hammer','shuffle','bomb'].forEach(k=>{
     const d=document.createElement('div'); d.className='sitem';
-    const desc={hammer:'Tek karoyu kır',shuffle:'Parçaları yenile',bomb:'Tepsiye bomba koy'}[k];
+    const desc=Lg({hammer:'Tek karoyu kır',shuffle:'Parçaları yenile',bomb:'Tepsiye bomba koy'},{hammer:'Smash a single tile',shuffle:'Refresh your pieces',bomb:'Put a bomb in the tray'})[k];
     d.innerHTML=`<div class="si">${BICON[k]}</div><div class="tn">${BNAME[k]} · x${P.boost[k]||0}</div><div class="tc">${desc}</div>`;
     const b=document.createElement('button'); b.className='buy'; b.textContent='🪙 '+BPRICE[k]; b.disabled=P.coins<BPRICE[k];
     b.onclick=()=>{ if(P.coins<BPRICE[k])return; P.coins-=BPRICE[k]; P.boost[k]=(P.boost[k]||0)+1; renderCoins(); renderShop(); renderBoost();
@@ -1457,7 +1503,7 @@ function renderShop(){
     d.appendChild(b); el.appendChild(d);
   });
   const d=document.createElement('div'); d.className='sitem';
-  d.innerHTML=`<div class="si">🧰</div><div class="tn">Usta Paketi</div><div class="tc">🔨2 + 🔄2 + 💣2</div>`;
+  d.innerHTML=`<div class="si">🧰</div><div class="tn">${Lg('Usta Paketi','Master Pack')}</div><div class="tc">🔨2 + 🔄2 + 💣2</div>`;
   const b=document.createElement('button'); b.className='buy'; b.textContent='🪙 220'; b.disabled=P.coins<220;
   b.onclick=()=>{ if(P.coins<220)return; P.coins-=220; ['hammer','shuffle','bomb'].forEach(k=>P.boost[k]=(P.boost[k]||0)+2); renderCoins(); renderShop(); renderBoost(); Snd.play('win'); confetti(50); };
   d.appendChild(b); el.appendChild(d);
@@ -1475,10 +1521,12 @@ $('tgCb').onclick=()=>{ P.cb=P.cb?0:1; save(); syncToggles(); Snd.play('tap'); }
 $('tgLow').onclick=()=>{ P.lowfx=P.lowfx?0:1; save(); syncToggles(); Snd.play('tap'); };
 $('sTut').onclick=()=>{ $('panel').classList.remove('show'); Snd.play('tap'); startTutorial(); };
 function renderStats(){ const S=P.st;
-  $('stats').innerHTML=[['🎮 Oyun',S.games],['🏆 En iyi skor',P.best],['➖ Satır/sütun',S.lines],['🏵️ Çini Rozeti',S.rozet],['⛓️ En uzun zincir','×'+S.chain],['💣 Güç bloğu',S.power],['🕌 Usta\'nın Yolu','Sv. '+P.jl],['⭐ Toplam yıldız',Object.values(P.jstars).reduce((a,b)=>a+b,0)]]
+  $('stats').innerHTML=[[Lg('🎮 Oyun','🎮 Games'),S.games],[Lg('🏆 En iyi skor','🏆 Best score'),P.best],[Lg('➖ Satır/sütun','➖ Rows/columns'),S.lines],[Lg('🏵️ Çini Rozeti','🏵️ Tile Rosettes'),S.rozet],[Lg('⛓️ En uzun zincir','⛓️ Longest chain'),'×'+S.chain],[Lg('💣 Güç bloğu','💣 Power blocks'),S.power],[Lg('🕌 Usta\'nın Yolu','🕌 Master\'s Path'),Lg('Sv. ','Lv. ')+P.jl],[Lg('⭐ Toplam yıldız','⭐ Total stars'),Object.values(P.jstars).reduce((a,b)=>a+b,0)]]
     .map(([k,v])=>`<div><b>${v}</b>${k}</div>`).join(''); }
 $('tgSnd').onclick=()=>{ P.snd=P.snd?0:1; save(); syncToggles(); Snd.play('tap'); };
 $('tgVib').onclick=()=>{ P.vib=P.vib?0:1; save(); syncToggles(); buzz(30); };
+$('tgLang').textContent=LANG==='en'?'EN':'TR';
+$('tgLang').onclick=()=>{ Snd.play('tap'); saveRun(); P.lang=LANG==='en'?'tr':'en'; save(); setTimeout(()=>location.reload(),120); };
 $('tgFast').onclick=()=>{ P.fast=P.fast?0:1; save(); syncToggles(); Snd.play('tap'); };
 $('scrim').onclick=()=>{ $('panel').classList.remove('show'); refreshHome(); };
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ Snd.play('tap'); switchTab(b.dataset.tab); });
@@ -1501,19 +1549,19 @@ $('pHome').onclick=()=>{ Snd.play('tap'); $('ovPause').classList.remove('show');
 /* ================= ETKİLEŞİMLİ ÖĞRETİCİ ================= */
 let tutStep=0, lastRes={lines:0,rz:0,sp:0}, handAnim=null;
 const TUT=[
-  {txt:'Parçayı sürükleyip boşluğa bırak.<br><b>Satır ya da sütun dolunca patlar!</b>',
+  {txt:Lg('Parçayı sürükleyip boşluğa bırak.<br><b>Satır ya da sütun dolunca patlar!</b>','Drag the piece into the gap.<br><b>Full rows and columns burst!</b>'),
    setup(){ for(let c=0;c<N;c++) if(c!==5) grid[6][c]={col:PALETTE[(c*3)%8],pid:300+c}; grid[5][1]={col:PALETTE[1],pid:399};
      return {tray:[null,{cells:[[0,0],[1,0]],color:PALETTE[0]},null],slot:1,at:[5,5]}; },
    ok:()=>lastRes.lines>0},
-  {txt:'Şimdi Mozaika\'nın sırrı: <b>aynı renkten 2×2 kare</b> kur.<br>🏵️ Çini Rozeti açılır ve patlar!',
+  {txt:Lg('Şimdi Mozaika\'nın sırrı: <b>aynı renkten 2×2 kare</b> kur.<br>🏵️ Çini Rozeti açılır ve patlar!','Now Mozaika\'s secret: build a <b>2×2 square of one colour</b>.<br>🏵️ A Tile Rosette opens and bursts!'),
    setup(){ grid[3][2]={col:PALETTE[2],pid:410}; grid[4][2]={col:PALETTE[2],pid:410}; grid[2][6]={col:PALETTE[4],pid:411}; grid[6][1]={col:PALETTE[5],pid:412};
      return {tray:[{cells:[[0,0],[1,0]],color:PALETTE[2]},null,null],slot:0,at:[3,3]}; },
    ok:()=>lastRes.rz>0},
-  {txt:'Her patlama 🔥 <b>Fırın</b>ı ısıtır.<br>Fırın dolunca tepsine bir <b>güç bloğu</b> pişer!',
+  {txt:Lg('Her patlama 🔥 <b>Fırın</b>ı ısıtır.<br>Fırın dolunca tepsine bir <b>güç bloğu</b> pişer!','Every burst heats the 🔥 <b>Kiln</b>.<br>When it\'s full, a <b>power block</b> bakes into your tray!'),
    setup(){ setKiln(KILN_MAX-1,true); for(let r=0;r<N;r++) if(r!==2) grid[r][7]={col:PALETTE[(r*5)%8],pid:500+r};
      return {tray:[null,null,{cells:[[0,0]],color:PALETTE[6]}],slot:2,at:[2,7]}; },
    ok:()=>lastRes.lines>0},
-  {txt:'Fırından 💣 <b>bomba</b> çıktı! Kalabalık bir yere bırak:<br>etrafındaki 3×3 alanı temizler.',
+  {txt:Lg('Fırından 💣 <b>bomba</b> çıktı! Kalabalık bir yere bırak:<br>etrafındaki 3×3 alanı temizler.','A 💣 <b>bomb</b> came out of the kiln! Drop it somewhere crowded:<br>it clears the 3×3 area around it.'),
    setup(){ [[2,2],[2,3],[2,4],[3,2],[3,4],[4,2],[4,3],[4,4],[1,1],[5,5]].forEach(([r,c],i)=>grid[r][c]={col:PALETTE[i%8],pid:600+i}); kilnQ=[];
      return {tray:[null,{cells:[[0,0]],color:PALETTE[3],special:'bomb',sym:'💣'},null],slot:1,at:[3,3]}; },
    ok:()=>lastRes.sp>0},
@@ -1550,10 +1598,10 @@ function tutAfter(){
   if(TUT[tutStep-1].ok()){
     tutStep++;
     if(tutStep>TUT.length){ tutStep=0; P.tutDone=1; save(); $('coach').classList.remove('on');
-      setTimeout(()=>{ banner(`<div class="cr">🎉</div><div class="rib">Hazırsın, usta!</div>`,1800); Snd.play('win'); confetti(90); },500);
+      setTimeout(()=>{ banner(`<div class="cr">🎉</div><div class="rib">${Lg('Hazırsın, usta!','You\'re ready, master!')}</div>`,1800); Snd.play('win'); confetti(90); },500);
       setTimeout(()=>{ document.querySelector('.boosters').style.visibility=''; startGame('classic',true); },2400); return; }
     setTimeout(tutSetup,1200);
-  } else { $('coachT').innerHTML='Neredeyse! Elin gösterdiği yere bırak 👇'; setTimeout(tutSetup,1100); }
+  } else { $('coachT').innerHTML=Lg('Neredeyse! Elin gösterdiği yere bırak 👇','Almost! Drop it where the hand points 👇'); setTimeout(tutSetup,1100); }
 }
 function endTutorial(){ if(!tutStep)return; tutStep=0; hideHand(); $('coach').classList.remove('on'); document.querySelector('.boosters').style.visibility=''; }
 $('coachSkip').onclick=()=>{ Snd.play('tap'); endTutorial(); P.tutDone=1; save(); startGame('classic',true); };
