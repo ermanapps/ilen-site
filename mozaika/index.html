@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mozaika · Çini Bulmaca · İlen Games</title>
+<meta name="description" content="Mozaika: Türk çinisinden ilham alan özgün bir blok bulmaca. Aynı renkte 2×2 kur, Çini Rozeti patlat; Fırını ısıt, güç bloklarını kazan. Tarayıcıda hemen oyna.">
+<meta name="theme-color" content="#2b3a9c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ilengames.com/mozaika/">
+<meta property="og:title" content="Mozaika · Çini Bulmaca">
+<meta property="og:description" content="Türk çinisinden ilham alan özgün bir blok bulmaca. Çini Rozeti, Fırın, Usta'nın Yolu ve Hicaz müziği.">
+<meta property="og:image" content="https://ilengames.com/img/mozaika/og.jpg">
+<meta property="og:site_name" content="İlen Games">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/mozaika/icon-192.png">
+<link rel="apple-touch-icon" href="../img/mozaika/icon-192.png">
+<link rel="canonical" href="https://ilengames.com/mozaika/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Mozaika","alternateName":"Mozaika - Çini Bulmaca","url":"https://ilengames.com/mozaika/","image":"https://ilengames.com/img/mozaika/og.jpg","description":"An original block puzzle inspired by Turkish tiles. Build same-colored 2x2 squares to burst Tile Rosettes, heat the kiln to earn power blocks.","genre":["Puzzle","Casual"],"gamePlatform":["Android","iOS","Web browser"],"applicationCategory":"Game","inLanguage":["tr"],"publisher":{"@type":"Organization","name":"İlen Games","url":"https://ilengames.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --bg:#141b45;--bg2:#1c2457;--panel:#232d6b;--panel2:#2b377d;--fg:#f2f4ff;--muted:#b9c3f0;--dim:#8590c4;--line:#34408a;
+  --gold:#ffd36b;--gold2:#ffb020;--teal:#22c7b8;--rose:#ef5fa8;--max:1120px;
+  --font:'Barlow',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--head:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--font);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+[data-l]{display:none!important}
+html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!important}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);font-weight:900;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,52px)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.lead{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:620px}
+.sec{padding:clamp(70px,10vw,120px) 0;position:relative}
+.sec.alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-head .lead{margin:14px auto 0}
+.pat{position:absolute;inset:0;pointer-events:none;background-image:var(--motif);background-size:120px;opacity:.05}
+
+/* çini karo */
+.t{position:relative;border-radius:18%;
+  background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),linear-gradient(155deg,var(--hi) 0%,var(--bc) 40%,var(--lo) 100%);
+  box-shadow:inset 0 .07em 0 rgba(255,255,255,.5),inset .05em 0 0 rgba(255,255,255,.22),inset 0 -.1em 0 var(--dk),inset -.05em 0 0 rgba(0,0,0,.2),0 .05em .12em rgba(0,0,0,.35)}
+.t::before{content:"";position:absolute;inset:10%;background-image:var(--motif);background-size:100% 100%;opacity:.4;mix-blend-mode:soft-light}
+.t::after{content:"";position:absolute;left:12%;right:12%;top:8%;height:30%;border-radius:40% 40% 50% 50%/60% 60% 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+.c0{--bc:#3a7bea;--hi:#75a3f0;--lo:#2e62bb;--dk:#204487}.c1{--bc:#22c7b8;--hi:#64d8cd;--lo:#1b9f93;--dk:#136d65}
+.c2{--bc:#f0524a;--hi:#f5867f;--lo:#c0413b;--dk:#842d29}.c3{--bc:#ffc634;--hi:#ffd771;--lo:#cc9e29;--dk:#8c6d1d}
+.c4{--bc:#56c25a;--hi:#89d48c;--lo:#459b48;--dk:#2f6b31}.c5{--bc:#a66cf0;--hi:#c198f5;--lo:#8556c0;--dk:#5b3b84}
+.c6{--bc:#ef5fa8;--hi:#f48fc2;--lo:#bf4c86;--dk:#83345c}.c7{--bc:#ff8a3d;--hi:#ffad77;--lo:#cc6e31;--dk:#8c4c22}
+
+/* gezinme */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(20,27,69,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.nav .home{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:14px;color:var(--muted)}
+.nav .home img{height:30px;width:auto}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-weight:700;font-size:15px;color:var(--muted)}
+.nav ul a:hover{color:#fff}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:10px;padding:3px}
+.lang button{border:0;background:none;color:var(--muted);font:700 13px var(--font);padding:6px 9px;border-radius:8px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#3a2200}
+@media (max-width:760px){.nav ul{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;
+  background:radial-gradient(90% 70% at 70% 10%,#5a7cf0 0%,#2b3a9c 45%,var(--bg) 100%)}
+.hero .rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero .rain .t{position:absolute;top:-60px;width:var(--s);height:var(--s);font-size:var(--s);opacity:.55;animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes fall{to{transform:translateY(calc(100svh + 140px)) rotate(var(--r))}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%}
+.logo{display:flex;gap:clamp(4px,.8vw,9px);margin:18px 0 22px}
+.logo .t{width:clamp(40px,6.4vw,74px);height:clamp(46px,7.3vw,84px);font-size:clamp(40px,6.4vw,74px);display:flex;align-items:center;justify-content:center;
+  color:#fff;font:900 clamp(28px,4.6vw,54px) var(--head);text-shadow:0 .06em 0 rgba(0,0,0,.3);animation:bob 3.2s ease-in-out infinite}
+.logo .t span{position:relative;z-index:2}
+.logo .t:nth-child(odd){--rot:3deg}.logo .t:nth-child(even){--rot:-3deg}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(var(--rot))}}
+.hero h1{font-size:clamp(22px,3vw,32px);color:var(--gold);font-weight:900;letter-spacing:.06em}
+.hero .lead{margin:14px 0 0;font-size:clamp(17px,2vw,21px);color:#dfe4ff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 24px;border-radius:16px;font:900 18px var(--head);text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(180deg,#ffd56a,#f59a16);color:#3a2200;box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 6px 0 #b8670a,0 14px 30px -6px rgba(255,160,20,.6)}
+.btn.pri:active{transform:translateY(4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 2px 0 #b8670a}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);cursor:default}
+.btn.ghost:hover{transform:none}
+.btn svg{width:22px;height:22px;flex:none}
+.btn>span{display:flex;flex-direction:column;align-items:flex-start}
+.btn small{display:block;font:700 11px var(--font);opacity:.75;line-height:1;text-transform:uppercase;letter-spacing:.08em}
+.btn b{display:block;line-height:1.15;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:13px;font-weight:700;color:var(--muted);background:rgba(0,0,0,.2);border-radius:20px;padding:5px 12px}
+
+.phone{position:relative;justify-self:center;width:min(320px,74vw);aspect-ratio:9/16;border-radius:44px;padding:11px;background:linear-gradient(160deg,#2a2f45,#0c0f1c);
+  box-shadow:0 0 0 2px #5a6080,0 40px 80px -20px rgba(0,0,0,.7),0 0 120px rgba(120,160,255,.25);transform:rotate(3deg)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#1c2457}
+.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.phone .scr img.on{opacity:1}
+.phone .badge{position:absolute;left:-26px;bottom:60px;padding:10px 14px;border-radius:16px;background:#fffdf4;color:#3a2a10;font-weight:700;font-size:14px;
+  box-shadow:0 0 0 3px var(--gold),0 14px 30px rgba(0,0,0,.4);transform:rotate(-6deg);max-width:200px;line-height:1.3}
+.phone .badge b{color:#1d3fae}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.logo,.ctas,.chips{justify-content:center}.hero .lead{margin-inline:auto}.phone{margin-top:30px}}
+
+/* mekanik kartları */
+.mech{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:26px;padding:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 40px -20px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.mcard h3{font-size:26px;margin:18px 0 8px}
+.mcard p{margin:0;color:var(--muted);font-size:16px}
+.mcard .tag{position:absolute;z-index:3;top:34px;right:34px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#3a2200;background:var(--gold);border-radius:20px;padding:3px 10px}
+.demo{height:190px;border-radius:18px;background:#141b45;box-shadow:inset 0 3px 12px rgba(0,0,0,.5);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mini{display:grid;grid-template-columns:repeat(4,34px);grid-template-rows:repeat(4,34px);gap:4px;position:relative}
+.mini i{border-radius:6px;background:#1f2860;box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
+.mini .t{font-size:34px;border-radius:6px}
+/* rozet demosu */
+.d-rz .a{grid-area:2/2}.d-rz .b{grid-area:3/2}
+.d-rz .p1{grid-area:2/3;animation:drop 4s infinite}.d-rz .p2{grid-area:3/3;animation:drop 4s infinite}
+.d-rz .sq{animation:popq 4s infinite}
+@keyframes drop{0%,10%{transform:translate(60px,120px);opacity:0}30%{transform:none;opacity:1}55%{transform:none;filter:none}62%{filter:brightness(2.2);transform:scale(1.15)}72%,100%{transform:scale(0);opacity:0}}
+@keyframes popq{0%,55%{transform:none;filter:none;opacity:1}62%{filter:brightness(2.2);transform:scale(1.15)}72%,92%{transform:scale(0);opacity:0}100%{transform:none;opacity:1}}
+.d-rz .ros{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;background-image:var(--gmotif);background-size:100%;opacity:0;animation:ros 4s infinite;filter:drop-shadow(0 0 14px rgba(255,220,120,.9))}
+@keyframes ros{0%,58%{opacity:0;transform:scale(.2) rotate(-90deg)}70%{opacity:1;transform:scale(1.1) rotate(0)}85%{opacity:0;transform:scale(1.5) rotate(40deg)}100%{opacity:0}}
+/* fırın demosu */
+.kd{width:78%;display:flex;flex-direction:column;align-items:center;gap:16px}
+.kd .bar{width:100%;height:18px;border-radius:10px;background:rgba(0,0,0,.4);overflow:hidden;box-shadow:0 0 0 2px rgba(255,214,120,.3)}
+.kd .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6a2a,#ffb020,#fff1a8);animation:heat 4.5s infinite}
+@keyframes heat{0%{width:0}15%{width:30%}35%{width:30%}45%{width:62%}60%{width:62%}70%{width:100%}82%{width:100%}88%,100%{width:0}}
+.kd .fl{font-size:34px;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(1.15) rotate(-6deg);filter:drop-shadow(0 0 10px #ff8a2a)}}
+.kd .out{display:flex;gap:10px}
+.kd .out .t{width:52px;height:52px;font-size:52px;display:flex;align-items:center;justify-content:center;opacity:0;animation:baked 4.5s infinite}
+.kd .out .t span{position:relative;z-index:2;font-size:28px}
+.kd .out .t:nth-child(2){animation-delay:.1s}.kd .out .t:nth-child(3){animation-delay:.2s}
+@keyframes baked{0%,70%{opacity:0;transform:scale(.3) translateY(-30px)}78%{opacity:1;transform:scale(1.15)}84%,96%{opacity:1;transform:none}100%{opacity:0}}
+/* zincir demosu */
+.d-ch .row{animation:clr 4.8s infinite}.d-ch .row.r2{animation-name:clr2}
+@keyframes clr{0%,25%{transform:none;opacity:1;filter:none}30%{filter:brightness(2.2);transform:scaleY(1.1)}38%,92%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:none}}
+@keyframes clr2{0%,55%{transform:none;opacity:1;filter:none}60%{filter:brightness(2.2);transform:scaleY(1.1)}68%,92%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:none}}
+.d-ch .lbl{position:absolute;font:900 30px var(--head);color:#fff;padding:4px 16px;border-radius:30px;background:radial-gradient(120% 140% at 50% 0%,#4f8cff,#1d3fae);box-shadow:0 0 0 3px var(--gold);opacity:0;animation:lb 4.8s infinite}
+.d-ch .lbl.l2{animation-name:lb2}
+@keyframes lb{0%,28%{opacity:0;transform:scale(.4)}34%{opacity:1;transform:scale(1.1)}48%{opacity:1;transform:scale(1)}54%,100%{opacity:0}}
+@keyframes lb2{0%,58%{opacity:0;transform:scale(.4)}64%{opacity:1;transform:scale(1.15)}82%{opacity:1}88%,100%{opacity:0}}
+@media (max-width:900px){.mech{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+
+/* özellik ızgarası */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:20px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.f .ic{font-size:30px;width:56px;height:56px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25)}
+.f h3{font-size:19px;margin:2px 0 4px}
+.f p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+@media (max-width:900px){.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.feat{grid-template-columns:1fr}}
+
+/* adımlar */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{padding:26px;border-radius:22px;background:linear-gradient(180deg,var(--panel2),var(--panel));position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:900 20px var(--head);color:#3a2200;background:linear-gradient(180deg,#ffe58a,#ffb520);box-shadow:0 4px 0 #b8670a}
+.step h3{font-size:21px;margin:12px 0 6px}.step p{margin:0;color:var(--muted);font-size:15.5px}
+@media (max-width:800px){.steps{grid-template-columns:1fr}}
+
+/* galeri */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 24px;scrollbar-width:thin}
+.gal img{width:min(260px,64vw);flex:none;border-radius:22px;scroll-snap-align:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.7)}
+@media (min-width:1200px){.gal{justify-content:center}}
+
+/* çağrı */
+.cta{margin-top:20px;padding:clamp(36px,6vw,60px);border-radius:30px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(80% 140% at 50% 0%,rgba(255,211,107,.25),transparent 60%),linear-gradient(180deg,#2f4bc4,#1d2a80);box-shadow:inset 0 0 0 2px rgba(255,211,107,.4)}
+.cta .icon{width:110px;height:110px;border-radius:26px;margin:0 auto 20px;box-shadow:0 16px 40px -10px rgba(0,0,0,.7)}
+.cta .lead{margin:12px auto 0}.cta .ctas{justify-content:center}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(0,0,0,.2);text-decoration:none;font-weight:700;font-size:14px;color:#dfe4ff}
+.links a:hover{background:rgba(0,0,0,.35)}
+footer{border-top:1px solid var(--line);margin-top:clamp(60px,9vw,100px);padding:30px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"></a>
+    <ul>
+      <li><a href="#farki"><span data-l="tr">Farkı</span><span data-l="en">What's new</span></a></li>
+      <li><a href="#ozellikler"><span data-l="tr">Özellikler</span><span data-l="en">Features</span></a></li>
+      <li><a href="#galeri"><span data-l="tr">Galeri</span><span data-l="en">Gallery</span></a></li>
+      <li><a href="oyna/"><span data-l="tr">Oyna</span><span data-l="en">Play</span></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language"><button data-set="tr">TR</button><button data-set="en">EN</button></div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="pat"></div>
+  <div class="rain" id="rain"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span data-l="tr">İlen Games'in yeni oyunu</span><span data-l="en">The new game from İlen Games</span></div>
+      <div class="logo" aria-label="Mozaika"><div class="t c0"><span>M</span></div><div class="t c1"><span>O</span></div><div class="t c2"><span>Z</span></div><div class="t c3"><span>A</span></div><div class="t c4"><span>İ</span></div><div class="t c5"><span>K</span></div><div class="t c6"><span>A</span></div></div>
+      <h1><span data-l="tr">ÇİNİ BULMACA</span><span data-l="en">TILE PUZZLE</span></h1>
+      <p class="lead"><span data-l="tr">Türk çinisinden ilham alan, bambaşka kurallara sahip bir blok bulmaca. Aynı renkte 2×2 kur, <b>Çini Rozeti</b> patlat. Fırını ısıt, güç bloklarını kazan.</span><span data-l="en">A block puzzle inspired by Turkish tiles, with rules of its own. Build same-colored 2×2 squares to burst a <b>Tile Rosette</b>. Heat the kiln and earn power blocks.</span></p>
+      <div class="ctas">
+        <a class="btn pri" href="oyna/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span><small data-l="tr">Ücretsiz · indirmeden</small><small data-l="en">Free · no download</small><b data-l="tr">Tarayıcıda oyna</b><b data-l="en">Play in browser</b></span></a>
+        <span class="btn ghost"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .4.4.6.7.4l10.6-9.4a.5.5 0 0 0 0-.8L4.7 2.2c-.3-.2-.7 0-.7.4Zm12.8 7.1 2.9 1.7c.4.2.4.8 0 1.1l-2.9 1.7-2.6-2.3 2.6-2.2Z"/></svg><span><small data-l="tr">Yakında</small><small data-l="en">Coming soon</small><b>Google Play</b></span></span>
+        <span class="btn ghost"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3.1.7 2-1.1 2.8-2.3c.9-1.3 1.2-2.5 1.2-2.6 0 0-2.4-.9-2.4-3.7ZM14.2 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg><span><small data-l="tr">Yakında</small><small data-l="en">Coming soon</small><b>App Store</b></span></span>
+      </div>
+      <div class="chips"><span data-l="tr">🎵 Hicaz makamında müzik</span><span data-l="en">🎵 Music in the Hijaz maqam</span><span data-l="tr">📴 Çevrimdışı oynanır</span><span data-l="en">📴 Plays offline</span><span data-l="tr">👤 Hesap gerekmez</span><span data-l="en">👤 No account needed</span></div>
+    </div>
+    <div class="phone rv">
+      <div class="scr" id="scr">
+        <img class="on" src="../img/mozaika/raw-2-rozet.jpg" alt="">
+        <img src="../img/mozaika/raw-3-chain.jpg" alt="" loading="lazy">
+        <img src="../img/mozaika/raw-4-kiln.jpg" alt="" loading="lazy">
+        <img src="../img/mozaika/raw-5-journey.jpg" alt="" loading="lazy">
+        <img src="../img/mozaika/raw-1-home.jpg" alt="" loading="lazy">
+      </div>
+      <div class="badge"><span data-l="tr">🏵️ <b>Çini Rozeti:</b> aynı renkte 2×2 kare patlar!</span><span data-l="en">🏵️ <b>Tile Rosette:</b> same-color 2×2 squares burst!</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="farki">
+  <div class="pat"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv"><span data-l="tr">Mozaika'yı farklı kılan</span><span data-l="en">What makes Mozaika different</span></div>
+      <h2 class="rv d1"><span data-l="tr">Bildiğin blok bulmaca değil</span><span data-l="en">Not your usual block puzzle</span></h2>
+      <p class="lead rv d2"><span data-l="tr">Satır ve sütun doldurmak yalnızca başlangıç. Renkleri planla, fırını ısıt, zinciri koparma.</span><span data-l="en">Filling rows and columns is only the start. Plan your colors, heat the kiln, keep the chain going.</span></p>
+    </div>
+    <div class="mech">
+      <div class="mcard rv">
+        <span class="tag" data-l="tr">YENİ KURAL</span><span class="tag" data-l="en">NEW RULE</span>
+        <div class="demo d-rz"><div class="mini"><i></i><i></i><i></i><i></i><i></i><div class="t c2 a sq"></div><div class="t c2 p1"></div><i></i><i></i><div class="t c2 b sq"></div><div class="t c2 p2"></div><i></i><i></i><i></i><i></i><i></i></div><div class="ros"></div></div>
+        <h3><span data-l="tr">🏵️ Çini Rozeti</span><span data-l="en">🏵️ Tile Rosette</span></h3>
+        <p><span data-l="tr">Farklı parçalardan aynı renkte 2×2 kare kur: altın bir rozet açılır ve kare patlar. Renk planlaması artık bir strateji.</span><span data-l="en">Build a same-colored 2×2 square from different pieces: a golden rosette opens and the square bursts. Color planning becomes strategy.</span></p>
+      </div>
+      <div class="mcard rv d1">
+        <span class="tag" data-l="tr">YENİ KURAL</span><span class="tag" data-l="en">NEW RULE</span>
+        <div class="demo"><div class="kd"><div class="fl">🔥</div><div class="bar"><i></i></div><div class="out"><div class="t c5"><span>💣</span></div><div class="t c3"><span>🌈</span></div><div class="t c1"><span>✦</span></div></div></div></div>
+        <h3><span data-l="tr">🔥 Fırın</span><span data-l="en">🔥 The Kiln</span></h3>
+        <p><span data-l="tr">Her patlama fırını ısıtır. Fırın dolunca tepsine bir güç bloğu pişer: 💣 bomba, 🌈 renk seli ya da ✦ joker. Güç rastgele gelmez, kazanılır.</span><span data-l="en">Every clear heats the kiln. When it's full, a power block is baked into your tray: 💣 bomb, 🌈 color flood or ✦ joker. Power isn't random, it's earned.</span></p>
+      </div>
+      <div class="mcard rv d2">
+        <div class="demo d-ch"><div class="mini"><i></i><i></i><i></i><i></i><div class="t c0 row"></div><div class="t c4 row"></div><div class="t c3 row"></div><div class="t c6 row"></div><i></i><div class="t c1"></div><i></i><i></i><div class="t c7 row r2"></div><div class="t c2 row r2"></div><div class="t c5 row r2"></div><div class="t c0 row r2"></div></div>
+          <div class="lbl">⛓️ ×2</div><div class="lbl l2">⛓️ ×3</div></div>
+        <h3><span data-l="tr">⛓️ Zincir</span><span data-l="en">⛓️ Chains</span></h3>
+        <p><span data-l="tr">Arka arkaya temizlik yaptıkça çarpan büyür. Tahtanın etrafında çini bordür döner, müzik coşar, puanlar katlanır.</span><span data-l="en">Clear move after move and the multiplier grows. A tile border spins around the board, the music swells and points multiply.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="ozellikler">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv"><span data-l="tr">Özellikler</span><span data-l="en">Features</span></div>
+      <h2 class="rv d1"><span data-l="tr">Her gün geri döneceğin bir atölye</span><span data-l="en">A workshop you'll return to every day</span></h2>
+    </div>
+    <div class="feat">
+      <div class="f rv"><div class="ic">🕌</div><div><h3><span data-l="tr">Usta'nın Yolu</span><span data-l="en">Master's Path</span></h3><p><span data-l="tr">💎 ⭐ 🌷 topla, seviyeleri üç yıldızla geç. Her 10 seviyede bir çini pano tamamla.</span><span data-l="en">Collect 💎 ⭐ 🌷 and clear levels with three stars. Complete a tile panel every 10 levels.</span></p></div></div>
+      <div class="f rv d1"><div class="ic">🌷</div><div><h3><span data-l="tr">Günün Deseni</span><span data-l="en">Daily Pattern</span></h3><p><span data-l="tr">Herkese aynı parçalar. Bugünün en iyi skorunu sen yap.</span><span data-l="en">Everyone gets the same pieces. Set today's best score.</span></p></div></div>
+      <div class="f rv d2"><div class="ic">🎪</div><div><h3><span data-l="tr">Lale Festivali</span><span data-l="en">Tulip Festival</span></h3><p><span data-l="tr">Haftalık etkinlik: puan topla, sandıkları aç, güçlendiricileri kap.</span><span data-l="en">A weekly event: earn points, open chests, grab boosters.</span></p></div></div>
+      <div class="f rv"><div class="ic">🎨</div><div><h3><span data-l="tr">Çini setleri</span><span data-l="en">Tile sets</span></h3><p><span data-l="tr">İznik, Kütahya, Selçuklu, Osmanlı Lalesi, Saray Gecesi: her biri kendi renkleriyle.</span><span data-l="en">İznik, Kütahya, Seljuk, Ottoman Tulip, Palace Night: each with its own colors.</span></p></div></div>
+      <div class="f rv d1"><div class="ic">🎵</div><div><h3><span data-l="tr">Canlı Hicaz müziği</span><span data-l="en">Living Hijaz music</span></h3><p><span data-l="tr">Kanun, ud ve darbuka. Zincir büyüdükçe zurna ve def katılır; tahta müziğin ritmiyle atar.</span><span data-l="en">Kanun, oud and darbuka. As chains grow, zurna and frame drum join in; the board pulses to the beat.</span></p></div></div>
+      <div class="f rv d2"><div class="ic">🎁</div><div><h3><span data-l="tr">Günlük ödüller ve görevler</span><span data-l="en">Daily rewards and quests</span></h3><p><span data-l="tr">7 günlük hediye serisi, üç günlük görev ve görev sandığı.</span><span data-l="en">A 7-day gift streak, three daily quests and a quest chest.</span></p></div></div>
+      <div class="f rv"><div class="ic">♿</div><div><h3><span data-l="tr">Herkes için</span><span data-l="en">For everyone</span></h3><p><span data-l="tr">Renk körü modu her renge bir şekil ekler. Az efekt modu eski telefonlarda akıcı tutar.</span><span data-l="en">Color-blind mode adds a shape to every color. Low-effects mode keeps older phones smooth.</span></p></div></div>
+      <div class="f rv d1"><div class="ic">🎓</div><div><h3><span data-l="tr">Elinden tutan öğretici</span><span data-l="en">Hands-on tutorial</span></h3><p><span data-l="tr">Dört kısa adımda kuralları oynayarak öğren.</span><span data-l="en">Learn the rules by playing, in four short steps.</span></p></div></div>
+      <div class="f rv d2"><div class="ic">💾</div><div><h3><span data-l="tr">Kaldığın yerden</span><span data-l="en">Pick up where you left</span></h3><p><span data-l="tr">Oyun her hamlede kaydedilir. Uygulamayı kapat, sonra devam et.</span><span data-l="en">Your game saves on every move. Close the app, carry on later.</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv"><span data-l="tr">Nasıl oynanır</span><span data-l="en">How to play</span></div>
+      <h2 class="rv d1"><span data-l="tr">Üç adımda çini ustası</span><span data-l="en">A tile master in three steps</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3><span data-l="tr">Sürükle ve bırak</span><span data-l="en">Drag and drop</span></h3><p><span data-l="tr">Tepsideki çini parçalarını 8×8 tahtaya yerleştir. Dolan satır ve sütunlar patlar.</span><span data-l="en">Place tile pieces from your tray onto the 8×8 board. Full rows and columns burst.</span></p></div>
+      <div class="step rv d1"><h3><span data-l="tr">Renkleri eşle</span><span data-l="en">Match the colors</span></h3><p><span data-l="tr">Aynı renkten 2×2 kare Çini Rozeti olur. Tek renkli bir satır ise saf renk bonusu verir.</span><span data-l="en">A same-colored 2×2 square becomes a Tile Rosette. A single-colored row earns a pure color bonus.</span></p></div>
+      <div class="step rv d2"><h3><span data-l="tr">Fırını kullan</span><span data-l="en">Use the kiln</span></h3><p><span data-l="tr">Patlamalarla fırını doldur, pişen güç bloklarıyla tıkanan tahtayı kurtar.</span><span data-l="en">Fill the kiln with clears and rescue a crowded board with freshly baked power blocks.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="galeri" style="padding-bottom:30px">
+  <div class="wrap"><div class="sec-head" style="margin-bottom:28px">
+    <div class="eyebrow rv"><span data-l="tr">Galeri</span><span data-l="en">Gallery</span></div>
+    <h2 class="rv d1"><span data-l="tr">Oyundan kareler</span><span data-l="en">Inside the game</span></h2>
+  </div></div>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="cta rv">
+      <div class="pat"></div>
+      <img class="icon" src="../img/mozaika/icon-512.png" alt="Mozaika" width="512" height="512" loading="lazy">
+      <h2><span data-l="tr">Atölye seni bekliyor</span><span data-l="en">The workshop awaits</span></h2>
+      <p class="lead"><span data-l="tr">Mozaika'yı şimdi tarayıcında ücretsiz oyna. Google Play ve App Store sürümleri çok yakında.</span><span data-l="en">Play Mozaika free in your browser now. Google Play and App Store versions are coming very soon.</span></p>
+      <div class="ctas"><a class="btn pri" href="oyna/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><b data-l="tr">Hemen oyna</b><b data-l="en">Play now</b></a></div>
+      <div class="links">
+        <a href="mozaika-basin-kiti.zip" download><span data-l="tr">⬇️ Basın kiti (ikon, banner, ekran görüntüleri)</span><span data-l="en">⬇️ Press kit (icon, banner, screenshots)</span></a>
+        <a href="privacy/"><span data-l="tr">🛡️ Gizlilik politikası</span><span data-l="en">🛡️ Privacy policy</span></a>
+        <a href="../"><span data-l="tr">🚚 Cargo Empire'ı da keşfet</span><span data-l="en">🚚 Discover Cargo Empire too</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 İlen Games · İstanbul</span>
+    <nav>
+      <a href="../"><span data-l="tr">İlen Games</span><span data-l="en">İlen Games</span></a>
+      <a href="privacy/"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
+      <a href="mailto:ilengames.dev@gmail.com"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MOTIF = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='white'><circle cx='20' cy='20' r='3.4'/><path d='M20 6.5Q24.5 13 20 16.6Q15.5 13 20 6.5ZM20 33.5Q24.5 27 20 23.4Q15.5 27 20 33.5ZM6.5 20Q13 15.5 16.6 20Q13 24.5 6.5 20ZM33.5 20Q27 15.5 23.4 20Q27 24.5 33.5 20Z'/><path opacity='.6' d='M10.5 10.5Q17 12 17.6 17.6Q12 17 10.5 10.5ZM29.5 10.5Q23 12 22.4 17.6Q28 17 29.5 10.5ZM10.5 29.5Q17 28 17.6 22.4Q12 23 10.5 29.5ZM29.5 29.5Q23 28 22.4 22.4Q28 23 29.5 29.5Z'/></g><g fill='none' stroke='white' stroke-width='1.4' opacity='.7'><path d='M0 7A7 7 0 0 0 7 0M33 0A7 7 0 0 0 40 7M40 33A7 7 0 0 0 33 40M7 40A7 7 0 0 0 0 33'/></g></svg>";
+  var root = document.documentElement.style;
+  root.setProperty('--motif', 'url("data:image/svg+xml,' + encodeURIComponent(MOTIF) + '")');
+  root.setProperty('--gmotif', 'url("data:image/svg+xml,' + encodeURIComponent(MOTIF.replace(/white/g, '#ffe7a0')) + '")');
+
+  // düşen çini yağmuru
+  var rain = document.getElementById('rain');
+  for (var i = 0; i < 16; i++) { var t = document.createElement('div'); t.className = 't c' + (i % 8);
+    var s = 18 + (i * 7) % 26; t.style.cssText = '--s:' + s + 'px;left:' + ((i * 61) % 100) + '%;--d:' + (9 + (i * 3) % 9) + 's;--dl:-' + ((i * 1.7) % 12) + 's;--r:' + (i % 2 ? 300 : -260) + 'deg';
+    rain.appendChild(t); }
+
+  // telefon ekranı slayt gösterisi
+  var imgs = document.querySelectorAll('#scr img'), k = 0;
+  setInterval(function(){ imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); }, 2600);
+
+  // gezinme çubuğu
+  var nav = document.getElementById('nav');
+  addEventListener('scroll', function(){ nav.classList.toggle('solid', scrollY > 30); }, {passive: true});
+
+  // görünür olunca belir
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold: .12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  // dil
+  var saved; try { saved = localStorage.getItem('ilen-site-lang'); } catch (e) {}
+  var lang = saved || ((navigator.language || 'en').slice(0, 2) === 'tr' ? 'tr' : 'en');
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-set]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === l); });
+    var g = document.getElementById('gal'); g.innerHTML = '';
+    for (var n = 1; n <= 7; n++) { var im = document.createElement('img'); im.src = '../img/mozaika/' + l + '-' + n + '.jpg'; im.alt = 'Mozaika'; im.loading = 'lazy'; im.width = 540; im.height = 960; g.appendChild(im); }
+    try { localStorage.setItem('ilen-site-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('[data-set]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
