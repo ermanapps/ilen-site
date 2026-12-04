@@ -82,22 +82,46 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 @media (max-width:760px){.nav ul{display:none}.lang{margin-left:auto}}
 
 /* HERO */
-.newgame{position:absolute;z-index:5;top:96px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:7px 8px 7px 7px;border-radius:40px;text-decoration:none;color:#fff;white-space:nowrap;
-  background:linear-gradient(90deg,#3a56d6,#2b3a9c);box-shadow:0 0 0 2px #ffd36b,0 12px 30px -8px rgba(58,86,214,.8);animation:ngpulse 2.4s ease-in-out infinite}
-.newgame:hover{filter:brightness(1.12)}
-.newgame img{width:40px;height:40px;border-radius:12px}
-.newgame em{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.16em;color:#ffd36b;line-height:1.1}
-.newgame b{display:block;font-size:15px;line-height:1.2}
-.newgame .ar{background:#ffd36b;color:#2b1d00;font-weight:800;font-size:14px;padding:9px 14px;border-radius:30px}
-@keyframes ngpulse{50%{box-shadow:0 0 0 2px #ffd36b,0 0 26px 2px rgba(255,211,107,.55)}}
 .nav ul a.navnew{color:#ffd36b}
 .nav ul a.navnew em{font-style:normal;font-size:10px;font-weight:800;background:#e8343f;color:#fff;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:2px}
-@media (max-width:520px){.newgame{top:88px}.newgame .ar{display:none}}
-.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px 0 64px;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100svh;display:grid;overflow:hidden;isolation:isolate;background:var(--bg)}
+.slide{grid-area:1/1;position:relative;display:grid;align-items:center;padding:110px 0 150px;isolation:isolate;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s}
+.slide .wrap>div:first-child>*{transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity 1s}
+.slide:not(.on) .wrap>div:first-child>*{transform:translateY(24px);opacity:0}
+.slide .phones{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.slide:not(.on) .phones{transform:translateX(60px) scale(.96)}
+.switch{position:absolute;z-index:6;left:0;right:0;bottom:30px}
+.switch .wrap{display:flex;gap:12px;align-items:stretch}
+.sw{flex:0 1 300px;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:16px;border:0;cursor:pointer;text-align:left;color:var(--fg);font:inherit;background:rgba(10,18,28,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);position:relative;overflow:hidden;transition:background .3s,box-shadow .3s}
+.sw img{width:46px;height:46px;border-radius:12px;flex:none}
+.sw b{display:block;font:800 19px/1.1 var(--head);letter-spacing:.02em}
+.sw small{display:block;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.3}
+.sw i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--sa)}
+.sw.on{background:rgba(20,32,48,.8);box-shadow:inset 0 0 0 1.5px var(--sa)}
+.sw.on i{animation:swbar var(--dur,8s) linear forwards}
+.hero.paused .sw.on i{animation-play-state:paused}
+@keyframes swbar{to{width:100%}}
+.swlbl{align-self:center;margin-right:6px;font:700 11px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);writing-mode:vertical-rl;transform:rotate(180deg)}
+@media (max-width:900px){.switch{top:88px;bottom:auto}.switch .wrap{justify-content:center}.swlbl{display:none}.slide{padding:170px 0 40px}}
+@media (max-width:520px){.sw{flex:1 1 0;padding:8px 10px 8px 8px;gap:9px}.sw img{width:36px;height:36px;border-radius:10px}.sw b{font-size:16px}.sw small{font-size:11px}.slide{padding-top:160px}}
+.s-moz{--acc:#ffd36b;--acc2:#f0a020;background:radial-gradient(70% 80% at 78% 45%,#3a56d6 0%,#23308a 38%,#121a4a 72%,#0b1124 100%)}
+.s-moz .pat{position:absolute;inset:0;z-index:-1;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffd36b' stroke-width='1.4'%3E%3Cpath d='M48 14l10 24 24 10-24 10-10 24-10-24-24-10 24-10z'/%3E%3Crect x='30' y='30' width='36' height='36' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3Cpath d='M0 0l14 14M96 0L82 14M0 96l14-14M96 96L82 82'/%3E%3C/g%3E%3C/svg%3E");background-size:96px;-webkit-mask-image:radial-gradient(90% 90% at 70% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(90% 90% at 70% 50%,#000 30%,transparent 85%);animation:patmove 60s linear infinite}
+@keyframes patmove{to{background-position:96px 96px}}
+.s-moz::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,12,34,.85) 0%,rgba(8,12,34,.4) 45%,transparent 75%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
+.ftile{position:absolute;z-index:-1;width:var(--s,40px);aspect-ratio:1;border-radius:22%;background:linear-gradient(145deg,rgba(255,255,255,.35),transparent 55%),var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 14px 30px -10px rgba(0,0,0,.6);animation:ft 9s ease-in-out infinite;opacity:.85}
+@keyframes ft{0%,100%{translate:0 0;rotate:var(--r,8deg)}50%{translate:0 -22px;rotate:calc(var(--r,8deg) * -1)}}
+.mtitle{display:flex;gap:clamp(4px,.8vw,8px);margin:18px 0 22px;flex-wrap:nowrap}
+.mtitle span{display:grid;place-items:center;width:clamp(40px,7.4vw,84px);aspect-ratio:.86;border-radius:22%;font:800 clamp(32px,6vw,70px)/1 var(--head);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25);background:linear-gradient(160deg,rgba(255,255,255,.32),transparent 50%),var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.22),inset 0 0 0 2px rgba(255,255,255,.18),0 18px 30px -12px rgba(0,0,0,.7)}
+.mtitle span:nth-child(odd){translate:0 -4px}
+.mtag{display:block;font:700 15px var(--font);letter-spacing:.32em;text-transform:uppercase;color:#ffd36b}
+.s-moz .btn.pri{background:linear-gradient(180deg,#ffe28f,#ffd36b 50%,#f0a020);color:#2b1d00}
+.s-moz .phone{border-radius:9%/5.2%}
+@media (max-width:900px){.ftile{opacity:.3}.mtitle{justify-content:center}.s-moz::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(8,12,34,.7) 40%,rgba(8,12,34,.4) 100%)}}
 .scene{position:absolute;inset:0;z-index:-1}
 .scene svg{width:100%;height:100%;display:block}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,21,32,.92) 0%,rgba(11,21,32,.55) 45%,rgba(11,21,32,.1) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;width:100%}
+.s-cargo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,21,32,.92) 0%,rgba(11,21,32,.55) 45%,rgba(11,21,32,.1) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
+.slide .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;width:100%}
 .presents{display:flex;align-items:center;gap:14px;color:var(--acc);font:700 15px var(--font);letter-spacing:.22em;text-transform:uppercase}
 .presents img{height:64px;width:auto;filter:drop-shadow(0 4px 16px rgba(0,0,0,.6))}
 @media (max-width:900px){.presents{justify-content:center}}
@@ -124,10 +148,10 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .phone.p3{right:0;top:14%;transform:rotate(8deg);animation-delay:-4s;z-index:2}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
 @media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .slide .wrap{grid-template-columns:1fr;text-align:center}
   .hero .lead{margin:0 auto}
   .ctas,.chips{justify-content:center}
-  .hero::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(11,21,32,.75) 40%,rgba(11,21,32,.55) 100%)}
+  .s-cargo::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(11,21,32,.75) 40%,rgba(11,21,32,.55) 100%)}
   .phones{height:420px;min-height:0;max-width:520px;margin:10px auto 0;width:100%}
 }
 .scroll-cue{position:absolute;left:50%;bottom:20px;translate:-50% 0;width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
@@ -211,6 +235,29 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .cta .lead{margin:0 auto}
 .cta .ctas{justify-content:center}
 
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pfc{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--g1) 70%,var(--panel)),var(--panel));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 60px -30px rgba(0,0,0,.9);transition:transform .25s,box-shadow .25s}
+.pfc:hover{transform:translateY(-4px);outline:1.5px solid var(--ga);outline-offset:-1.5px;box-shadow:0 40px 70px -30px rgba(0,0,0,.95)}
+.btn>span{display:flex;flex-direction:column;align-items:flex-start}
+.pfb{position:relative;display:block;aspect-ratio:1024/500;overflow:hidden}
+.pfb img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pfc:hover .pfb img{transform:scale(1.04)}
+.pfb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--g1) 70%,var(--panel)) 0%,transparent 45%)}
+.st{position:absolute;z-index:1;top:14px;left:14px;font:700 12px var(--font);letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:9px;background:rgba(8,14,22,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.st.new{background:#e8343f;box-shadow:none}
+.pfi{position:relative;padding:0 28px 26px;display:flex;flex-direction:column;flex:1}
+.pfi .ic{width:84px;height:84px;border-radius:22px;margin-top:-50px;position:relative;z-index:1;box-shadow:0 14px 30px -8px rgba(0,0,0,.8),0 0 0 3px rgba(255,255,255,.08)}
+.pfi .gt{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ga)}
+.pfi h3{font-size:38px;margin:2px 0 8px}
+.pfi p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.facts{list-style:none;margin:18px 0 0;padding:14px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid rgba(255,255,255,.08)}
+.facts li{display:flex;flex-direction:column;font-size:12.5px;font-weight:600;color:var(--dim);line-height:1.3}
+.facts b{font:800 28px/1 var(--head);color:var(--fg)}
+.pfa{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
+.pfa .btn{height:48px;font-size:16px;padding:0 20px}
+.pfc[style*="ffd36b"] .btn.pri{background:linear-gradient(180deg,#ffe28f,#ffd36b 50%,#f0a020)}
+.plat{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:820px){.pf{grid-template-columns:1fr}.pfi{padding:0 20px 22px}}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .gm{display:flex;gap:22px;align-items:center;padding:26px;border-radius:26px;text-decoration:none;color:var(--fg);background:radial-gradient(90% 120% at 0% 0%,var(--g1),var(--g2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -24px rgba(0,0,0,.8);transition:transform .2s,box-shadow .2s}
 .gm:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 2px var(--ga),0 30px 60px -24px rgba(0,0,0,.9)}
@@ -329,7 +376,6 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
   html{scroll-behavior:auto}
 }
 </style>
-<style>@media (max-width:520px){.hero{padding-top:156px!important}}</style>
 </head>
 <body>
 
@@ -337,12 +383,12 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
   <div class="wrap">
     <a class="logo" href="#top" aria-label="İlen Games"><img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"></a>
     <ul>
+      <li><a href="#oyunlar"><span data-l="tr">Oyunlarımız</span><span data-l="en">Our games</span></a></li>
+      <li><a class="navnew" href="mozaika/">Mozaika <em data-l="tr">YENİ</em><em data-l="en">NEW</em></a></li>
       <li><a href="#fragman"><span data-l="tr">Fragman</span><span data-l="en">Trailer</span></a></li>
       <li><a href="#ozellikler"><span data-l="tr">Oyun</span><span data-l="en">Game</span></a></li>
             <li><a href="#dunya"><span data-l="tr">Dünya</span><span data-l="en">World</span></a></li>
       <li><a href="#galeri"><span data-l="tr">Galeri</span><span data-l="en">Gallery</span></a></li>
-      <li><a href="#oyunlar"><span data-l="tr">Oyunlarımız</span><span data-l="en">Our games</span></a></li>
-      <li><a class="navnew" href="mozaika/">Mozaika <em data-l="tr">YENİ</em><em data-l="en">NEW</em></a></li>
       <li><a href="#studyo"><span data-l="tr">Stüdyo</span><span data-l="en">Studio</span></a></li>
     </ul>
     <div class="lang" role="group" aria-label="Language"><button data-set="tr">TR</button><button data-set="en">EN</button></div>
@@ -351,8 +397,8 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
 
 <main id="top">
 <!-- HERO -->
-<section class="hero">
-  <a class="newgame" href="mozaika/"><img src="img/mozaika/icon-192.png" alt="" width="40" height="40"><span><em data-l="tr">YENİ OYUN</em><em data-l="en">NEW GAME</em><b>Mozaika · <span data-l="tr">Çini Bulmaca</span><span data-l="en">Tile Puzzle</span></b></span><span class="ar"><span data-l="tr">Hemen oyna ›</span><span data-l="en">Play now ›</span></span></a>
+<section class="hero" id="vitrin" aria-roledescription="carousel">
+ <div class="slide s-cargo on" data-game="cargo" aria-label="Cargo Empire">
   <div class="scene" aria-hidden="true">
     <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -443,9 +489,86 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
       <div class="phone p3"><img data-shot="5" alt="" width="428" height="900"></div>
     </div>
   </div>
-  <a class="scroll-cue" href="#oyun" aria-label="Aşağı kaydır"></a>
+ </div>
+ <div class="slide s-moz" data-game="mozaika" aria-label="Mozaika">
+  <div class="pat" aria-hidden="true"></div>
+  <i class="ftile" style="--c:#e8343f;--s:46px;left:56%;top:16%;--r:12deg" aria-hidden="true"></i>
+  <i class="ftile" style="--c:#2bb3a3;--s:30px;left:92%;top:22%;animation-delay:-3s" aria-hidden="true"></i>
+  <i class="ftile" style="--c:#ffd36b;--s:38px;left:88%;top:70%;animation-delay:-5s;--r:-10deg" aria-hidden="true"></i>
+  <i class="ftile" style="--c:#7b5cff;--s:26px;left:6%;top:14%;animation-delay:-2s" aria-hidden="true"></i>
+  <i class="ftile" style="--c:#3a8fe8;--s:34px;left:46%;top:76%;animation-delay:-6s;--r:16deg" aria-hidden="true"></i>
+  <div class="wrap">
+    <div>
+      <div class="presents"><img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"><span data-l="tr">sunar</span><span data-l="en">presents</span></div>
+      <h2 class="mtitle" aria-label="Mozaika"><span style="--c:#e8343f">M</span><span style="--c:#f08a24">O</span><span style="--c:#e9b52a">Z</span><span style="--c:#2bb3a3">A</span><span style="--c:#3a8fe8">İ</span><span style="--c:#5b5fe0">K</span><span style="--c:#b04ad8">A</span></h2>
+      <div class="mtag"><span data-l="tr">Çini Bulmaca</span><span data-l="en">Tile Puzzle</span></div>
+      <p class="lead" data-l="tr" style="margin-top:16px">Türk çinisinden ilham alan özgün bir blok bulmaca. Aynı renkte rozetler kur, fırını ısıt, güç blokları pişir ve Usta'nın Yolu'nda ilerle.</p>
+      <p class="lead" data-l="en" style="margin-top:16px">An original block puzzle inspired by Turkish tiles. Build same-colour rosettes, heat the kiln, bake power blocks and walk the Master's Path.</p>
+      <div class="ctas">
+        <a class="btn pri" href="mozaika/oyna/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <span><small data-l="tr">Ücretsiz · Hemen</small><small data-l="en">Free · Instantly</small><b data-l="tr">Tarayıcıda oyna</b><b data-l="en">Play in browser</b></span>
+        </a>
+        <a class="btn ghost" href="mozaika/"><span data-l="tr">Oyunu keşfet ›</span><span data-l="en">Discover the game ›</span></a>
+      </div>
+      <div class="chips">
+        <span class="chip"><span data-l="tr">Yeni oyun</span><span data-l="en">New game</span></span>
+        <span class="chip"><span data-l="tr">Android ve iOS yakında</span><span data-l="en">Android &amp; iOS soon</span></span>
+        <span class="chip"><span data-l="tr">Reklamsız</span><span data-l="en">No ads</span></span>
+      </div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1"><img src="img/mozaika/raw-2-rozet.jpg" alt="" width="540" height="960"></div>
+      <div class="phone p2"><img src="img/mozaika/raw-1-home.jpg" alt="" width="540" height="960"></div>
+      <div class="phone p3"><img src="img/mozaika/raw-4-kiln.jpg" alt="" width="540" height="960"></div>
+    </div>
+  </div>
+ </div>
+  <div class="switch">
+    <div class="wrap" role="tablist">
+      <span class="swlbl"><span data-l="tr">Oyunlar</span><span data-l="en">Games</span></span>
+      <button class="sw on" role="tab" aria-selected="true" data-go="0" style="--sa:#ffb627"><img src="img/cargo-empire-icon.png" alt="" width="46" height="46"><span><b>Cargo Empire</b><small data-l="tr">Tycoon · Strateji</small><small data-l="en">Tycoon · Strategy</small></span><i></i></button>
+      <button class="sw" role="tab" aria-selected="false" data-go="1" style="--sa:#ffd36b"><img src="img/mozaika/icon-192.png" alt="" width="46" height="46"><span><b>Mozaika</b><small data-l="tr">Bulmaca · Yeni</small><small data-l="en">Puzzle · New</small></span><i></i></button>
+    </div>
+  </div>
 </section>
 
+<!-- OYUNLARIMIZ -->
+<section class="sec" id="oyunlar" style="padding-top:clamp(56px,8vw,96px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv"><span data-l="tr">Oyun portföyü</span><span data-l="en">Game portfolio</span></div>
+      <h2 class="rv d1"><span data-l="tr">Oyunlarımız</span><span data-l="en">Our games</span></h2>
+      <p class="lead rv d2"><span data-l="tr">Her oyun kendi dünyasıyla, aynı özenle: derin oynanış, temiz tasarım ve oyuncuya saygı.</span><span data-l="en">Each game with its own world, built with the same care: deep play, clean design and respect for players.</span></p>
+    </div>
+    <div class="pf">
+      <article class="pfc rv" style="--ga:#ffb627;--g1:#1a2f45">
+        <a class="pfb" href="#oyun" aria-label="Cargo Empire"><img src="img/cargo-empire.jpg" alt="Cargo Empire" width="1024" height="500" loading="lazy"><span class="st"><span data-l="tr">Kapalı test</span><span data-l="en">Closed testing</span></span></a>
+        <div class="pfi">
+          <img class="ic" src="img/cargo-empire-icon.png" alt="" width="256" height="256" loading="lazy">
+          <div class="gt"><span data-l="tr">Tycoon · Strateji</span><span data-l="en">Tycoon · Strategy</span></div>
+          <h3>Cargo Empire</h3>
+          <p><span data-l="tr">Tek bir panelvanla başla; tırlar, gemiler, trenler ve uçaklarla kıtaları birbirine bağla, kendi lojistik imparatorluğunu kur.</span><span data-l="en">Start with a single van and connect the continents with trucks, ships, trains and planes to build your logistics empire.</span></p>
+          <ul class="facts"><li><b>14</b><span data-l="tr">araç</span><span data-l="en">vehicles</span></li><li><b>49</b><span data-l="tr">şehir ve rota</span><span data-l="en">cities &amp; routes</span></li><li><b>8</b><span data-l="tr">dil</span><span data-l="en">languages</span></li></ul>
+          <div class="pfa"><a class="btn pri" href="#oyun"><span data-l="tr">Oyunu incele</span><span data-l="en">Explore the game</span></a><a class="btn ghost" href="#fragman"><span data-l="tr">Fragman</span><span data-l="en">Trailer</span></a></div>
+          <div class="plat">Android · iOS</div>
+        </div>
+      </article>
+      <article class="pfc rv d1" style="--ga:#ffd36b;--g1:#25307e">
+        <a class="pfb" href="mozaika/" aria-label="Mozaika"><img src="img/mozaika/feature.jpg" alt="Mozaika" width="1024" height="500" loading="lazy"><span class="st new"><span data-l="tr">Yeni · Tarayıcıda oynanabilir</span><span data-l="en">New · Playable in browser</span></span></a>
+        <div class="pfi">
+          <img class="ic" src="img/mozaika/icon-512.png" alt="" width="512" height="512" loading="lazy">
+          <div class="gt"><span data-l="tr">Bulmaca · Çini</span><span data-l="en">Puzzle · Tiles</span></div>
+          <h3>Mozaika</h3>
+          <p><span data-l="tr">Türk çinisinden ilham alan özgün bir blok bulmaca: Çini Rozeti kur, Fırın'da güç blokları pişir, Usta'nın Yolu'nda ilerle.</span><span data-l="en">An original block puzzle inspired by Turkish tiles: build Tile Rosettes, bake power blocks in the Kiln, walk the Master's Path.</span></p>
+          <ul class="facts"><li><b>3</b><span data-l="tr">güç bloğu</span><span data-l="en">power blocks</span></li><li><b>4</b><span data-l="tr">oyun modu</span><span data-l="en">game modes</span></li><li><b>0</b><span data-l="tr">reklam</span><span data-l="en">ads</span></li></ul>
+          <div class="pfa"><a class="btn pri" href="mozaika/oyna/"><span data-l="tr">Hemen oyna</span><span data-l="en">Play now</span></a><a class="btn ghost" href="mozaika/"><span data-l="tr">Oyunu incele</span><span data-l="en">Explore</span></a></div>
+          <div class="plat">Android · iOS · Web</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 <!-- STATS -->
 <section class="stats" id="oyun">
   <div class="wrap">
@@ -649,31 +772,6 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
   </div>
 </section>
 
-<!-- OYUNLARIMIZ -->
-<section class="sec alt" id="oyunlar">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow rv"><span data-l="tr">Oyunlarımız</span><span data-l="en">Our games</span></div>
-      <h2 class="rv d1"><span data-l="tr">İki oyun, iki dünya</span><span data-l="en">Two games, two worlds</span></h2>
-    </div>
-    <div class="games">
-      <a class="gm rv" href="#top" style="--g1:#1a2f45;--g2:#0e1b29;--ga:#ffb627">
-        <img src="img/cargo-empire-icon.png" alt="Cargo Empire" width="256" height="256" loading="lazy">
-        <div><span class="gt"><span data-l="tr">Tycoon · Strateji</span><span data-l="en">Tycoon · Strategy</span></span>
-          <h3>Cargo Empire</h3>
-          <p><span data-l="tr">Tek bir panelvanla başla; tırlar, gemiler, trenler ve uçaklarla kıtaları birbirine bağla.</span><span data-l="en">Start with a single van and connect the continents with trucks, ships, trains and planes.</span></p>
-          <span class="go"><span data-l="tr">Yakında Google Play'de ›</span><span data-l="en">Coming soon to Google Play ›</span></span></div>
-      </a>
-      <a class="gm rv d1" href="mozaika/" style="--g1:#3a56d6;--g2:#1c2457;--ga:#ffd36b">
-        <img src="img/mozaika/icon-512.png" alt="Mozaika" width="512" height="512" loading="lazy">
-        <div><span class="gt"><span data-l="tr">Bulmaca · YENİ</span><span data-l="en">Puzzle · NEW</span></span>
-          <h3>Mozaika</h3>
-          <p><span data-l="tr">Türk çinisinden ilham alan özgün bir blok bulmaca: Çini Rozeti, Fırın ve Usta'nın Yolu.</span><span data-l="en">An original block puzzle inspired by Turkish tiles: Tile Rosettes, the Kiln and the Master's Path.</span></p>
-          <span class="go"><span data-l="tr">Tanı ve tarayıcıda oyna ›</span><span data-l="en">Discover and play in browser ›</span></span></div>
-      </a>
-    </div>
-  </div>
-</section>
 
 <!-- STUDIO -->
 <section class="sec" id="studyo">
@@ -818,6 +916,22 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
   // görünür olunca canlan + sayaç
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function count(n){ var t = +n.dataset.count; if (reduce) { n.textContent = t; return; } var s = performance.now(); (function f(now){ var p = Math.min(1, (now - s) / 1200); n.textContent = Math.round(t * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(s); }
+  (function(){
+    var hero=document.getElementById('vitrin'); if(!hero) return;
+    var sl=hero.querySelectorAll('.slide'), tb=hero.querySelectorAll('.sw'), cur=0, t=null, DUR=8000;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(i){ cur=(i+sl.length)%sl.length;
+      sl.forEach(function(e,k){ e.classList.toggle('on',k===cur); e.setAttribute('aria-hidden',k===cur?'false':'true'); });
+      tb.forEach(function(e,k){ var on=k===cur; e.classList.remove('on'); e.setAttribute('aria-selected',on); if(on){ void e.offsetWidth; e.classList.add('on'); } });
+      arm(); }
+    function arm(){ clearTimeout(t); if(!reduce && !hero.classList.contains('paused')) t=setTimeout(function(){ go(cur+1); },DUR); }
+    tb.forEach(function(b,k){ b.addEventListener('click',function(){ hero.classList.add('paused'); clearTimeout(t); go(k); hero.classList.add('paused'); clearTimeout(t); }); });
+    hero.addEventListener('mouseenter',function(){ clearTimeout(t); });
+    hero.addEventListener('mouseleave',arm);
+    var sx=null; hero.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+    hero.addEventListener('touchend',function(e){ if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>60){ hero.classList.add('paused'); go(cur+(dx<0?1:-1)); clearTimeout(t); } },{passive:true});
+    if(/[?#&]mozaika/.test(location.href)) go(1); else arm();
+  })();
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; e.target.classList.add('in'); e.target.querySelectorAll('[data-count]').forEach(count); io.unobserve(e.target); }); }, {threshold: .15});
     document.querySelectorAll('.rv').forEach(function(r){ io.observe(r); });
