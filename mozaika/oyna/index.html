@@ -369,6 +369,15 @@
   @media (orientation:landscape) and (max-height:500px){#rot{display:flex}}
   @media (max-width:340px){.hrow{gap:3px}.hb .ib{width:44px;height:44px}.hb{font-size:10px}}
   @media (prefers-reduced-motion:reduce){body::before,.piece,.logo h1 span{animation:none}}
+  .btn.ad{background:linear-gradient(180deg,#ffd76a,#f0a020);color:#3a2200;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 6px 0 #b8740c,0 12px 18px rgba(0,0,0,.25)}
+  .btn.ad small{font-size:11px;opacity:.75;margin-left:4px}
+  .buy.ad{background:linear-gradient(180deg,#ffd76a,#f0a020)}
+  .adov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:16px}
+  .adbox{width:min(360px,100%);border-radius:22px;background:#1d2a7a;padding:18px;text-align:center;display:flex;flex-direction:column;gap:12px;color:#fff}
+  .adtop{display:flex;justify-content:space-between;font-size:12px;opacity:.85;font-weight:800}
+  .adbar{height:5px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden}.adbar i{display:block;height:100%;width:0;background:#ffd35a}
+  .adart{height:130px;border-radius:16px;display:grid;place-items:center;font-size:40px;font-weight:900;background:radial-gradient(circle,#3a4fd0,#141c5a)}
+  .adbox p{font-size:13px;opacity:.8}.adbox button:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -452,6 +461,7 @@
   <div class="recstat" id="oRec"></div>
   <p id="oNote">Hiçbir parça sığmıyor.</p>
   <div class="btns">
+    <button class="btn ad" id="oContAd">📺 Reklam izle, ücretsiz devam et</button>
     <button class="btn g" id="oCont" data-i="cont">⚡ Devam et · 🪙 60</button>
     <button class="btn" id="oAgain">▶ Tekrar oyna</button>
     <button class="btn ghost" id="oShare" data-i="share">📤 Skoru paylaş</button>
@@ -464,6 +474,7 @@
   <div class="stars" id="wStars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
   <div class="rew" id="wRew"></div>
   <div class="btns">
+    <button class="btn ad" id="wDouble">📺 Altını 2 katına çıkar</button>
     <button class="btn" id="wNext" data-i="next">Sonraki seviye ▶</button>
     <button class="btn ghost" id="wHome" data-i="home">Ana menü</button>
   </div>
@@ -473,7 +484,7 @@
   <h2 data-i="gift">🎁 Günlük Ödül</h2>
   <p id="gStreak">…</p>
   <div class="days" id="gDays"></div>
-  <div class="btns"><button class="btn" id="gClaim" data-i="claim">Topla!</button><button class="btn ghost" id="gClose" data-i="close">Kapat</button></div>
+  <div class="btns"><button class="btn ad" id="gClaimAd">📺 2 katını al</button><button class="btn" id="gClaim" data-i="claim">Topla!</button><button class="btn ghost" id="gClose" data-i="close">Kapat</button></div>
 </div></div>
 
 <div class="ov" id="ovLvl"><div class="card">
@@ -745,6 +756,46 @@ const Snd=(()=>{
 /* ================= YEREL (iOS / Android, Capacitor) ================= */
 const CAP=window.Capacitor, PLG=n=>CAP&&CAP.Plugins&&CAP.Plugins[n];
 const PLATFORM=CAP&&CAP.getPlatform?CAP.getPlatform():'web';
+/* ================= ÖDÜLLÜ REKLAM (AdMob; web'de kısa simülasyon) =================
+   Yayından önce gerçek AdMob birim kimlikleri girilir ve testing:false yapılır. */
+const ADMOB={testing:true, android:{reward:'ca-app-pub-3940256099942544/5224354917'}, ios:{reward:'ca-app-pub-3940256099942544/1712485313'}, testDevices:[]};
+const AD_LIMIT=10;
+const Ads={
+  on:false, ready:false, busy:false, retry:0,
+  async init(){ const A=PLG('AdMob'); if(!A||PLATFORM==='web'||this.on||this.starting)return; this.starting=true;
+    try{
+      try{ const ci=await A.requestConsentInfo(); if(ci&&ci.isConsentFormAvailable&&ci.status==='REQUIRED') await A.showConsentForm(); }catch(e){}
+      if(PLATFORM==='ios'){ try{ const st=await A.trackingAuthorizationStatus(); if(st&&st.status==='notDetermined') await A.requestTrackingAuthorization(); }catch(e){} }
+      await A.initialize({initializeForTesting:ADMOB.testing, testingDevices:ADMOB.testDevices}); this.on=true; this.load();
+    }catch(e){} finally{ this.starting=false; } },
+  async load(){ const A=PLG('AdMob'), id=(ADMOB[PLATFORM]||{}).reward; if(!A||!id||this.ready)return;
+    try{ await A.prepareRewardVideoAd({adId:id,isTesting:ADMOB.testing}); this.ready=true; this.retry=0; }
+    catch(e){ this.retry++; setTimeout(()=>this.load(),Math.min(300,15*this.retry)*1000); } },
+  left(){ const d=dayKey(); if(!P.ads||P.ads.d!==d)P.ads={d,n:0}; return Math.max(0,AD_LIMIT-P.ads.n); },
+  // ödül kazanıldıysa cb çağrılır
+  async reward(cb){
+    if(this.busy)return; if(this.left()<=0){ toast(Lg('Bugünlük reklam hakkın doldu, yarın yenilenir','No more ads today, come back tomorrow'),true); return; }
+    let ok=false;
+    if(PLATFORM!=='web'&&PLG('AdMob')){
+      const A=PLG('AdMob'); if(!this.on) await this.init();
+      if(!this.ready){ toast(Lg('Reklam hazırlanıyor, birkaç saniye sonra tekrar dene','Ad is loading, try again in a few seconds'),true); this.load(); return; }
+      this.busy=true; this.ready=false;
+      try{ ok=!!(await A.showRewardVideoAd()); }catch(e){ ok=false; }
+      this.busy=false; setTimeout(()=>this.load(),1500);
+      if(!ok) toast(Lg('Ödül için reklamın sonuna kadar izlenmesi gerekir','Watch the whole ad to get the reward'),true);
+    } else { this.busy=true; ok=await adSim(); this.busy=false; }
+    if(ok){ this.left(); P.ads.n++; save(); cb(); }
+  }
+};
+function adSim(){ return new Promise(res=>{ const dur=4, ov=document.createElement('div'); ov.className='adov';
+  ov.innerHTML=`<div class="adbox"><div class="adtop"><span>${Lg('Ödüllü reklam · test','Rewarded ad · test')}</span><b class="cnt">${dur}</b></div><div class="adbar"><i></i></div><div class="adart">🏵️</div>
+    <p>${Lg('Uygulamada burada kısa bir ödüllü reklam oynatılır. Web sürümünde ödül doğrudan verilir.','In the app a short rewarded ad plays here. On the web the reward is granted directly.')}</p>
+    <button class="btn ad go" disabled>${Lg('Ödülü al','Claim reward')}</button><button class="btn ghost no">${Lg('Vazgeç','Cancel')}</button></div>`;
+  document.body.appendChild(ov); const bar=ov.querySelector('.adbar i'); requestAnimationFrame(()=>{ bar.style.transition=`width ${dur}s linear`; bar.style.width='100%'; });
+  let n=dur; const iv=setInterval(()=>{ n--; ov.querySelector('.cnt').textContent=Math.max(0,n); if(n<=0){ clearInterval(iv); ov.querySelector('.go').disabled=false; } },1000);
+  const done=v=>{ clearInterval(iv); ov.remove(); res(v); }; ov.querySelector('.go').onclick=()=>done(true); ov.querySelector('.no').onclick=()=>done(false); }); }
+$('oContAd').textContent=Lg('📺 Reklam izle, ücretsiz devam et','📺 Watch an ad to continue free'); $('wDouble').textContent=Lg('📺 Altını 2 katına çıkar','📺 Double the coins'); $('gClaimAd').textContent=Lg('📺 2 katını al','📺 Claim double');
+setTimeout(()=>{ if(PLATFORM!=='web'){ const go=()=>{ if(P.tutDone||P.games>2) Ads.init(); else setTimeout(go,20000); }; go(); } },5000);
 function buzz(p){ if(!P.vib)return;
   const H=PLG('Haptics');
   if(H&&PLATFORM!=='web'){ const d=Array.isArray(p)?Math.max(...p):p; try{ H.impact({style:d>=40?'HEAVY':d>=15?'MEDIUM':'LIGHT'}); }catch(e){} return; }
@@ -905,17 +956,20 @@ function openGift(){
     d.innerHTML=`${Lg('Gün','Day')} ${i+1}<span class="di">${g.big?'🎁':g.b?BICON[g.b]:'🪙'}</span>${g.big?'200 🪙 + 💣':g.c?g.c:'x1'}`;
     el.appendChild(d); });
   $('gStreak').textContent=avail?Lg(`Seri: ${today} gün · Bugünün ödülü hazır!`,`Streak: ${today} days · Today's reward is ready!`):Lg('Bugünkü ödülü aldın. Yarın yine gel!','You claimed today\'s reward. Come back tomorrow!');
-  $('gClaim').style.display=avail?'':'none';
+  $('gClaim').style.display=avail?'':'none'; $('gClaimAd').style.display=avail&&Ads.left()>0?'':'none';
   $('ovGift').classList.add('show');
 }
-$('gClaim').onclick=()=>{
+$('gClaim').onclick=()=>claimGift(1);
+$('gClaimAd').onclick=()=>{ if(giftAvailable()) Ads.reward(()=>claimGift(2)); };
+function claimGift(m){
   if(!giftAvailable())return; const i=giftDayIndex(), g=GIFTS[i];
-  if(g.c)P.coins+=g.c; if(g.b)P.boost[g.b]=(P.boost[g.b]||0)+1;
+  if(g.c)P.coins+=g.c*m; if(g.b)P.boost[g.b]=(P.boost[g.b]||0)+m;
   P.login={last:dayKey(),day:i+1}; save();
   Snd.play('win'); confetti(70); buzz([20,30,40]);
   const r=$('gClaim').getBoundingClientRect(); sparkle(r.left+r.width/2,r.top,30);
+  if(m>1) toast(Lg('📺 Ödül iki katına çıktı!','📺 Reward doubled!'),true);
   setTimeout(()=>{ $('ovGift').classList.remove('show'); refreshHome(); },900);
-};
+}
 $('gClose').onclick=()=>{ Snd.play('tap'); $('ovGift').classList.remove('show'); };
 
 /* ================= OYUN DURUMU ================= */
@@ -1015,10 +1069,12 @@ function winLevel(){
   ss.forEach((s,i)=>{ if(i<stars) setTimeout(()=>{ s.classList.add('on'); Snd.play('collect'); const r=s.getBoundingClientRect(); sparkle(r.left+r.width/2,r.top+r.height/2,16); buzz(15); },400+i*300); });
   let rew=`<div>🪙 +${coinsW}</div><div>✨ +${xpW} XP</div>`;
   if(L%10===0){ const pi=Math.floor(L/10)-1; P.coins+=100; save(); rew+=`<div>🖼️ ${Lg(PANOS,PANOS_EN)[pi%PANOS.length]} +100 🪙</div>`; }
-  $('wRew').innerHTML=rew;
+  $('wRew').innerHTML=rew; wGain=coinsW; $('wDouble').style.display=Ads.left()>0?'':'none';
   $('ovWin').classList.add('show'); Snd.play('win'); confetti(140); petals(20); buzz([30,40,30,40,80]);
   renderCoins();
 }
+let wGain=0;
+$('wDouble').onclick=()=>Ads.reward(()=>{ P.coins+=wGain; save(); renderCoins(); $('wDouble').style.display='none'; $('wRew').insertAdjacentHTML('beforeend',`<div>📺 +${wGain} 🪙</div>`); Snd.play('coin'); confetti(50); });
 $('wNext').onclick=()=>{ Snd.play('tap'); $('ovWin').classList.remove('show'); if(!showLevelUp(()=>startGame('journey'))) startGame('journey'); };
 $('wHome').onclick=()=>{ Snd.play('tap'); $('ovWin').classList.remove('show'); goHome(); };
 
@@ -1346,20 +1402,23 @@ function gameOver(){
     if(rec&&prevBest>0){ const pct=Math.round((score-prevBest)/prevBest*100); $('oRec').innerHTML=`${Lg('Önceki rekor','Previous best')}: ${prevBest} <b>+${score-prevBest} · ${Lg('%'+pct,pct+'%')}</b>`; }
     $('oNote').textContent=rec?(prevBest>0?Lg('Yeni rekor! Bu pano müzelik.','New record! This board belongs in a museum.'):Lg('İlk rekorun!','Your first record!')):mode==='journey'?Lg('Az kaldı! Devam et ya da tekrar dene.','So close! Continue or try again.'):Lg('Hiçbir parça sığmıyor.','No piece fits.');
     $('oCont').style.display=contUsed?'none':''; $('oCont').disabled=P.coins<60;
+    $('oContAd').style.display=contUsed||Ads.left()<=0?'none':'';
     $('oAgain').textContent=mode==='journey'?Lg('▶ Tekrar dene','▶ Try again'):Lg('▶ Tekrar oyna','▶ Play again'); $('oShare').style.display=mode==='journey'||score<=0?'none':'';
     $('ovOver').classList.add('show');
     if(rec){ Snd.play('record'); confetti(); petals(24); buzz([30,40,30,40,80]); } else { Snd.play('over'); buzz(60); }
   },1500);
 }
-$('oCont').onclick=()=>{
-  if(P.coins<60||contUsed)return; P.coins-=60; contUsed=true; ended=false; save(); renderCoins();
+$('oCont').onclick=()=>{ if(P.coins<60||contUsed)return; P.coins-=60; doContinue(); };
+$('oContAd').onclick=()=>{ if(contUsed)return; Ads.reward(()=>doContinue()); };
+function doContinue(){
+  contUsed=true; ended=false; save(); renderCoins();
   $('ovOver').classList.remove('show'); paint();
   const rs=[...Array(N).keys()].sort((a,b)=>grid[b].filter(Boolean).length-grid[a].filter(Boolean).length).slice(0,3);
   const cells=[]; rs.forEach(r=>{for(let c=0;c<N;c++) if(grid[r][c])cells.push([r,c]);});
   collectItems(cells); explodeCells(cells,[rs[0],3],{power:1.4});
   Snd.play('bomb'); shake(2.5); showPraise(0,0,0,'bomb');
   setTimeout(()=>{ checkWin(); if(!ended)newTray(); },500);
-};
+}
 $('oShare').onclick=()=>{ Snd.play('tap'); shareScore(); };
 function shareScore(){
   const url='https://ilengames.com/mozaika/oyna/';
@@ -1516,6 +1575,11 @@ function renderShop(){
       Snd.play('coin'); const r=b.getBoundingClientRect(); sparkle(r.left+r.width/2,r.top,16); };
     d.appendChild(b); el.appendChild(d);
   });
+  { const d=document.createElement('div'); d.className='sitem';
+    d.innerHTML=`<div class="si">📺</div><div class="tn">${Lg('Ücretsiz güçlendirici','Free booster')}</div><div class="tc">${Lg('Kısa reklam izle, rastgele güçlendirici kazan','Watch a short ad for a random booster')}</div>`;
+    const b=document.createElement('button'); b.className='buy ad'; b.textContent=Ads.left()>0?Lg(`İzle · ${Ads.left()} hak`,`Watch · ${Ads.left()} left`):Lg('Yarın yenilenir','Back tomorrow'); b.disabled=Ads.left()<=0;
+    b.onclick=()=>Ads.reward(()=>{ const k=['hammer','shuffle','bomb'][Math.floor(Math.random()*3)]; P.boost[k]=(P.boost[k]||0)+1; save(); renderShop(); renderBoost(); Snd.play('win'); toast(`📺 +1 ${BICON[k]}`,true); });
+    d.appendChild(b); el.appendChild(d); }
   const d=document.createElement('div'); d.className='sitem';
   d.innerHTML=`<div class="si">🧰</div><div class="tn">${Lg('Usta Paketi','Master Pack')}</div><div class="tc">🔨2 + 🔄2 + 💣2</div>`;
   const b=document.createElement('button'); b.className='buy'; b.textContent='🪙 220'; b.disabled=P.coins<220;
