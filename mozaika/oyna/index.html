@@ -2080,8 +2080,15 @@ function renderBoost(){ ['hammer','shuffle','bomb'].forEach(k=>{ const q=$('q'+k
   q.textContent=n>0?n:'🪙'+BPRICE[k]; q.classList.toggle('buy',n<=0); }); }
 function useBoost(k){
   if(ended)return false;
-  if((P.boost[k]||0)<=0){ if(P.coins<BPRICE[k]){ toast(Lg('Yeterli altın yok','Not enough coins'),true); Snd.play('bad'); return false; } P.coins-=BPRICE[k]; P.boost[k]=1; renderCoins(); }
+  if((P.boost[k]||0)<=0){ if(P.coins<BPRICE[k]){ boostAdOffer(k); return false; } P.coins-=BPRICE[k]; P.boost[k]=1; renderCoins(); }
   return true;
+}
+// altın yetmediğinde: ilk dokunuşta teklif, 4 sn içinde ikinci dokunuşta ödüllü reklam → 1 güçlendirici
+let bAdAsk=null;
+function boostAdOffer(k){
+  if(Ads.left()<=0){ toast(Lg('Yeterli altın yok','Not enough coins'),true); Snd.play('bad'); return; }
+  if(bAdAsk&&bAdAsk.k===k&&Date.now()-bAdAsk.t<4000){ bAdAsk=null; Ads.reward(()=>{ P.boost[k]=(P.boost[k]||0)+1; save(); renderBoost(); Snd.play('win'); buzz(15); toast(`📺 +1 ${BICON[k]} — ${Lg('kullanmak için dokun','tap to use')}`); }); return; }
+  bAdAsk={k,t:Date.now()}; Snd.play('tap'); toast(`${Lg('Altın yetmiyor','Not enough coins')} · 📺 ${Lg('reklamla 1 tane almak için tekrar dokun','tap again to get one with an ad')}`);
 }
 function consume(k){ P.boost[k]--; save(); renderBoost(); missBump('power',1); }
 function setHint(t){ $('hint').textContent=t; }
