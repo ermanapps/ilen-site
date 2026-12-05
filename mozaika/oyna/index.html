@@ -116,6 +116,12 @@
   .rew .pzbig{font-size:17px;color:#ffe58a} .rew .pzsub{font-size:13px;opacity:.75;font-weight:700}
   .c.pzh{box-shadow:0 0 0 3px #fff6c0,0 0 16px #ffe58a !important}
   .piece.pzpick{animation:pzpick .5s ease 3}
+  /* boşta ipucu: en iyi hamle tahtada yumuşakça parlar */
+  .c.prev.idh{animation:idh 1.1s ease-in-out infinite;box-shadow:0 0 0 2px rgba(255,246,192,.9),0 0 14px rgba(255,229,138,.8)!important}
+  @keyframes idh{0%,100%{opacity:.18}50%{opacity:.62}}
+  .piece.idp{animation:idp 1.1s ease-in-out infinite}
+  @keyframes idp{50%{transform:scale(1.1);filter:drop-shadow(0 0 10px #ffe58a)}}
+  .lowfx .c.prev.idh{animation:none;opacity:.4}.lowfx .piece.idp{animation:none;filter:drop-shadow(0 0 8px #ffe58a)}
   @keyframes pzpick{50%{transform:scale(1.18);filter:drop-shadow(0 0 10px #ffe58a)}}
   .mcard .dot{top:6px;right:6px}
   .logo p{margin:10px 0 0;font-size:12px;letter-spacing:4px;color:var(--muted);font-weight:800}
@@ -718,6 +724,7 @@
       <div class="ph" data-i="setH">Ayarlar</div>
       <div class="tg"><span data-i="fast">🖐️ Hızlı sürükleme<small>Küçük bir parmak hareketiyle parça uzağa gider</small></span> <button class="sw2" id="tgFast"></button></div>
       <div class="tg"><span data-i="off">👆 Parmak mesafesi<small>Parça parmağının ne kadar üstünde dursun</small></span> <button class="lb" id="tgOff">Normal</button></div>
+      <div class="tg"><span data-i="ihint">💡 Takılınca ipucu<small>Bir süre hamle yapmazsan iyi bir yeri gösterir</small></span> <button class="sw2" id="tgHint"></button></div>
       <div class="tg"><span data-i="snd">🔊 Ses efektleri</span> <button class="sw2" id="tgSnd"></button></div>
       <div class="tg"><span data-i="vib">📳 Titreşim</span> <button class="sw2" id="tgVib"></button></div>
       <div class="tg"><span data-i="cb">🎨 Renk körü modu<small>Her renge ayrı bir şekil ekler</small></span> <button class="sw2" id="tgCb"></button></div>
@@ -869,7 +876,7 @@ const EN_STATIC={
   panoH:'Tile Panels <span style="font-size:12px;color:var(--muted)">· One panel every 10 Path levels</span>', shopH:'Boosters · 🪙 <span id="shopCoins">0</span>',
   cargoD:'From a single van to a global giant: trucks, ships, trains, planes!', webD:'New games, news and play in your browser',
   setH:'Settings', fast:'🖐️ Fast drag<small>A small finger move sends the piece further</small>', snd:'🔊 Sound effects', vib:'📳 Vibration',
-  cb:'🎨 Colour-blind mode<small>Adds a unique shape to each colour</small>', low:'🪶 Reduced effects<small>Smoother on older phones</small>', off:'👆 Finger offset<small>How far above your finger the piece floats</small>',
+  cb:'🎨 Colour-blind mode<small>Adds a unique shape to each colour</small>', low:'🪶 Reduced effects<small>Smoother on older phones</small>', ihint:'💡 Hint when stuck<small>Shows a good spot if you pause for a while</small>', off:'👆 Finger offset<small>How far above your finger the piece floats</small>',
   lang:'🌐 Language · Dil<small>English / Türkçe</small>', tut:'🎓 Replay tutorial', statsH:'📊 Statistics', weekH:'📅 This week',
   rot:'Turn your phone upright', pause:'⏸ Break', saved:'Your progress is saved.', resume:'▶ Resume', restart:'↻ Restart', pHome:'🏠 Main menu',
 };
@@ -1359,7 +1366,7 @@ function startGame(m,fresh,isTut){
   ['ovOver','ovWin'].forEach(i=>$(i).classList.remove('show'));
   ['praise','banner'].forEach(i=>{ $(i).classList.remove('show'); $(i).innerHTML=''; }); bw.querySelectorAll('.pts,.beam,.ring').forEach(e=>e.remove());
   setCombo(run?combo:0); buildBoard(); renderCoins(); renderBoost(); setHint(''); boardEl.classList.remove('hammer'); $('bHammer').classList.remove('on');
-  show('game'); updChase(); updDanger();
+  show('game'); updChase(); updDanger(); idleArm();
   if(run){ setKiln(run.kiln||0,true); renderTray(true); if(tray.every(t=>!t)) newTray(true); else checkDeadEnd(); toast(Lg('▶ Kaldığın yerden devam','▶ Picking up where you left off'),true); }
   else { setKiln(0,true); if(!isTut){ newTray(true); P.games++; P.st.games++; wk().games++; } }
   save();
@@ -1769,7 +1776,7 @@ function updDanger(){ let n=0; if(!ended&&!tutStep) for(let r=0;r<N;r++)for(let 
   const d=n>=N*N*.6; if(d&&!document.body.classList.contains('danger')){ buzz(12); }
   document.body.classList.toggle('danger',d); }
 function afterMove(idx){
-  rollScore(); pieces++; updChase(); updDanger();
+  rollScore(); pieces++; updChase(); updDanger(); idleArm();
   if(mode==='classic'&&score>P.best&&!tutStep){P.best=score;}
   if(mode==='daily'&&score>P.daily.best){P.daily.best=score;}
   if(!isJ()){ $('best').textContent=Math.max(prevBest,score);
@@ -1884,6 +1891,26 @@ function useBoost(k){
 }
 function consume(k){ P.boost[k]--; save(); renderBoost(); missBump('power',1); }
 function setHint(t){ $('hint').textContent=t; }
+/* boşta ipucu: oyuncu 8 sn dokunmazsa en iyi hamleyi göster (ücretsiz, dokununca kaybolur) */
+let idleT=0, idleCells=[], idlePe=null;
+function idleClear(){ clearTimeout(idleT); idleT=0;
+  if(idleCells.length){ idleCells.forEach(([r,c])=>{ const d=cellAt(r,c); d.classList.remove('idh'); if(!drag||!prevCells.includes(r*N+c))paintCell(r,c); }); idleCells=[]; }
+  if(idlePe){ idlePe.classList.remove('idp'); idlePe=null; } }
+function idleArm(){ idleClear(); if(P.hintOff)return; idleT=setTimeout(idleShow,8000); }
+function bestMove(){ let bm=null, bs=-1;
+  tray.forEach((p,j)=>{ if(!p||p.special&&p.special!=='joker')return;
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){ if(!fits(p.cells,r,c))continue;
+      const tmp=grid.map(x=>x.slice()), occ=p.cells.map(([a,b])=>[r+a,c+b]); occ.forEach(([a,b])=>tmp[a][b]={col:p.color});
+      const fl=fullLines(tmp); let sc=(fl.rows.length+fl.cols.length)*100;
+      occ.forEach(([a,b])=>{ for(const[da,db] of [[1,0],[-1,0],[0,1],[0,-1]]){ const y=a+da,x=b+db; if(y<0||x<0||y>=N||x>=N||(tmp[y][x]&&!occ.some(o=>o[0]===y&&o[1]===x)))sc+=3; } });
+      sc+=p.cells.length; if(sc>bs){bs=sc;bm={j,r,c,p,occ};} } });
+  return bm; }
+function idleShow(){ idleT=0; if(ended)return;
+  if(drag||hammer||tutStep||mode==='puzzle'||!$('game').classList.contains('on')||document.querySelector('.ov.show'))return idleArm();
+  const m=bestMove(); if(!m)return;
+  idleCells=m.occ; m.occ.forEach(([r,c])=>{ const d=cellAt(r,c); setTile(d,m.p.special==='joker'?PALETTE[3]:m.p.color); d.classList.add('prev','idh'); });
+  idlePe=trayEl.children[m.j]&&trayEl.children[m.j].querySelector('.piece'); if(idlePe)idlePe.classList.add('idp'); }
+window.addEventListener('pointerdown',()=>{ if(idleT||idleCells.length||idlePe)idleArm(); },{capture:true});
 function hammerOff(){ hammer=false; $('bHammer').classList.remove('on'); boardEl.classList.remove('hammer'); setHint(''); }
 $('bHammer').onclick=()=>{
   if(hammer){ hammerOff(); return; }
@@ -1936,7 +1963,7 @@ function refreshHome(){
   renderSets();
   fitSoon();
 }
-function goHome(){ document.body.classList.remove('danger'); endTutorial(); $('ovPause').classList.remove('show'); show('home'); ended=true; hammerOff(); setCombo(0); useLook(THEMES[P.theme]); refreshHome();
+function goHome(){ idleClear(); document.body.classList.remove('danger'); endTutorial(); $('ovPause').classList.remove('show'); show('home'); ended=true; hammerOff(); setCombo(0); useLook(THEMES[P.theme]); refreshHome();
   if(!showLevelUp()&&giftAvailable()) setTimeout(openGift,350); }
 
 /* ================= VİTRİN: canlı mini çini tahtası ================= */
@@ -2135,11 +2162,13 @@ function switchTab(tab){
 }
 function syncToggles(){ $('tgSnd').classList.toggle('on',!!P.snd); $('tgVib').classList.toggle('on',!!P.vib); $('tgFast').classList.toggle('on',!!P.fast);
   $('tgOff').textContent=Lg(['Yakın','Normal','Uzak'],['Near','Normal','Far'])[P.off??1];
+  $('tgHint').classList.toggle('on',!P.hintOff);
   $('tgCb').classList.toggle('on',!!P.cb); $('tgLow').classList.toggle('on',!!P.lowfx);
   $('pqSnd').classList.toggle('off',!P.snd); $('pqVib').classList.toggle('off',!P.vib);
   document.documentElement.classList.toggle('cb',!!P.cb); document.documentElement.classList.toggle('lowfx',!!P.lowfx); }
 $('tgCb').onclick=()=>{ P.cb=P.cb?0:1; save(); syncToggles(); Snd.play('tap'); };
 $('tgOff').onclick=()=>{ P.off=((P.off??1)+1)%3; save(); syncToggles(); Snd.play('tap'); };
+$('tgHint').onclick=()=>{ P.hintOff=P.hintOff?0:1; save(); syncToggles(); Snd.play('tap'); if(P.hintOff)idleClear(); };
 $('tgLow').onclick=()=>{ P.lowfx=P.lowfx?0:1; save(); syncToggles(); Snd.play('tap'); };
 $('sTut').onclick=()=>{ $('panel').classList.remove('show'); Snd.play('tap'); startTutorial(); };
 function wkCmp(v,pv){ if(pv==null)return ''; const d=v-pv; return d>0?`<i class="up">▲ ${d}</i>`:d<0?`<i class="dn">▼ ${-d}</i>`:`<i class="eq">＝</i>`; }
