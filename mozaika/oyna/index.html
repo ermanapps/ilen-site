@@ -791,6 +791,7 @@
       <div class="tg"><span data-i="ihint">💡 Takılınca ipucu<small>Bir süre hamle yapmazsan iyi bir yeri gösterir</small></span> <button class="sw2" id="tgHint"></button></div>
       <div class="tg"><span data-i="seas">🍂 Mevsim süsleri<small>Tahta mevsime göre süslenir</small></span> <button class="sw2" id="tgSeas"></button></div>
       <div class="tg"><span data-i="snd">🔊 Ses efektleri</span> <button class="sw2" id="tgSnd"></button></div>
+      <div class="tg"><span data-i="mus">🎵 Mevsim müziği</span> <button class="sw2" id="tgMus"></button></div>
       <div class="tg"><span data-i="vib">📳 Titreşim</span> <button class="sw2" id="tgVib"></button></div>
       <div class="tg"><span data-i="cb">🎨 Renk körü modu<small>Her renge ayrı bir şekil ekler</small></span> <button class="sw2" id="tgCb"></button></div>
       <div class="tg"><span data-i="low">🪶 Az efekt<small>Eski telefonlarda daha akıcı</small></span> <button class="sw2" id="tgLow"></button></div>
@@ -942,7 +943,7 @@ const EN_STATIC={
   missH:'Daily Missions · <span id="missDate"></span>', setsH:'Tile Sets · 🪙 <span id="colCoins">0</span>',
   panoH:'Tile Panels <span style="font-size:12px;color:var(--muted)">· One panel every 10 Path levels</span>', shopH:'Boosters · 🪙 <span id="shopCoins">0</span>',
   cargoD:'From a single van to a global giant: trucks, ships, trains, planes!', webD:'New games, news and play in your browser',
-  setH:'Settings', fast:'🖐️ Fast drag<small>A small finger move sends the piece further</small>', snd:'🔊 Sound effects', vib:'📳 Vibration',
+  setH:'Settings', fast:'🖐️ Fast drag<small>A small finger move sends the piece further</small>', snd:'🔊 Sound effects', mus:'🎵 Seasonal music', vib:'📳 Vibration',
   cb:'🎨 Colour-blind mode<small>Adds a unique shape to each colour</small>', low:'🪶 Reduced effects<small>Smoother on older phones</small>', kisT:'Winter Fest', seas:'🍂 Seasonal decor<small>The board dresses up for each season</small>', ihint:'💡 Hint when stuck<small>Shows a good spot if you pause for a while</small>', off:'👆 Finger offset<small>How far above your finger the piece floats</small>',
   lang:'🌐 Language · Dil<small>English / Türkçe</small>', tut:'🎓 Replay tutorial', statsH:'📊 Statistics', weekH:'📅 This week',
   rot:'Turn your phone upright', pause:'⏸ Break', saved:'Your progress is saved.', resume:'▶ Resume', restart:'↻ Restart', pHome:'🏠 Main menu',
@@ -1120,27 +1121,68 @@ const Snd=(()=>{
   function build(){ if(built)return; const g=gen(); const step=()=>{ const t=performance.now(); while(performance.now()-t<8){ if(g.next().done)return; } setTimeout(step,0); }; step(); }
   /* ---------- MÜZİK: Hicaz makamı esintili kanun + ud + darbuka ----------
      İki katman: sakin taban + kombo yükseldikçe açılan "enerji" katmanı */
-  function duck(){}  // arka plan müziği yok; efektler tek başına
-  return {build,play,prime};
+  /* ---------- KIŞ EZGİSİ: Kış Şenliği dönemine özel (1 Ara - 10 Oca) müzik kutusu + çan + kızak zili döngüsü ----------
+     Re majör pentatonik özgün ezgi, D-Bm-G-A yürüyüşü; 8 ölçü kesintisiz döngü. Efektler çalarken kısılır. */
+  let mus=null, musG=null, musBuf=null, musMaking=false, musGenMs=0; const MUS_VOL=.2;
+  function musGen(){ const b=60/92, L=32*b, a=buf(L), f=x=>293.66*Math.pow(2,x/12);
+    const CH=[[0,4,7],[-3,0,4],[-7,-3,0],[-5,-1,2]];
+    for(let bar=0;bar<8;bar++){ const ch=CH[bar%4], t=bar*4*b;
+      ch.forEach(x=>tone(a,{f:f(x-12),t0:t,dur:4*b+.6,amp:.045,att:.5,dec:2.4,type:'tri',wrap:true}));
+      tone(a,{f:f(ch[0]-24),t0:t,dur:2*b,amp:.14,dec:1,wrap:true}); tone(a,{f:f(ch[0]-17),t0:t+2*b,dur:2*b,amp:.1,dec:1,wrap:true});
+      for(const k of [1,3]){ noise(a,{t0:t+k*b,dur:.14,amp:.06,dec:.035,k0:.95,hp:.75,wrap:true}); noise(a,{t0:t+k*b+b/2,dur:.08,amp:.025,dec:.02,k0:.95,hp:.75,wrap:true}); } }
+    const MEL=[[0,4],[1,7],[2,9],[3,7],[4,9],[5,7],[6,4],[7.5,2],[8,2],[9,4],[10,7],[11,4],[12,4],[13,7],[14,4],[15,2],
+      [16,12],[17,9],[18,7],[18.5,9],[19,12],[20,14],[21,12],[22,9],[23,7],[24,7],[25,4],[26,2],[27,4],[28,4],[29,2],[30,0]];
+    MEL.forEach(([bt,x],i)=>{ tone(a,{f:f(x+12),t0:bt*b,dur:1.6,amp:.15,dec:.5,harm:BELL,wrap:true}); if(i%4===0)tone(a,{f:f(x+24),t0:bt*b+.01,dur:.8,amp:.035,dec:.25,type:'tri',wrap:true}); });
+    for(let j=0;j<10;j++) tone(a,{f:2600+Math.random()*2400,t0:Math.random()*L,dur:.5,amp:.02,dec:.15,harm:BELL,wrap:true});
+    return norm(verb(a,.38,.82,true),.75,false); }
+  function music(on){
+    if(!on){ if(mus){ const m=mus, g=musG; mus=null; try{ g.gain.setTargetAtTime(0,AC.currentTime,.25); setTimeout(()=>{ try{m.stop();}catch(e){} },900); }catch(e){} } return; }
+    if(mus||!AC)return;
+    if(!musBuf){ if(musMaking)return; musMaking=true; const t0=performance.now();
+      const fin=a=>{ try{ musGenMs=Math.round(performance.now()-t0); musBuf=AC.createBuffer(1,a.length,SR); musBuf.getChannelData(0).set(a); }catch(e){} musMaking=false; if(window.musSync)musSync(); };
+      // sentez ayrı iş parçacığında: ana ekranda takılma olmasın; olmazsa ana iş parçacığında yapılır
+      try{ const src=`const SR=${SR},TAU=Math.PI*2,BELL=${JSON.stringify(BELL)};const buf=d=>new Float32Array(Math.ceil(SR*d));${tone};${noise};${verb};${norm};${musGen};const a=musGen();postMessage(a,[a.buffer]);`;
+        const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'})), w=new Worker(url);
+        w.onmessage=e=>{ fin(e.data); w.terminate(); URL.revokeObjectURL(url); }; w.onerror=()=>{ w.terminate(); setTimeout(()=>fin(musGen()),60); }; }
+      catch(e){ setTimeout(()=>fin(musGen()),60); }
+      return; }
+    try{ if(AC.state==='suspended')AC.resume(); mus=AC.createBufferSource(); mus.buffer=musBuf; mus.loop=true; musG=AC.createGain(); musG.gain.value=0;
+      mus.connect(musG).connect(AC.destination); mus.start(); musG.gain.setTargetAtTime(MUS_VOL,AC.currentTime,.8); }catch(e){ mus=null; } }
+  function duck(v){ if(!mus||!musG)return; try{ const t=AC.currentTime; musG.gain.cancelScheduledValues(t); musG.gain.setTargetAtTime(MUS_VOL*v,t,.03); musG.gain.setTargetAtTime(MUS_VOL,t+.5,.6); }catch(e){} }
+  return {build,play,prime,music,musOn:()=>!!mus,musT:()=>musGenMs};
 })();
 /* ================= YEREL (iOS / Android, Capacitor) ================= */
 const CAP=window.Capacitor, PLG=n=>CAP&&CAP.Plugins&&CAP.Plugins[n];
 const PLATFORM=CAP&&CAP.getPlatform?CAP.getPlatform():'web';
 /* ================= ÖDÜLLÜ REKLAM (AdMob; web'de kısa simülasyon) =================
    Yayından önce gerçek AdMob birim kimlikleri girilir ve testing:false yapılır. */
-const ADMOB={testing:true, android:{reward:'ca-app-pub-3940256099942544/5224354917'}, ios:{reward:'ca-app-pub-3940256099942544/1712485313'}, testDevices:[]};
+const ADMOB={testing:true, android:{reward:'ca-app-pub-3940256099942544/5224354917',inter:'ca-app-pub-3940256099942544/1033173712'}, ios:{reward:'ca-app-pub-3940256099942544/1712485313',inter:'ca-app-pub-3940256099942544/4411468910'}, testDevices:[]};
 const AD_LIMIT=10;
+/* Ara (geçiş) reklamı: yalnız oyun sonu / seviye sonu doğal molada; Kargo Empire ile aynı ilke.
+   Yeni oyuncuya hiç (ilk 5 oyun), en az 3 oyunda bir, araları en az 5 dk, ödüllü reklamdan sonraki 4 dk içinde asla, günde en fazla 8. Rekor anında gösterilmez. */
+const INTER={minGames:5,every:3,gap:5*60000,afterRew:4*60000,cap:8};
 const Ads={
-  on:false, ready:false, busy:false, retry:0,
+  on:false, ready:false, busy:false, retry:0, iReady:false, iRetry:0,
   async init(){ const A=PLG('AdMob'); if(!A||PLATFORM==='web'||this.on||this.starting)return; this.starting=true;
     try{
       try{ const ci=await A.requestConsentInfo(); if(ci&&ci.isConsentFormAvailable&&ci.status==='REQUIRED') await A.showConsentForm(); }catch(e){}
       if(PLATFORM==='ios'){ try{ const st=await A.trackingAuthorizationStatus(); if(st&&st.status==='notDetermined') await A.requestTrackingAuthorization(); }catch(e){} }
-      await A.initialize({initializeForTesting:ADMOB.testing, testingDevices:ADMOB.testDevices}); this.on=true; this.load();
+      await A.initialize({initializeForTesting:ADMOB.testing, testingDevices:ADMOB.testDevices}); this.on=true; this.load(); this.loadInter();
     }catch(e){} finally{ this.starting=false; } },
   async load(){ const A=PLG('AdMob'), id=(ADMOB[PLATFORM]||{}).reward; if(!A||!id||this.ready)return;
     try{ await A.prepareRewardVideoAd({adId:id,isTesting:ADMOB.testing}); this.ready=true; this.retry=0; }
     catch(e){ this.retry++; setTimeout(()=>this.load(),Math.min(300,15*this.retry)*1000); } },
+  async loadInter(){ const A=PLG('AdMob'), id=(ADMOB[PLATFORM]||{}).inter; if(!A||!id||this.iReady)return;
+    try{ await A.prepareInterstitial({adId:id,isTesting:ADMOB.testing}); this.iReady=true; this.iRetry=0; }
+    catch(e){ this.iRetry++; setTimeout(()=>this.loadInter(),Math.min(300,15*this.iRetry)*1000); } },
+  iSt(){ const d=dayKey(); if(!P.adI||P.adI.d!==d)P.adI={d,n:0,last:(P.adI&&P.adI.last)||0,since:(P.adI&&P.adI.since)||0}; return P.adI; },
+  gameDone(){ this.iSt().since++; save(); },
+  interDue(){ const a=this.iSt(), t=Date.now(); return !!P.tutDone&&(P.st&&P.st.games||P.games||0)>=INTER.minGames&&a.since>=INTER.every&&t-a.last>=INTER.gap&&t-(P.lastRew||0)>=INTER.afterRew&&a.n<INTER.cap; },
+  // doğal molada çağrılır; kurallar uymazsa hemen döner. Reklam kapanınca çözülür.
+  async maybeInter(){ if(this.busy||!this.interDue())return false; const a=this.iSt(), mark=()=>{ a.last=Date.now(); a.n++; a.since=0; save(); };
+    if(PLATFORM!=='web'&&PLG('AdMob')){ const A=PLG('AdMob'); if(!this.on){ this.init(); return false; } if(!this.iReady){ this.loadInter(); return false; }
+      this.busy=true; this.iReady=false; mark(); Snd.music(false); try{ await A.showInterstitial(); }catch(e){} this.busy=false; setTimeout(musSync,400); setTimeout(()=>this.loadInter(),1500); return true; }
+    mark(); this.busy=true; await adSim(true); this.busy=false; return true; },
   left(){ const d=dayKey(); if(!P.ads||P.ads.d!==d)P.ads={d,n:0}; return Math.max(0,AD_LIMIT-P.ads.n); },
   // ödül kazanıldıysa cb çağrılır
   async reward(cb){
@@ -1150,20 +1192,20 @@ const Ads={
       const A=PLG('AdMob'); if(!this.on) await this.init();
       if(!this.ready){ toast(Lg('Reklam hazırlanıyor, birkaç saniye sonra tekrar dene','Ad is loading, try again in a few seconds'),true); this.load(); return; }
       this.busy=true; this.ready=false;
-      try{ ok=!!(await A.showRewardVideoAd()); }catch(e){ ok=false; }
-      this.busy=false; setTimeout(()=>this.load(),1500);
+      Snd.music(false); try{ ok=!!(await A.showRewardVideoAd()); }catch(e){ ok=false; }
+      this.busy=false; setTimeout(musSync,400); setTimeout(()=>this.load(),1500);
       if(!ok) toast(Lg('Ödül için reklamın sonuna kadar izlenmesi gerekir','Watch the whole ad to get the reward'),true);
     } else { this.busy=true; ok=await adSim(); this.busy=false; }
-    if(ok){ this.left(); P.ads.n++; save(); cb(); }
+    if(ok){ this.left(); P.ads.n++; P.lastRew=Date.now(); save(); cb(); }
   }
 };
-function adSim(){ return new Promise(res=>{ const dur=4, ov=document.createElement('div'); ov.className='adov';
-  ov.innerHTML=`<div class="adbox"><div class="adtop"><span>${Lg('Ödüllü reklam · test','Rewarded ad · test')}</span><b class="cnt">${dur}</b></div><div class="adbar"><i></i></div><div class="adart">🏵️</div>
+function adSim(inter){ return new Promise(res=>{ const dur=inter?3:4, ov=document.createElement('div'); ov.className='adov';
+  ov.innerHTML=`<div class="adbox"><div class="adtop"><span>${inter?Lg('Ara reklam · test','Interstitial · test'):Lg('Ödüllü reklam · test','Rewarded ad · test')}</span><b class="cnt">${dur}</b></div><div class="adbar"><i></i></div><div class="adart">🏵️</div>
     <p>${Lg('Uygulamada burada kısa bir ödüllü reklam oynatılır. Web sürümünde ödül doğrudan verilir.','In the app a short rewarded ad plays here. On the web the reward is granted directly.')}</p>
-    <button class="btn ad go" disabled>${Lg('Ödülü al','Claim reward')}</button><button class="btn ghost no">${Lg('Vazgeç','Cancel')}</button></div>`;
+    ${inter?`<button class="btn go" disabled>${Lg('Kapat','Close')}</button>`:`<button class="btn ad go" disabled>${Lg('Ödülü al','Claim reward')}</button><button class="btn ghost no">${Lg('Vazgeç','Cancel')}</button>`}</div>`;
   document.body.appendChild(ov); const bar=ov.querySelector('.adbar i'); requestAnimationFrame(()=>{ bar.style.transition=`width ${dur}s linear`; bar.style.width='100%'; });
   let n=dur; const iv=setInterval(()=>{ n--; ov.querySelector('.cnt').textContent=Math.max(0,n); if(n<=0){ clearInterval(iv); ov.querySelector('.go').disabled=false; } },1000);
-  const done=v=>{ clearInterval(iv); ov.remove(); res(v); }; ov.querySelector('.go').onclick=()=>done(true); ov.querySelector('.no').onclick=()=>done(false); }); }
+  const done=v=>{ clearInterval(iv); ov.remove(); res(v); }; ov.querySelector('.go').onclick=()=>done(true); if(!inter)ov.querySelector('.no').onclick=()=>done(false); }); }
 $('oContAd').textContent=Lg('📺 Reklam izle, ücretsiz devam et','📺 Watch an ad to continue free'); $('wDouble').textContent=Lg('📺 Altını 2 katına çıkar','📺 Double the coins'); $('gClaimAd').textContent=Lg('📺 2 katını al','📺 Claim double');
 setTimeout(()=>{ if(PLATFORM!=='web'){ const go=()=>{ if(P.tutDone||P.games>2) Ads.init(); else setTimeout(go,20000); }; go(); } },5000);
 function buzz(p){ if(!P.vib)return;
@@ -1537,6 +1579,7 @@ function collectItems(cells){
 }
 function checkWin(){ if(!isJ()||won||!goals)return; if(goalsLeft().length===0){ won=true; ended=true; setTimeout(winLevel,1300); } }
 function winLevel(){
+  Ads.gameDone();
   if(mode==='event')return evWin();
   clearRun();
   const L=P.jl, total=Object.values(goals).reduce((a,g)=>a+g.need,0);
@@ -1556,8 +1599,8 @@ function winLevel(){
 }
 let wGain=0;
 $('wDouble').onclick=()=>Ads.reward(()=>{ P.coins+=wGain; save(); renderCoins(); $('wDouble').style.display='none'; $('wRew').insertAdjacentHTML('beforeend',`<div>📺 +${wGain} 🪙</div>`); Snd.play('coin'); confetti(50); });
-$('wNext').onclick=()=>{ Snd.play('tap'); $('ovWin').classList.remove('show'); const m=mode==='event'?'event':'journey'; if(!showLevelUp(()=>startGame(m))) startGame(m); };
-$('wHome').onclick=()=>{ Snd.play('tap'); $('ovWin').classList.remove('show'); goHome(); };
+$('wNext').onclick=async()=>{ Snd.play('tap'); await Ads.maybeInter(); $('ovWin').classList.remove('show'); const m=mode==='event'?'event':'journey'; if(!showLevelUp(()=>startGame(m))) startGame(m); };
+$('wHome').onclick=async()=>{ Snd.play('tap'); await Ads.maybeInter(); $('ovWin').classList.remove('show'); goHome(); };
 
 /* ---------- tahta ---------- */
 function buildBoard(){ boardEl.innerHTML=''; requestAnimationFrame(()=>boardEl.style.setProperty('--symfs',Math.round(cellPx()*.5)+'px')); for(let i=0;i<N*N;i++){ const d=document.createElement('div'); d.className='c'; boardEl.appendChild(d); } paint(); }
@@ -1944,7 +1987,7 @@ function placeSpecial(idx,p,row,col){
 function checkDeadEnd(){ if(!ended&&tray.some(t=>t)&&!tray.some(fitsAnywhere)) gameOver(); }
 function gameOver(){
   if(mode==='puzzle')return pzFail();
-  if(ended)return; ended=true; setCombo(0); clearRun(); document.body.classList.remove('danger'); if(!isJ()&&!tutStep){ const w=wk(); w.best=Math.max(w.best,score); }
+  if(ended)return; ended=true; if(!tutStep)Ads.gameDone(); setCombo(0); clearRun(); document.body.classList.remove('danger'); if(!isJ()&&!tutStep){ const w=wk(); w.best=Math.max(w.best,score); }
   setHint(Lg('Sığacak yer kalmadı…','No room left…')); Snd.play('bad'); buzz(40);
   setTimeout(()=>{ for(let r=0;r<N;r++)for(let c=0;c<N;c++){ const d=cellAt(r,c); setTimeout(()=>d.classList.add('dead'),(r+c)*35); } },700);
   addXp(score/10); save();
@@ -1973,7 +2016,7 @@ function gameOver(){
     $('oCont').style.display=contUsed?'none':''; $('oCont').disabled=P.coins<60;
     $('oContAd').style.display=contUsed||Ads.left()<=0?'none':'';
     { const us=undoState(); $('oUndo').style.display=us==='free'||us==='ad'?'':'none'; $('oUndo').innerHTML=us==='free'?Lg('↶ Son hamleyi geri al <small>ücretsiz</small>','↶ Undo last move <small>free</small>'):Lg('📺 Son hamleyi geri al','📺 Undo last move');  }
-    $('oAgain').textContent=isJ()?Lg('▶ Tekrar dene','▶ Try again'):Lg('▶ Tekrar oyna','▶ Play again'); $('oShare').style.display=isJ()||score<=0||$('oUndo').style.display===''?'none':'';
+    $('oAgain').textContent=isJ()?Lg('▶ Tekrar dene','▶ Try again'):Lg('▶ Tekrar oyna','▶ Play again'); $('oShare').style.display=isJ()||score<=0||$('oUndo').style.display===''?'none':''; $('oShare').textContent=mode==='daily'?Lg('📤 Deseni arkadaşlarına gönder','📤 Send your pattern to friends'):Lg('📤 Skoru paylaş','📤 Share score');
     $('ovOver').classList.add('show');
     if(rec){ Snd.play('record'); confetti(); petals(24); buzz([30,40,30,40,80]); } else { Snd.play('over'); buzz(60); }
   },1500);
@@ -1992,17 +2035,28 @@ function doContinue(){
   setTimeout(()=>{ checkWin(); if(!ended)newTray(); },500);
 }
 $('oShare').onclick=()=>{ Snd.play('tap'); shareScore(); };
+/* Günün Deseni paylaşım kartı: oyuncunun son tahtası renkli emoji karelerle, skor, en iyi kombo; herkes aynı tahtada yarışır */
+function emojiOf(col){ if(!col)return '⬛'; const m=/^#?([0-9a-f]{6})$/i.exec(col); if(!m)return '🟫';
+  const n=parseInt(m[1],16), r=(n>>16&255)/255, g=(n>>8&255)/255, b=(n&255)/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  if(d<.12) return mx>.7?'⬜':'🟫';
+  let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4; h*=60; if(h<0)h+=360;
+  return h<18||h>=330?'🟥':h<45?'🟧':h<70?'🟨':h<165?'🟩':h<255?'🟦':'🟪'; }
+function dailyCard(){
+  const [y,m,d]=dayKey().split('-'), rows=grid?grid.map(r=>r.map(c=>emojiOf(c&&c.col)).join('')).join('\n'):'';
+  return Lg(`🌷 Mozaika · Günün Deseni ${d}.${m}.${y}\n🏆 ${score} puan · 🔥 en iyi kombo ×${Math.max(1,maxCombo)}\n\n${rows}\n\nBugün herkese aynı tahta. Sen kaç yaparsın?`,
+    `🌷 Mozaika · Daily Pattern ${m}/${d}/${y}\n🏆 ${score} points · 🔥 best combo ×${Math.max(1,maxCombo)}\n\n${rows}\n\nSame board for everyone today. Can you beat me?`); }
 function shareScore(){
   const url='https://ilengames.com/mozaika/oyna/';
-  const text=mode==='daily'?Lg(`Günün Deseni'nde ${score} puan yaptım! 🌷 Bugün herkese aynı tahta, sen kaç yaparsın?`,`I scored ${score} on today's Daily Pattern in Mozaika! 🌷 Same board for everyone. Can you beat it?`)
+  const text=mode==='daily'?dailyCard()
     :Lg(`Mozaika'da ${score} puan yaptım! 🏵️ Geçebilir misin?`,`I scored ${score} in Mozaika! 🏵️ Can you beat it?`);
   const S=PLG('Share');
   const done=()=>{}, copy=()=>{ try{ navigator.clipboard.writeText(text+' '+url).then(()=>toast(Lg('📋 Panoya kopyalandı','📋 Copied to clipboard'),true),()=>{}); }catch(e){} };
   try{ if(S&&PLATFORM!=='web'){ S.share({title:'Mozaika',text,url,dialogTitle:Lg('Skoru paylaş','Share score')}).then(done,done); return; }
     if(navigator.share){ navigator.share({title:'Mozaika',text,url}).then(done,()=>{}); return; } }catch(e){}
   copy(); }
-$('oAgain').onclick=()=>{ Snd.play('tap'); $('ovOver').classList.remove('show'); startGame(mode); };
-$('oHome').onclick=()=>{ Snd.play('tap'); $('ovOver').classList.remove('show'); goHome(); };
+const overRec=()=>$('oCard').classList.contains('rec');
+$('oAgain').onclick=async()=>{ Snd.play('tap'); if(!overRec()) await Ads.maybeInter(); $('ovOver').classList.remove('show'); startGame(mode); };
+$('oHome').onclick=async()=>{ Snd.play('tap'); if(!overRec()) await Ads.maybeInter(); $('ovOver').classList.remove('show'); goHome(); };
 
 /* ---------- güçlendiriciler ---------- */
 const BICON={hammer:'🔨',shuffle:'🔄',bomb:'💣'};
@@ -2324,7 +2378,7 @@ function switchTab(tab){
 }
 function syncToggles(){ $('tgSnd').classList.toggle('on',!!P.snd); $('tgVib').classList.toggle('on',!!P.vib); $('tgFast').classList.toggle('on',!!P.fast);
   $('tgOff').textContent=Lg(['Yakın','Normal','Uzak'],['Near','Normal','Far'])[P.off??1];
-  $('tgHint').classList.toggle('on',!P.hintOff); $('tgSeas').classList.toggle('on',!P.seasOff); seasonDecor(); homeAmb();
+  $('tgHint').classList.toggle('on',!P.hintOff); $('tgMus').classList.toggle('on',P.mus!==0); $('tgSeas').classList.toggle('on',!P.seasOff); seasonDecor(); homeAmb();
   $('tgCb').classList.toggle('on',!!P.cb); $('tgLow').classList.toggle('on',!!P.lowfx);
   $('pqSnd').classList.toggle('off',!P.snd); $('pqVib').classList.toggle('off',!P.vib);
   document.documentElement.classList.toggle('cb',!!P.cb); document.documentElement.classList.toggle('lowfx',!!P.lowfx); }
@@ -2346,7 +2400,13 @@ function renderWeek(){ const w=wk(), pv=P.wkPrev;
 function renderStats(){ const S=P.st; renderWeek();
   $('stats').innerHTML=[[Lg('🎮 Oyun','🎮 Games'),S.games],[Lg('🏆 En iyi skor','🏆 Best score'),P.best],[Lg('➖ Satır/sütun','➖ Rows/columns'),S.lines],[Lg('🏵️ Çini Rozeti','🏵️ Tile Rosettes'),S.rozet],[Lg('🪨 Kırılan engel','🪨 Obstacles broken'),S.obs||0],[Lg('⛓️ En uzun zincir','⛓️ Longest chain'),'×'+S.chain],[Lg('💣 Güç bloğu','💣 Power blocks'),S.power],[Lg('🕌 Usta\'nın Yolu','🕌 Master\'s Path'),Lg('Sv. ','Lv. ')+P.jl],[Lg('⭐ Toplam yıldız','⭐ Total stars'),Object.values(P.jstars).reduce((a,b)=>a+b,0)]]
     .map(([k,v])=>`<div><b>${v}</b>${k}</div>`).join(''); }
-$('tgSnd').onclick=()=>{ P.snd=P.snd?0:1; save(); syncToggles(); Snd.play('tap'); };
+$('tgSnd').onclick=()=>{ P.snd=P.snd?0:1; save(); syncToggles(); Snd.play('tap'); musSync(); };
+$('tgMus').onclick=()=>{ P.mus=P.mus===0?1:0; save(); syncToggles(); Snd.play('tap'); musSync(); if(P.mus&&!musSeason())toast(Lg('🎵 Mevsim müziği Kış Şenliği döneminde (Aralık – 10 Ocak) çalar','🎵 Seasonal music plays during the Winter Fest season (December – Jan 10)'),true); };
+/* mevsim müziği yalnız Kış Şenliği döneminde (1 Ara - 10 Oca), ses açıkken ve uygulama öndeyken çalar */
+function musSeason(d=new Date()){ return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=10); }
+function musSync(){ Snd.music(!!P.snd&&P.mus!==0&&musSeason()&&!document.hidden); }
+document.addEventListener('visibilitychange',()=>musSync());
+window.addEventListener('pointerdown',()=>{ Snd.prime(); musSync(); },{once:true,capture:true});
 $('tgVib').onclick=()=>{ P.vib=P.vib?0:1; save(); syncToggles(); buzz(30); };
 $('tgLang').textContent=LANG==='en'?'EN':'TR';
 $('tgLang').onclick=()=>{ Snd.play('tap'); saveRun(); P.lang=LANG==='en'?'tr':'en'; save(); setTimeout(()=>location.reload(),120); };
@@ -2448,7 +2508,7 @@ function pzCheck(){
   if(pzBoardEmpty()){ ended=true; setTimeout(pzWin,1100); return; }
   if(tray.every(t=>!t)||!tray.some(fitsAnywhere)) pzFail();
 }
-function pzWin(){
+function pzWin(){ Ads.gameDone();
   const {pk,i}=pzCur, D=PZ_PACKS[pk], first=!pzDone(pk,i);
   pzSt().s[pk]=(pzSt().s[pk]||0)|(1<<i);
   const coins=first?D.rew:Math.ceil(D.rew/3), bonus=first&&pzCount(pk)===PZ_N?D.bonus:0, unlock=first&&pk<3&&pzCount(pk)===10;
@@ -2458,7 +2518,7 @@ function pzWin(){
   if(unlock) rew+=`<div class="pzbig">🔓 ${Lg(PZ_PACKS[pk+1].tr+' paketi açıldı!',PZ_PACKS[pk+1].en+' pack unlocked!')}</div>`;
   $('pzeT').textContent=Lg('Bulmaca çözüldü!','Puzzle solved!'); $('pzeI').textContent=bonus?'🏆':'🧩'; $('pzeR').innerHTML=rew;
   const nx=pzNext(pk); $('pzeNext').style.display=nx>=0?'':'none'; $('pzeRetry').style.display='none';
-  $('pzeNext').textContent=Lg('Sonraki bulmaca ▶','Next puzzle ▶'); $('pzeNext').onclick=()=>{ Snd.play('tap'); startPuzzle(pk,nx); };
+  $('pzeNext').textContent=Lg('Sonraki bulmaca ▶','Next puzzle ▶'); $('pzeNext').onclick=async()=>{ Snd.play('tap'); await Ads.maybeInter(); startPuzzle(pk,nx); };
   $('ovPzEnd').classList.add('show'); Snd.play(bonus?'record':'win'); confetti(bonus?180:110); petals(18); buzz([30,40,30,40,80]);
 }
 function pzFail(){
@@ -2515,7 +2575,7 @@ function openEv(){
   $('evGo').textContent=done?Lg('Etkinlik tamam ✓','Event complete ✓'):(runFor('event')?Lg(`▶ Bölüm ${st.lv} · devam`,`▶ Chapter ${st.lv} · continue`):Lg(`▶ Bölüm ${st.lv}`,`▶ Chapter ${st.lv}`)); $('evGo').disabled=done;
   $('ovEv').classList.add('show');
 }
-function evWin(){
+function evWin(){ Ads.gameDone();
   clearRun(); const st=evSt(), L=st.lv, {E}=evNow(), total=Object.values(goals).reduce((a,g)=>a+g.need,0);
   const par=Math.ceil(total*1.1)+6, stars=pieces<=par?3:pieces<=par*1.5?2:1, coinsW=20+L*3+stars*5, xpW=50+L*8+stars*10;
   P.coins+=coinsW; addXp(xpW); festAdd(10); st.lv=L+1; missBump('jwin',1);
