@@ -154,6 +154,13 @@
   .fly{position:fixed;z-index:85;font-size:30px;pointer-events:none;left:0;top:0;filter:drop-shadow(0 0 10px rgba(255,255,255,.8))}
 
   .boardwrap{position:relative;width:100%;aspect-ratio:1;margin:6px auto 0}
+  /* tahta çerçevesi: altın kenar ve köşelerde çini motifi (vitrinle aynı dil) */
+  .boardwrap::before{content:"";position:absolute;inset:-5px;border-radius:20px;padding:3px;pointer-events:none;z-index:1;
+    background:linear-gradient(135deg,#ffe58a,rgba(255,229,138,.18) 28%,rgba(255,229,138,.18) 72%,#ffe58a);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.85}
+  .boardwrap::after{content:"";position:absolute;inset:-13px;pointer-events:none;z-index:3;opacity:.9;
+    background:var(--motif) 0 0/22px 22px no-repeat,var(--motif) 100% 0/22px 22px no-repeat,var(--motif) 0 100%/22px 22px no-repeat,var(--motif) 100% 100%/22px 22px no-repeat;
+    filter:brightness(.75) sepia(1) saturate(6) hue-rotate(2deg) drop-shadow(0 0 4px rgba(255,210,100,.75))}
   .board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
     gap:3px;padding:8px;background:var(--board);border-radius:16px;touch-action:none;z-index:2;
     box-shadow:inset 0 3px 14px rgba(0,0,0,.55),0 0 0 3px rgba(255,255,255,.12),0 0 0 3px rgba(255,214,90,var(--glow)),0 0 calc(var(--glow)*40px) rgba(255,200,80,calc(var(--glow)*.8)),0 16px 30px rgba(0,0,0,.35);
@@ -332,6 +339,18 @@
   .mrow .mp i{display:block;height:100%;background:linear-gradient(90deg,#5ff0de,#ffe58a);border-radius:5px;transition:width .4s}
   .mrow .mr{font-size:12px;font-weight:900;color:#ffe58a;white-space:nowrap;text-align:right}
   .mrow.done{opacity:.6}
+  .ach{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.2);margin-bottom:8px}
+  .ach .ai{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.08);position:relative}
+  .ach .ai b{position:absolute;bottom:-5px;right:-5px;font-size:10px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;display:grid;place-items:center;background:#ffe58a;color:#3a2200;box-shadow:0 2px 0 #c9871a}
+  .ach .mi{flex:1;min-width:0}
+  .ach .mt{font-size:13px;font-weight:800}
+  .ach .md{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+  .ach .mp{height:7px;border-radius:5px;background:rgba(0,0,0,.3);margin-top:6px;overflow:hidden}
+  .ach .mp i{display:block;height:100%;background:linear-gradient(90deg,#ffb520,#ffe58a);border-radius:5px}
+  .ach button{border:0;border-radius:12px;padding:8px 10px;font:inherit;font-weight:900;font-size:12px;color:#3a2200;background:linear-gradient(180deg,#ffe58a,#ffb520);box-shadow:0 3px 0 #c9871a;cursor:pointer;animation:achp 1.4s ease-in-out infinite;white-space:nowrap}
+  @keyframes achp{50%{transform:scale(1.06)}}
+  .ach.done{opacity:.55}
+  .ach .ok{font-size:12px;font-weight:900;color:#7dffa0;white-space:nowrap}
   .chest{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(255,229,138,.15);border:2px dashed rgba(255,229,138,.5);font-weight:800;font-size:13px}
   .chest .ci{font-size:34px}
   .msl{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
@@ -396,7 +415,7 @@
   .cb .c.f:not(.jk)::before,.cb .pb:not(.sp)::before,.cb .c.prev::before{content:var(--sym,"");background:none;inset:0;display:flex;align-items:center;justify-content:center;
     opacity:.92;mix-blend-mode:normal;color:rgba(255,255,255,.95);font-size:var(--symfs,18px);font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.55);line-height:1}
   /* az efekt */
-  .lowfx body::before,.lowfx .piece,.lowfx .bordure,.lowfx .kiln .kb i,.lowfx .logo h1 .pb,.lowfx .logo h1 .pb i.gl,.lowfx .vg .c{animation:none!important}
+  .lowfx body::before,.lowfx .piece,.lowfx .bordure,.lowfx .kiln .kb i,.lowfx .boardwrap::after{filter:sepia(1) saturate(4)}.lowfx .logo h1 .pb,.lowfx .logo h1 .pb i.gl,.lowfx .vg .c{animation:none!important}
   .lowfx .board{transition:none}
   .toast{position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:90;background:linear-gradient(180deg,#2a3aa8,#1a2470);border:2px solid #ffe58a;color:#fff;
     padding:11px 18px;border-radius:16px;font-weight:900;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;white-space:nowrap;max-width:92%}
@@ -570,6 +589,8 @@
       <div class="ph" style="margin-top:18px" data-i="missH">Günlük Görevler · <span id="missDate"></span></div>
       <div id="missList"></div>
       <div class="chest" id="chest"><span class="ci">🧰</span><div></div></div>
+      <div class="ph" style="margin-top:18px" data-i="achH">🏅 Başarımlar</div>
+      <div id="achList"></div>
     </div>
     <div class="sec" id="sec-collection">
       <div class="ph" data-i="setsH">Çini Setleri · 🪙 <span id="colCoins">0</span></div>
@@ -693,7 +714,7 @@ const EN_STATIC={
   sub:'TILE PUZZLE · İLEN GAMES', fest:'🌷 Tulip Festival · <span id="fPts">0</span> pts',
   jour:'<span class="mi">🕌</span>Master\'s Path<small id="bJLvl">Level 1</small><span class="dot on" id="dJ"></span>',
   daily:'<span class="mi">🌷</span>Daily Pattern<small id="bDBest">Same board for everyone</small>',
-  setPick:'Choose your tile set', bGamesL:'Games', hGiftL:'Reward', hMissL:'Missions', hColL:'Collection', hShopL:'Shop', hSetL:'Settings',
+  setPick:'Choose your tile set', achH:'🏅 Achievements', bGamesL:'Games', hGiftL:'Reward', hMissL:'Missions', hColL:'Collection', hShopL:'Shop', hSetL:'Settings',
   skip:'Skip ›', score:'Score', cont:'⚡ Continue · 🪙 60', share:'📤 Share score', home:'Main menu', next:'Next level ▶',
   gift:'🎁 Daily Reward', claim:'Claim!', close:'Close', great:'Awesome!',
   t_missions:'Missions', t_collection:'Collection', t_shop:'Shop', t_games:'Games', t_settings:'Settings',
@@ -1572,7 +1593,7 @@ function refreshHome(){
   $('hCoins').textContent=P.coins; $('hBest').textContent=P.best;
   $('bJLvl').textContent=Lg('Seviye ','Level ')+P.jl; $('bDBest').textContent=P.daily.best?'🏆 '+P.daily.best:Lg('Herkese aynı tahta','Same board for everyone');
     $('dGift').classList.toggle('on',giftAvailable());
-  const left=P.daily.missions.filter(m=>!m.done).length; $('dMiss').textContent=left; $('dMiss').classList.toggle('on',left>0);
+  const left=P.daily.missions.filter(m=>!m.done).length, ac=achClaimable(); $('dMiss').textContent=ac?'🏅':left; $('dMiss').classList.toggle('on',left>0||ac>0);
   document.querySelector('#bGames .dot').classList.toggle('on',!P.seenGames);
   const rc=runFor('classic'), rj=runFor('journey'), rd=runFor('daily');
   $('bClassic').innerHTML=rc?`${Lg('▶ DEVAM ET','▶ CONTINUE')} <small style="display:block;font-size:13px;font-style:normal;opacity:.9;letter-spacing:0">${Lg(`Skor ${rc.score} · yeni oyun için Mola › Yeniden başla`,`Score ${rc.score} · new game: Pause › Restart`)}</small>`:Lg('▶ OYNA','▶ PLAY');
@@ -1693,6 +1714,31 @@ function renderMissions(){
   $('chest').style.opacity=P.daily.chest?.5:1;
   $('chest').querySelector('div').innerHTML=P.daily.chest?Lg('✅ Bugünün sandığı açıldı! Yarın yeni görevler.','✅ Today\'s chest is open! New missions tomorrow.'):Lg('Üç görevi bitir, <b>sandığı</b> aç: 🪙 50 + rastgele güçlendirici','Finish all three missions to open the <b>chest</b>: 🪙 50 + a random booster');
 }
+
+/* ================= BAŞARIMLAR (kademeli, istatistiklerden) ================= */
+const ACH=[
+  {id:'lines', ic:'🧱', tr:'Satır Ustası', en:'Line Master', dtr:n=>`${n} satır/sütun temizle`, den:n=>`Clear ${n} lines`, v:()=>P.st.lines, g:[50,250,1000,4000], r:[20,40,80,160]},
+  {id:'rozet', ic:'🏵️', tr:'Rozet Avcısı', en:'Rosette Hunter', dtr:n=>`${n} çini rozeti kur`, den:n=>`Make ${n} tile rosettes`, v:()=>P.st.rozet, g:[5,25,100,400], r:[20,40,80,160]},
+  {id:'games', ic:'🎨', tr:'Sadık Usta', en:'Devoted Artisan', dtr:n=>`${n} oyun oyna`, den:n=>`Play ${n} games`, v:()=>P.st.games, g:[10,50,150,500], r:[20,40,80,160]},
+  {id:'best', ic:'🏆', tr:'Rekortmen', en:'Record Breaker', dtr:n=>`Serbest Atölye'de ${n} puan yap`, den:n=>`Score ${n} in Free Workshop`, v:()=>P.best, g:[1000,3000,6000,12000], r:[25,50,100,200]},
+  {id:'jl', ic:'🕌', tr:'Yolun Yolcusu', en:'Path Traveller', dtr:n=>`Usta'nın Yolu'nda ${n}. seviyeye ulaş`, den:n=>`Reach Master's Path level ${n}`, v:()=>P.jl, g:[10,30,60,100], r:[25,50,100,250]},
+  {id:'chain', ic:'🔥', tr:'Zincir Ustası', en:'Chain Master', dtr:n=>`${n}x zincir yap`, den:n=>`Reach a ${n}x chain`, v:()=>P.st.chain, g:[3,5,8,12], r:[20,40,80,160]},
+  {id:'power', ic:'💣', tr:'Fırın Ustası', en:'Kiln Master', dtr:n=>`${n} güç bloğu kullan`, den:n=>`Use ${n} power blocks`, v:()=>P.st.power, g:[5,25,100,300], r:[20,40,80,160]},
+  {id:'obs', ic:'🪨', tr:'Taş Kırıcı', en:'Stone Breaker', dtr:n=>`${n} engel kır`, den:n=>`Break ${n} obstacles`, v:()=>P.st.obs||0, g:[10,50,200,600], r:[25,50,100,200]},
+];
+function achTier(a){ return (P.ach&&P.ach[a.id])||0; }
+function achClaimable(){ return ACH.filter(a=>{ const t=achTier(a); return t<a.g.length&&a.v()>=a.g[t]; }).length; }
+function renderAch(){
+  const el=$('achList'); if(!el) return; el.innerHTML='';
+  ACH.forEach(a=>{ const t=achTier(a), max=t>=a.g.length, goal=a.g[Math.min(t,a.g.length-1)], v=a.v(), can=!max&&v>=goal;
+    const row=document.createElement('div'); row.className='ach'+(max?' done':'');
+    row.innerHTML=`<div class="ai">${a.ic}${t?`<b>${'★'.repeat(t)}</b>`:''}</div><div class="mi"><div class="mt">${Lg(a.tr,a.en)} ${max?'':`<span style="color:var(--muted)">${t+1}/${a.g.length}</span>`}</div><div class="md">${max?Lg('Tüm kademeler tamam!','All tiers complete!'):Lg(a.dtr(goal),a.den(goal))}</div>${max?'':`<div class="mp"><i style="width:${Math.min(100,v/goal*100)}%"></i></div>`}</div>`
+      +(max?'<span class="ok">✓</span>':can?`<button>+${a.r[t]} 🪙</button>`:`<span class="mr" style="font-size:12px;font-weight:900;color:#ffe58a">${Math.min(v,goal)}/${goal}</span>`);
+    const b=row.querySelector('button');
+    if(b) b.onclick=()=>{ P.ach=P.ach||{}; P.ach[a.id]=t+1; P.coins+=a.r[t]; save(); renderCoins(); Snd.play('win'); buzz(20);
+      const r=b.getBoundingClientRect(); sparkle(r.left+r.width/2,r.top+r.height/2,24); toast(Lg(`🏅 ${a.tr} ${'★'.repeat(t+1)} · +${a.r[t]} 🪙`,`🏅 ${a.en} ${'★'.repeat(t+1)} · +${a.r[t]} 🪙`),true); renderAch(); refreshHome(); };
+    el.appendChild(row); });
+}
 function renderThemes(){
   const el=$('themes'); el.innerHTML='';
   Object.entries(THEMES).forEach(([id,t])=>{
@@ -1744,7 +1790,7 @@ function renderShop(){
   b.onclick=()=>{ if(P.coins<220)return; P.coins-=220; ['hammer','shuffle','bomb'].forEach(k=>P.boost[k]=(P.boost[k]||0)+2); renderCoins(); renderShop(); renderBoost(); Snd.play('win'); confetti(50); };
   d.appendChild(b); el.appendChild(d);
 }
-function openPanel(tab){ Snd.play('tap'); loadDaily(); $('panel').classList.add('show'); switchTab(tab||'missions'); renderMissions(); renderThemes(); renderShop(); renderCoins(); syncToggles(); renderStats(); }
+function openPanel(tab){ Snd.play('tap'); loadDaily(); $('panel').classList.add('show'); switchTab(tab||'missions'); renderMissions(); renderAch(); renderThemes(); renderShop(); renderCoins(); syncToggles(); renderStats(); }
 function switchTab(tab){
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='sec-'+tab));
@@ -1891,6 +1937,16 @@ let fitT=0; function fitSoon(){ clearTimeout(fitT); fitT=setTimeout(fitScreens,6
 window.addEventListener('resize',fitSoon); window.addEventListener('orientationchange',fitSoon);
 if(window.visualViewport) visualViewport.addEventListener('resize',fitSoon);
 
+
+/* Yavaş cihaz algılama: ilk oyunlarda kare hızı belirgin düşükse "Az efekt" modunu bir kez önerir ve açar */
+(()=>{ if(P.fpsChk||P.lowfx) return; let last=0, sum=0, n=0, t=0;
+  function f(now){ if(P.fpsChk||P.lowfx) return; requestAnimationFrame(f);
+    if(!$('game').classList.contains('on')||document.hidden){ last=0; return; }
+    if(last){ const d=now-last; if(d<120){ sum+=d; n++; t+=d; } } last=now;
+    if(t>6000){ const avg=sum/n; sum=n=t=0;
+      if(avg>34){ P.lowfx=1; P.fpsChk=1; save(); syncToggles(); toast(Lg('🪶 Telefonun için Az efekt modu açıldı (Ayarlar\'dan değiştirebilirsin)','🪶 Reduced effects enabled for your phone (change it in Settings)'),true); }
+      else if(P.st.games>=3){ P.fpsChk=1; save(); } } }
+  requestAnimationFrame(f); })();
 /* ================= BAŞLAT ================= */
 { const sp=$('splash'); if(sp){ if(LANG==='en') $('spSub').textContent='presents';
   const go=()=>{ sp.classList.add('out'); setTimeout(()=>sp.remove(),350); };
