@@ -266,6 +266,43 @@
   @keyframes pts{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}30%{transform:translate(-50%,-55%) scale(1)}100%{opacity:0;transform:translate(-50%,-160%) scale(.9)}}
 
   .praise{position:absolute;left:0;right:0;top:30%;z-index:20;pointer-events:none;text-align:center;opacity:0}
+  /* ===== Patlayıcı yazılar: harf harf çarpma, ışın patlaması, parıltı süpürmesi ===== */
+  .wd{display:inline-block;white-space:pre}
+  .ch{display:inline-block;white-space:pre;animation:chin .5s cubic-bezier(.2,1.7,.4,1) both;animation-delay:calc(var(--i)*32ms)}
+  @keyframes chin{0%{opacity:0;transform:translateY(-38px) scale(2.6) rotate(-14deg);filter:blur(4px)}55%{opacity:1;transform:translateY(3px) scale(.88) rotate(3deg);filter:blur(0)}100%{transform:none}}
+  .praise .t,.banner .rib{position:relative;overflow:hidden;isolation:isolate}
+  .praise .t .ch,.banner .rib .ch{color:#fff;text-shadow:0 3px 0 rgba(10,20,80,.55),0 0 10px rgba(255,255,255,.55),0 0 22px rgba(255,220,120,.5)}
+  .praise .t b .ch{color:#ffe14a;text-shadow:0 3px 0 #9a4a00,0 0 12px rgba(255,200,60,.9),0 0 26px rgba(255,140,40,.6)}
+  .shine{position:absolute;inset:-20% auto -20% -60%;width:45%;z-index:2;pointer-events:none;transform:skewX(-20deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shine .9s ease-out .28s both}
+  @keyframes shine{from{left:-60%}to{left:130%}}
+  .burst{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;z-index:-1;pointer-events:none;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,rgba(255,236,150,.55) 0deg 7deg,transparent 7deg 22deg);
+    -webkit-mask:radial-gradient(circle,#000 8%,transparent 66%);mask:radial-gradient(circle,#000 8%,transparent 66%);
+    animation:burst 1.3s ease-out forwards}
+  .burst.c2{background:repeating-conic-gradient(from 11deg,rgba(255,120,200,.4) 0deg 5deg,transparent 5deg 30deg);animation-duration:1.5s;animation-direction:normal}
+  @keyframes burst{0%{opacity:0;transform:scale(.2) rotate(0)}20%{opacity:1;transform:scale(1.05) rotate(25deg)}100%{opacity:0;transform:scale(1.3) rotate(110deg)}}
+  .praise{perspective:600px}
+  .praise.t2 .t{font-size:34px}.praise.t2 .t b{font-size:46px}
+  .praise.t3 .t{font-size:38px;padding:12px 30px}.praise.t3 .t b{font-size:54px}
+  .praise.t3.show .t{animation:pshk .5s ease-out .18s}
+  @keyframes pshk{0%,100%{transform:none}20%{transform:translate(-5px,2px) rotate(-2deg)}40%{transform:translate(5px,-2px) rotate(2deg)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+  .praise.show.t1{animation-duration:1.15s}.praise.show.t3{animation-duration:1.55s}
+  .praise .glo{position:absolute;left:50%;top:50%;width:300px;height:150px;margin:-75px 0 0 -150px;z-index:-2;border-radius:50%;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,220,120,.55),transparent);animation:glo 1.2s ease-out forwards}
+  @keyframes glo{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.6)}}
+  .pts{color:#fff;text-shadow:0 3px 0 rgba(40,10,0,.55),0 0 10px rgba(255,255,255,.6),0 0 22px rgba(255,190,60,.8);animation:ptslam 1.05s cubic-bezier(.2,1.3,.4,1) forwards}
+  .pts.big{font-size:36px;color:#ffe14a;text-shadow:0 3px 0 #9a4a00,0 0 12px rgba(255,220,80,.9),0 0 28px rgba(255,140,40,.7)}
+  .pts.mega{font-size:46px;color:#ffe14a;text-shadow:0 4px 0 rgba(60,0,60,.6),0 0 14px currentColor,0 0 32px currentColor;
+    animation:ptslam 1.3s cubic-bezier(.2,1.3,.4,1) forwards,hue .5s steps(1) infinite}
+  .pts.sm{font-size:17px;animation-duration:.8s;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+  @keyframes hue{0%{color:#ffe14a}25%{color:#ff5fb8}50%{color:#ffa030}75%{color:#9dff5a}}
+  .pts.big,.pts.mega{-webkit-text-stroke:2px #3a1250;paint-order:stroke fill}
+  @keyframes ptslam{0%{opacity:0;transform:translate(-50%,-50%) scale(2.4) rotate(-8deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(.85) rotate(2deg)}24%{opacity:1;transform:translate(-50%,-55%) scale(1.12)}34%{opacity:1;transform:translate(-50%,-58%) scale(1)}70%{opacity:1;transform:translate(-50%,-110%) scale(1)}100%{opacity:0;transform:translate(-50%,-170%) scale(.9)}}
+  .banner .burst{width:520px;height:520px;margin:-260px 0 0 -260px}
+  .banner .rib{font-size:30px}
+  .lowfx .burst,.lowfx .shine,.lowfx .glo{display:none}
+
   /* övgü: altın kenarlı kobalt çini levha (kartuş) */
   .praise .t{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:30px;letter-spacing:1px;color:#fff;padding:10px 26px;
     border-radius:999px;background:radial-gradient(120% 140% at 50% 0%,#4f8cff,#1d3fae 60%,#142a78);
@@ -278,7 +315,7 @@
   .praise .sub{display:block;margin-top:12px}
   .praise small{display:block;font-size:16px;font-weight:900;color:#9ff3e8;margin-top:4px;text-shadow:0 2px 0 rgba(0,0,0,.4),0 0 10px rgba(34,199,184,.9)}
   .praise.show{animation:praise 1.25s cubic-bezier(.2,1.4,.4,1) forwards}
-  @keyframes praise{0%{opacity:0;transform:scale(.3) rotate(-10deg)}18%{opacity:1;transform:scale(1.15) rotate(3deg)}30%{transform:scale(1) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(.95)}}
+  @keyframes praise{0%{opacity:0;transform:scale(.3) rotate(-10deg)}18%{opacity:1;transform:scale(1.15) rotate(3deg)}30%{opacity:1;transform:scale(1) rotate(0)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-34px) scale(.95)}}
   .streak{position:absolute;right:8px;top:-17px;z-index:21;padding:4px 11px;border-radius:20px;font-size:14px;font-weight:900;color:#3a1300;
     background:linear-gradient(180deg,#ffe58a,#ff8a2f);box-shadow:0 3px 0 #b5561a,0 0 18px rgba(255,155,61,.7);transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
   .streak.on{transform:scale(1);animation:fire .5s ease-in-out infinite alternate}
@@ -293,7 +330,10 @@
   .banner .num{font-size:52px;font-weight:900;color:#ffe58a;text-shadow:0 4px 0 #8a5000,0 0 24px rgba(255,200,80,.7);margin-top:6px}
   @keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
 
-  .traywrap{position:relative}
+  .traywrap{position:relative;touch-action:none;-webkit-user-select:none;user-select:none}
+  .traywrap::before{content:"";position:absolute;left:-6px;right:-6px;top:-8px;bottom:-14px}
+  .boosters,.pzbar{position:relative;z-index:2}
+  .tray,.slot{touch-action:none}
   .tray{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-height:108px;align-items:center}
   .slot{display:flex;align-items:center;justify-content:center;height:108px}
   .piece{display:grid;gap:3px;touch-action:none;cursor:grab;animation:bob 2.6s ease-in-out infinite;position:relative}
@@ -928,6 +968,16 @@ const Snd=(()=>{
       reg('boom',norm(verb(a,.4,.88),.95),1);
     a=buf(1.6); noise(a,{dur:.9,amp:.5,att:.6,dec:.2,k0:.03,k1:.6,hp:.04}); [0,3,7,12,15,19].forEach((s2,j)=>tone(a,{f:note(14+j*2),t0:.25+j*.06,dur:.7,amp:.22,dec:.25,harm:BELL,type:j%2?'tri':'sine'}));
       tone(a,{f:73.4,f2:146.8,dur:.9,amp:.4,att:.5,dec:.3,type:'tri'}); reg('fever',norm(verb(a,.45,.86),.85),.85);
+    // övgü yazısı sesleri: 1 parlak çan, 2 yükselen ışıltı + darbe, 3 bas düşüşü + akor yığını + zil kabarması
+    a=buf(1); [0,4,7].forEach((s2,j)=>tone(a,{f:880*Math.pow(2,s2/12),t0:j*.045,dur:.6,amp:.22,dec:.18,harm:BELL})); noise(a,{dur:.18,amp:.12,dec:.05,k0:.9,hp:.5});
+      reg('hype1',norm(verb(a,.3,.75),.6),.55);
+    a=buf(1.5); noise(a,{dur:.22,amp:.5,att:.15,dec:.03,k0:.05,k1:.8,hp:.1}); tone(a,{f:150,f2:55,t0:.18,dur:.3,amp:.9,dec:.1});
+      [0,4,7,12,16].forEach((s2,j)=>tone(a,{f:587.33*Math.pow(2,s2/12),t0:.18+j*.035,dur:.9,amp:.2,dec:.3,harm:BELL})); noise(a,{t0:.18,dur:.5,amp:.18,dec:.18,k0:.95,hp:.6});
+      reg('hype2',norm(verb(a,.38,.82),.8),.75);
+    a=buf(2.4); noise(a,{dur:.35,amp:.7,att:.3,dec:.03,k0:.03,k1:.9,hp:.08}); tone(a,{f:110,f2:30,t0:.3,dur:.8,amp:1.3,dec:.3}); noise(a,{t0:.3,dur:.08,amp:.9,dec:.02,k0:.9});
+      [0,4,7,12,16,19,24].forEach((s2,j)=>tone(a,{f:293.66*Math.pow(2,s2/12),t0:.3+j*.03,dur:1.6,amp:.17,dec:.6,harm:BELL,type:j%2?'tri':'sine'}));
+      noise(a,{t0:.3,dur:1.4,amp:.28,att:.01,dec:.5,k0:.95,hp:.65}); for(let j=0;j<8;j++)tone(a,{f:2400+j*330,t0:.45+j*.04,dur:.3,amp:.06,dec:.08,type:'tri'});
+      reg('hype3',norm(verb(a,.45,.88),.95),.9);
     built=true;
   }
   /* ---------- MÜZİK: Hicaz makamı esintili kanun + ud + darbuka ----------
@@ -1005,7 +1055,7 @@ function shards(x,y,size,col,power=1){
 }
 function sparkle(x,y,n=14,cols=['#fff6d0','#ffe58a','#9ff3e8']){ if(P.lowfx)n=Math.ceil(n*.35);
   for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),sp=rand(1,7);
-    parts.push({k:'p',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:.04,s:rand(2,5),l:1,d:rand(.015,.03),c:cols[i%cols.length]});}
+    parts.push({k:i%4===0?'st':'p',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:.04,s:i%4===0?rand(5,9):rand(2,5),r:rand(0,1.5),vr:rand(-.1,.1),l:1,d:rand(.015,.03),c:cols[i%cols.length]});}
   kick();
 }
 function confetti(n=120){ if(P.lowfx)n=Math.ceil(n*.3);
@@ -1035,6 +1085,9 @@ function tick(){
       ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x-p.vx*2.2,p.y-p.vy*2.2); ctx.stroke(); ctx.restore(); }
     else if(p.k==='w'){ p.r+=(p.R-p.r)*.16; ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=al*al; ctx.strokeStyle=p.c; ctx.lineWidth=Math.max(.5,p.s*al);
       ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.stroke(); ctx.restore(); }
+    else if(p.k==='st'){ p.r+=p.vr; const tw=.6+.4*Math.sin(p.l*30), s=p.s*tw; ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=al; ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c;
+      ctx.beginPath(); for(let j=0;j<8;j++){ const rr=j%2?s*.22:s, an=j*Math.PI/4; ctx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr); } ctx.closePath(); ctx.fill();
+      ctx.globalAlpha=al*.8; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,s*.18,0,7); ctx.fill(); ctx.restore(); }
     else if(p.k==='f'){ p.r+=p.vr; ctx.save(); ctx.globalAlpha=al*.9; ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c;
       ctx.beginPath(); ctx.ellipse(0,0,p.s*.45,p.s,0,0,7); ctx.fill(); ctx.restore(); }
     else { ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=al;
@@ -1078,7 +1131,7 @@ function clearJuice(x,y,I,col,lines){
 }
 function bumpEl(el){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 function toast(msg,silent){ const t=$('toast'); t.textContent=msg; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); if(!silent)Snd.play('coin'); }
-function banner(html,ms=2000){ const b=$('banner'); b.innerHTML=html; b.style.animationDuration=ms>2000?ms+'ms':''; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); setTimeout(()=>b.classList.remove('show'),ms); }
+function banner(html,ms=2000){ const b=$('banner'); b.innerHTML='<div class="burst"></div>'+html; letterize(b.querySelector('.rib')); b.style.animationDuration=ms>2000?ms+'ms':''; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); setTimeout(()=>b.classList.remove('show'),ms); }
 // rozet patlaması: 2x2 karenin ortasında açılan altın çini madalyon
 function rozetAt(x,y,size){ const b=bw.getBoundingClientRect(); const el=document.createElement('div'); el.className='rozet';
   el.style.left=(x-b.left)+'px'; el.style.top=(y-b.top)+'px'; el.style.width=el.style.height=size+'px';
@@ -1351,12 +1404,22 @@ function renderTray(anim){
     if(p){ const pe=document.createElement('div'); pe.className='piece'+(anim?' in':''); if(anim)pe.style.animationDelay=(i*.08)+'s,'+(.45+i*.08)+'s';
       makeTiles(pe,p,trayUnit(p),3);
       if(!fitsAnywhere(p)) pe.classList.add('dim');
-      pe.addEventListener('pointerdown',e=>startDrag(e,i,pe));
       slot.appendChild(pe); }
     trayEl.appendChild(slot);
   });
 }
 
+/* tepsinin tamamı dokunma alanı: parmak parçanın kenarına, boşluğuna ya da yuvanın herhangi bir yerine değse de
+   en yakın parça hemen alınır (küçük parçalar da kolayca tutulur) */
+document.querySelector('.traywrap').addEventListener('pointerdown',e=>{
+  if(drag||e.button>0)return; const slots=Array.from(trayEl.children); let bi=-1, bd=70;
+  slots.forEach((sl,i)=>{ if(!tray[i])return; const r=sl.getBoundingClientRect();
+    if(e.clientX>=r.left-4&&e.clientX<=r.right+4){ bi=i; bd=-1; return; }
+    if(bd<0)return; const q=(sl.querySelector('.piece')||sl).getBoundingClientRect();
+    const d=Math.hypot(Math.max(q.left-e.clientX,0,e.clientX-q.right),Math.max(q.top-e.clientY,0,e.clientY-q.bottom)); if(d<bd){bd=d;bi=i;} });
+  if(bi<0)return;
+  const pe=slots[bi].querySelector('.piece'); if(pe)startDrag(e,bi,pe);
+});
 /* ---------- sürükleme ---------- */
 let drag=null;
 function cellPx(){ return (boardEl.clientWidth-8*2-3*7)/8; }
@@ -1517,7 +1580,7 @@ function resolveLines(placed){
   addKiln(lines*2+rz.count*2+(combo-1)+(perfect?6:0));
   missBump('lines',lines); if(lines+rz.count>=2)missBump('double',1); if(pure>0)missBump('pure',pure); if(rz.count)missBump('rozet',rz.count);
   scIdx=(scIdx+1)%SCOL.length; document.documentElement.style.setProperty('--sc',SCOL[scIdx]);
-  setTimeout(()=>{ popText(sx,sy,'+'+gain,(lines>=2||pure>0||rz.count)?'big':''); if(pure>0)sparkle(sx,sy,26,['#ffe58a','#ff7ad1','#7ad7ff','#fff']); },420);
+  setTimeout(()=>{ popText(sx,sy,'+'+gain,gain>=300||lines>=3?'mega':(lines>=2||pure>0||rz.count)?'big':''); if(gain>=150)stars(sx,sy,8,20); if(pure>0)sparkle(sx,sy,26,['#ffe58a','#ff7ad1','#7ad7ff','#fff']); },420);
   const I=lines+rz.count*.6+(combo-1)*.4+pure*.5;
   clearJuice(sx,sy,I,lc,lines);
   if(lines||rz.count){ Snd.play('thump',Math.min(1,.55+I*.15)); Snd.play('shatter',Math.min(1,.5+lines*.18)); }
@@ -1537,6 +1600,12 @@ function resolveLines(placed){
   setCombo(combo);
   return lines+rz.count;
 }
+// metin düğümlerini harf harf animasyonlu parçalara böl
+function letterize(root){ if(!root)return; let i=0; const walk=n=>{ for(const k of Array.from(n.childNodes)){ if(k.nodeType===3){ const f=document.createDocumentFragment();
+    const wd=document.createElement('span'); wd.className='wd'; f.appendChild(wd);
+    for(const ch of Array.from(k.textContent)){ const sp=document.createElement('span'); sp.className='ch'; sp.style.setProperty('--i',i++); sp.textContent=ch; wd.appendChild(sp); } if(k.textContent.trim())k.replaceWith(f); }
+  else if(k.nodeType===1&&!k.classList.contains('shine')) walk(k); } }; walk(root);
+  const sh=document.createElement('i'); sh.className='shine'; root.appendChild(sh); }
 function showPraise(lines,c,pure,special,rz=0){
   const el=$('praise'); let html='';
   if(special==='bomb')html=`<span class="t fx">💥 ${Lg('Patlama!','Boom!')}</span>`;
@@ -1550,8 +1619,18 @@ function showPraise(lines,c,pure,special,rz=0){
     if(pure>0) sub+=`<small>✨ ${Lg('Saf renk','Pure colour')} +${pure*50}</small>`;
     if(sub) html+=`<div class="sub">${sub}</div>`;
   }
-  el.innerHTML=html; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  const T=special?2:(lines>=3||c>=5||(lines>=2&&c>=3))?3:(lines>=2||c>=3||pure||rz>=2)?2:1;
+  el.innerHTML=(T>=2?'<div class="burst"></div>'+(T>=3?'<div class="burst c2"></div>':''):'')+'<div class="glo"></div>'+html;
+  letterize(el.querySelector('.t'));
+  el.className='praise t'+T; void el.offsetWidth; el.classList.add('show');
+  setTimeout(()=>{ Snd.play('hype'+T); const r=el.querySelector('.t')?.getBoundingClientRect(); if(r&&T>=2) stars(r.left+r.width/2,r.top+r.height/2,T*10,r.width*.5); },120);
 }
+// dört kollu parıltı yıldızları (yazının çevresinden saçılır)
+function stars(x,y,n=12,spread=60){ if(P.lowfx)n=Math.ceil(n*.35);
+  const cols=['#fff6d0','#ffe58a','#ff9fd6','#9ff3e8','#ffffff'];
+  for(let i=0;i<n;i++){ const a=rand(0,Math.PI*2), sp=rand(2,6.5);
+    parts.push({k:'st',x:x+Math.cos(a)*rand(0,spread),y:y+Math.sin(a)*rand(0,spread*.3),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*.6-1.5,g:.06,s:rand(5,10),r:rand(0,1.5),vr:rand(-.12,.12),l:1,d:rand(.014,.024),c:cols[i%cols.length]}); }
+  kick(); }
 function setCombo(c){
   const s=$('streak'); if(c>=2){ s.textContent=Lg('⛓️ Zincir ×','⛓️ Chain ×')+c; s.classList.add('on'); bumpEl(s); } else s.classList.remove('on');
   $('bordure').classList.toggle('on',c>=2); document.body.classList.toggle('fever',c>=3);
