@@ -78,7 +78,41 @@
   .logo p{margin:10px 0 0;font-size:12px;letter-spacing:4px;color:var(--muted);font-weight:800}
   .ftile{position:absolute;width:30px;height:30px;border-radius:7px;animation:floaty 4s ease-in-out infinite}
   @keyframes floaty{50%{transform:translateY(-12px) rotate(10deg)}}
-  .hbest{text-align:center;font-weight:900;font-size:20px;margin:10px 0 12px;color:#ffe58a;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+  .hbest{position:absolute;right:8px;top:-12px;z-index:3;font-weight:900;font-size:14px;color:#ffe58a;text-shadow:0 2px 0 rgba(0,0,0,.35);background:rgba(0,0,0,.35);border:1px solid rgba(255,229,138,.35);border-radius:12px;padding:2px 10px}
+  /* vitrin: kendi kendine oynayan canlı mini çini tahtası */
+  .vit{position:relative;width:100%;max-width:300px;margin:14px auto 14px;padding:8px;border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.18)),var(--board);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.35)}
+  .vit::before{content:"";position:absolute;inset:-3px;border-radius:19px;padding:3px;pointer-events:none;
+    background:linear-gradient(135deg,#ffe58a,rgba(255,229,138,.15) 30%,rgba(255,229,138,.15) 70%,#ffe58a);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75}
+  .vg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .vg .c{aspect-ratio:1;border-radius:6px}
+  .vg .c.f{animation:vin .34s cubic-bezier(.2,1.5,.4,1) both}
+  .vg .c.go{animation:vout .42s ease-in forwards}
+  .vg .c.lit{filter:brightness(1.6) saturate(1.2);box-shadow:0 0 14px 2px rgba(255,240,180,.85),inset 0 3px 0 rgba(255,255,255,.6)}
+  .vg .c.ghost{outline:2px dashed rgba(255,255,255,.35);outline-offset:-3px}
+  @keyframes vin{0%{transform:translateY(-26px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes vout{40%{transform:scale(1.18);filter:brightness(2)}100%{transform:scale(.2) rotate(25deg);opacity:0}}
+  /* logo karolarında dolaşan ışık */
+  .logo h1 .pb{overflow:hidden}
+  .logo h1 .pb i.gl{position:absolute;inset:-20% auto -20% -60%;width:45%;z-index:3;pointer-events:none;transform:skewX(-20deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:glint 5s ease-in-out infinite}
+  @keyframes glint{0%,70%{left:-60%}88%,100%{left:130%}}
+  /* çini seti seçimi: OYNA'nın hemen altında */
+  .sets{width:100%;max-width:340px;margin:14px auto 0;text-align:center}
+  .sets .sh{font-size:11px;letter-spacing:3px;font-weight:900;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+  .srow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .sbt{position:relative;border:0;border-radius:13px;padding:5px 3px 5px;color:#fff;cursor:pointer;font:inherit;font-weight:900;font-size:10px;line-height:1.15;
+    background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .15s}
+  .sbt .sq{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:34px;height:34px;margin:0 auto 4px;padding:3px;border-radius:9px}
+  .sbt .sq i{border-radius:3px;position:relative}
+  .sbt.on{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 2px #ffe58a,0 0 16px rgba(255,229,138,.45);transform:translateY(-2px)}
+  .sbt.on::after{content:"✓";position:absolute;top:-6px;right:-5px;width:18px;height:18px;border-radius:50%;background:#ffe58a;color:#3a2200;font-size:11px;display:grid;place-items:center;box-shadow:0 2px 0 #c9871a}
+  .sbt.lock .sq{filter:grayscale(.75) brightness(.7)}
+  .sbt.lock{opacity:.8}
+  .sbt .pr{display:block;font-size:9.5px;color:#ffe58a}
+  .sbt:active{transform:translateY(2px)}
+  #setHint{margin:7px 0 0;font-size:11.5px;font-weight:800;color:var(--muted)}
   .fest{width:100%;max-width:340px;margin:0 auto 14px;background:rgba(0,0,0,.22);border-radius:16px;padding:9px 12px;border:1px solid rgba(255,255,255,.12);cursor:pointer}
   .fest .ft{display:flex;justify-content:space-between;font-size:12px;font-weight:900}
   .fest .ft em{font-style:normal;color:#ffb3d0;background:rgba(232,52,63,.3);padding:1px 8px;border-radius:8px}
@@ -362,7 +396,7 @@
   .cb .c.f:not(.jk)::before,.cb .pb:not(.sp)::before,.cb .c.prev::before{content:var(--sym,"");background:none;inset:0;display:flex;align-items:center;justify-content:center;
     opacity:.92;mix-blend-mode:normal;color:rgba(255,255,255,.95);font-size:var(--symfs,18px);font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.55);line-height:1}
   /* az efekt */
-  .lowfx body::before,.lowfx .piece,.lowfx .bordure,.lowfx .kiln .kb i,.lowfx .logo h1 .pb{animation:none!important}
+  .lowfx body::before,.lowfx .piece,.lowfx .bordure,.lowfx .kiln .kb i,.lowfx .logo h1 .pb,.lowfx .logo h1 .pb i.gl,.lowfx .vg .c{animation:none!important}
   .lowfx .board{transition:none}
   .toast{position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:90;background:linear-gradient(180deg,#2a3aa8,#1a2470);border:2px solid #ffe58a;color:#fff;
     padding:11px 18px;border-radius:16px;font-weight:900;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;white-space:nowrap;max-width:92%}
@@ -402,14 +436,14 @@
   <div class="col">
     <div class="htop">
       <div class="lvl"><div class="n" id="hLvl">1</div><div class="bar"><i id="hXp"></i></div><small id="hXpT">0/100</small></div>
+      <div class="chip"><span class="i">🏆</span><span id="hBest">0</span></div>
       <div class="chip"><span class="i">🪙</span><span id="hCoins">0</span></div>
     </div>
     <div class="logo" id="logo">
-      <div class="rs"></div>
       <h1 id="logoT"></h1>
       <p data-i="sub">ÇİNİ BULMACA · İLEN GAMES</p>
     </div>
-    <div class="hbest">🏆 <span id="hBest">0</span></div>
+    <div class="vit" id="vit"><div class="vg" id="vitG"></div></div>
     <div class="fest" id="fest">
       <div class="ft"><span data-i="fest">🌷 Lale Festivali · <span id="fPts">0</span> puan</span><em id="fTime">7g</em></div>
       <div class="fb"><i id="fBar"></i><span id="fMs"></span></div>
@@ -417,6 +451,7 @@
     <div class="menu">
       <button class="btn" id="bClassic">▶ OYNA</button>
     </div>
+    <div class="sets"><div class="sh" data-i="setPick">Çini setini seç</div><div class="srow" id="setRow"></div><p id="setHint"></p></div>
     <div class="home-grid">
       <button class="mcard" id="bJourney" data-i="jour" style="background:linear-gradient(160deg,#22c7b8,#0d7a8a)"><span class="mi">🕌</span>Usta'nın Yolu<small id="bJLvl">Seviye 1</small><span class="dot on" id="dJ"></span></button>
       <button class="mcard" id="bDaily" data-i="daily" style="background:linear-gradient(160deg,#ef5fa8,#9a2f78)"><span class="mi">🌷</span>Günün Deseni<small id="bDBest">Herkese aynı tahta</small></button>
@@ -648,7 +683,7 @@ const EN_STATIC={
   sub:'TILE PUZZLE · İLEN GAMES', fest:'🌷 Tulip Festival · <span id="fPts">0</span> pts',
   jour:'<span class="mi">🕌</span>Master\'s Path<small id="bJLvl">Level 1</small><span class="dot on" id="dJ"></span>',
   daily:'<span class="mi">🌷</span>Daily Pattern<small id="bDBest">Same board for everyone</small>',
-  bGamesL:'Games', hGiftL:'Reward', hMissL:'Missions', hColL:'Collection', hShopL:'Shop', hSetL:'Settings',
+  setPick:'Choose your tile set', bGamesL:'Games', hGiftL:'Reward', hMissL:'Missions', hColL:'Collection', hShopL:'Shop', hSetL:'Settings',
   skip:'Skip ›', score:'Score', cont:'⚡ Continue · 🪙 60', share:'📤 Share score', home:'Main menu', next:'Next level ▶',
   gift:'🎁 Daily Reward', claim:'Claim!', close:'Close', great:'Awesome!',
   t_missions:'Missions', t_collection:'Collection', t_shop:'Shop', t_games:'Games', t_settings:'Settings',
@@ -1003,7 +1038,7 @@ const animating=new Map(); let ended=true, rollRaf=0;
 
 function applyTheme(id){
   const t=THEMES[id]; if(!t)return; PALETTE=t.pal; P.theme=id; setBg(t.bg);
-  const r=document.documentElement.style; r.setProperty('--board',t.board); r.setProperty('--cellIn',t.cellIn); save();
+  const r=document.documentElement.style; r.setProperty('--board',t.board); r.setProperty('--cellIn',t.cellIn); save(); try{ Vit.recolor(); }catch(e){}
 }
 function setBg(bg){ const r=document.documentElement.style; r.setProperty('--bg1',bg[0]); r.setProperty('--bg2',bg[1]); document.querySelector('meta[name=theme-color]').content=bg[1]; }
 function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); fitScreens(); }
@@ -1533,19 +1568,89 @@ function refreshHome(){
   $('bClassic').innerHTML=rc?`${Lg('▶ DEVAM ET','▶ CONTINUE')} <small style="display:block;font-size:13px;font-style:normal;opacity:.9;letter-spacing:0">${Lg(`Skor ${rc.score} · yeni oyun için Mola › Yeniden başla`,`Score ${rc.score} · new game: Pause › Restart`)}</small>`:Lg('▶ OYNA','▶ PLAY');
   if(rj) $('bJLvl').textContent=Lg('Seviye ','Level ')+P.jl+Lg(' · devam',' · continue');
   if(rd) $('bDBest').textContent=Lg('Devam · ','Continue · ')+rd.score;
+  renderSets();
   fitSoon();
 }
 function goHome(){ endTutorial(); $('ovPause').classList.remove('show'); show('home'); ended=true; hammerOff(); setCombo(0); setBg(THEMES[P.theme].bg); refreshHome();
   if(!showLevelUp()&&giftAvailable()) setTimeout(openGift,350); }
+
+/* ================= VİTRİN: canlı mini çini tahtası ================= */
+const Vit=(()=>{
+  const W=7,H=3, g=Array.from({length:H},()=>Array(W).fill(-1)); let cells=[], busy=false, nextAt=0, user=false;
+  const SH=SHAPES.filter(s=>s.every(([r,c])=>r<H&&c<W)&&s.length<=5);
+  function build(){ const el=$('vitG'); el.innerHTML=''; cells=[];
+    for(let r=0;r<H;r++){ cells.push([]); for(let c=0;c<W;c++){ const d=document.createElement('div'); d.className='c'; el.appendChild(d); cells[r].push(d); } } }
+  function paint(r,c,anim){ const d=cells[r][c], v=g[r][c]; d.className='c'; d.style.cssText='';
+    if(v>=0){ setTile(d,PALETTE[v%PALETTE.length]); d.classList.add('f'); if(!anim) d.style.animation='none'; } }
+  function recolor(){ for(let r=0;r<H;r++)for(let c=0;c<W;c++) paint(r,c,false); }
+  function fits(s,r0,c0){ return s.every(([r,c])=>r0+r<H&&c0+c<W&&g[r0+r][c0+c]<0); }
+  // en çok satır/sütun tamamlayan, yoksa en alçak yeri seç
+  function best(){ let bs=null, sc=-1e9;
+    for(let k=0;k<14;k++){ const s=SH[Math.floor(Math.random()*SH.length)];
+      for(let r=0;r<H;r++)for(let c=0;c<W;c++) if(fits(s,r,c)){
+        s.forEach(([a,b])=>g[r+a][c+b]=9); let v=0;
+        for(let i=0;i<H;i++) if(g[i].every(x=>x>=0)) v+=10;
+        for(let j=0;j<W;j++) if(g.every(row=>row[j]>=0)) v+=4;
+        s.forEach(([a,b])=>{ v+=(r+a)*.6; g[r+a][c+b]=-1; });
+        v+=s.length*.3+Math.random()*.8; if(v>sc){sc=v;bs={s,r,c};} } }
+    return bs; }
+  function center(d){ const b=d.getBoundingClientRect(); return [b.left+b.width/2,b.top+b.height/2,b.width]; }
+  function step(){
+    if(busy) return; const m=best(), col=Math.floor(Math.random()*PALETTE.length);
+    if(!m){ wipe(); return; }
+    m.s.forEach(([a,b],i)=>{ g[m.r+a][m.c+b]=col; setTimeout(()=>paint(m.r+a,m.c+b,true),i*40); });
+    if(user){ Snd.play('pick'); }
+    setTimeout(check,m.s.length*40+260);
+  }
+  function check(){
+    const hit=[];
+    for(let r=0;r<H;r++) if(g[r].every(x=>x>=0)) for(let c=0;c<W;c++) hit.push([r,c]);
+    for(let c=0;c<W;c++) if(g.every(row=>row[c]>=0)) for(let r=0;r<H;r++) hit.push([r,c]);
+    if(!hit.length) return;
+    busy=true; const uniq=[...new Set(hit.map(([r,c])=>r*W+c))].map(k=>[Math.floor(k/W),k%W]);
+    uniq.forEach(([r,c],i)=>setTimeout(()=>cells[r][c].classList.add('lit'),i*22));
+    if(user) Snd.play(uniq.length>W?'rozet':'clear');
+    setTimeout(()=>{ uniq.forEach(([r,c],i)=>setTimeout(()=>{ const d=cells[r][c]; const [x,y,w]=center(d);
+        if(!P.lowfx) shards(x,y,w,PALETTE[g[r][c]%PALETTE.length],.55); d.classList.remove('lit'); d.classList.add('go'); },i*28));
+      setTimeout(()=>{ uniq.forEach(([r,c])=>{ g[r][c]=-1; paint(r,c,false); }); busy=false; },uniq.length*28+430);
+      if(uniq.length>W){ const b=$('vit').getBoundingClientRect(); sparkle(b.left+b.width/2,b.top+b.height/2,26); }
+    },380);
+  }
+  function wipe(){ busy=true; for(let r=0;r<H;r++)for(let c=0;c<W;c++) if(g[r][c]>=0) setTimeout(()=>cells[r][c].classList.add('go'),(r+c)*45);
+    setTimeout(()=>{ for(let r=0;r<H;r++)for(let c=0;c<W;c++){ g[r][c]=-1; paint(r,c,false); } busy=false; },(H+W)*45+450); }
+  function tick(t){ requestAnimationFrame(tick);
+    if(document.hidden||!$('home').classList.contains('on')) return;
+    if(t>nextAt){ nextAt=t+(P.lowfx?2200:1250); user=false; step(); } }
+  build(); requestAnimationFrame(tick);
+  $('vit').addEventListener('pointerdown',e=>{ if(busy) return; user=true; nextAt=performance.now()+2200; step(); buzz(8); });
+  return {recolor};
+})();
+/* ================= ÇİNİ SETİ SEÇİMİ (OYNA'nın altında) ================= */
+const SHORT={iznik:['İznik','Iznik'],kutahya:['Kütahya','Kütahya'],selcuk:['Selçuklu','Seljuk'],lale:['Lale','Tulip'],gece:['Saray','Palace']};
+function renderSets(){
+  const el=$('setRow'); el.innerHTML='';
+  Object.entries(THEMES).forEach(([id,t])=>{
+    const owned=P.unlocked.includes(id), on=P.theme===id, b=document.createElement('button');
+    b.className='sbt'+(on?' on':'')+(owned?'':' lock');
+    const sq=document.createElement('div'); sq.className='sq'; sq.style.background=`linear-gradient(160deg,${t.bg[0]},${t.bg[1]})`;
+    t.pal.slice(0,4).forEach(c=>{ const i=document.createElement('i'); const tn=tones(c); i.style.background=`linear-gradient(155deg,${tn.hi},${c} 45%,${tn.lo})`; i.style.boxShadow=`inset 0 -2px 0 ${tn.dk}`; sq.appendChild(i); });
+    b.appendChild(sq); b.insertAdjacentHTML('beforeend',`${Lg(SHORT[id][0],SHORT[id][1])}${owned?'':`<span class="pr">🔒 ${t.cost}</span>`}`);
+    b.onclick=()=>{
+      if(!owned){ Snd.play('tap'); openPanel('collection'); return; }
+      if(on) return; Snd.play('pick'); applyTheme(id); renderSets(); buzz(10);
+      const r=b.getBoundingClientRect(); sparkle(r.left+r.width/2,r.top+r.height/2,18,t.pal.slice(0,4));
+    };
+    el.appendChild(b);
+  });
+  const t=THEMES[P.theme]; $('setHint').textContent=Lg(`Bu oyunda ${t.name} çinileriyle oynarsın`,`You'll play with ${t.en} tiles`);
+}
 function buildLogo(){
   // logo: her harf bir İznik karosu
   const word=Lg('MOZAİKA','MOZAIKA'), cols=['#3a7bea','#22c7b8','#f0524a','#ffc634','#56c25a','#a66cf0','#ef5fa8'];
   const h=$('logoT'); h.innerHTML='';
   [...word].forEach((ch,i)=>{ const t=document.createElement('div'); t.className='pb'; setTile(t,cols[i]);
-    t.style.animationDelay=(i*.16)+'s'; t.style.setProperty('--rot',(i%2?-4:4)+'deg'); t.innerHTML=`<span>${ch}</span>`; h.appendChild(t); });
-  const lg=$('logo'); const pos=[[2,14],[91,8],[1,52],[93,46],[22,-2],[74,0]];
-  pos.forEach(([x,y],i)=>{ const t=document.createElement('div'); t.className='pb ftile'; setTile(t,cols[i]);
-    t.style.left=x+'%'; t.style.top=y+'%'; t.style.animationDelay=(i*.6)+'s'; lg.appendChild(t); });
+    t.style.animationDelay=(i*.16)+'s'; t.style.setProperty('--rot',(i%2?-4:4)+'deg'); t.innerHTML=`<span>${ch}</span><i class="gl" style="animation-delay:${(i*.12).toFixed(2)}s"></i>`; h.appendChild(t); });
+
 }
 $('bClassic').onclick=()=>{ Snd.play('tap'); if(!P.tutDone&&!runFor('classic')) startTutorial(); else startGame('classic'); };
 $('bJourney').onclick=()=>{ Snd.play('tap'); startGame('journey'); };
