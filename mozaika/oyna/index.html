@@ -203,6 +203,23 @@
   .fly{position:fixed;z-index:85;font-size:30px;pointer-events:none;left:0;top:0;filter:drop-shadow(0 0 10px rgba(255,255,255,.8))}
 
   .boardwrap{position:relative;width:100%;aspect-ratio:1;margin:6px auto 0}
+  /* mevsim süsleri: tarihe göre kış / bahar / yaz / güz */
+  .season{position:absolute;inset:0;pointer-events:none;z-index:4;display:none}
+  .season.on{display:block}
+  .season .edge{position:absolute;left:3%;right:3%;height:20px;background-repeat:repeat-x;background-size:auto 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+  .season .co{position:absolute;font-size:24px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+  .season .co.a{left:-12px;top:-14px;transform:rotate(-14deg)}.season .co.b{right:-12px;top:-14px;transform:rotate(14deg)}
+  .season .co.c{left:-12px;bottom:-12px;transform:rotate(10deg)}.season .co.d{right:-12px;bottom:-12px;transform:rotate(-10deg)}
+  .season.kis .edge{top:-13px;height:22px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='22' viewBox='0 0 60 22'%3E%3Cpath d='M0 8 Q8 2 16 7 T32 6 T48 8 T60 7 V12 Q56 12 55 15 Q54 19 52 14 Q49 11 44 12 Q41 12 40 17 Q39 21 37 15 Q35 11 28 12 Q22 13 20 12 Q17 11 16 14 Q15 16 14 13 Q12 11 6 12 Q2 12 0 12Z' fill='%23f4f8ff'/%3E%3Cpath d='M0 8 Q8 2 16 7 T32 6 T48 8 T60 7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M0 11 Q10 12 20 11 T40 12 T60 11' fill='none' stroke='%23b9cbe8' stroke-width='1.2' opacity='.8'/%3E%3C/svg%3E")}
+  .season.bahar .edge{top:-12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='20' viewBox='0 0 64 20'%3E%3Cpath d='M0 12 Q16 4 32 12 T64 12' fill='none' stroke='%233f9a3a' stroke-width='2.4'/%3E%3Cpath d='M14 8 q4 -6 9 -3 q-4 4 -9 3z M44 15 q5 3 9 0 q-5 -4 -9 0z' fill='%235fc24e'/%3E%3Cg%3E%3Ccircle cx='32' cy='12' r='3.6' fill='%23ff7ab6'/%3E%3Ccircle cx='32' cy='12' r='1.4' fill='%23ffe58a'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='4' cy='11' r='2.6' fill='%23fff3fa'/%3E%3Ccircle cx='4' cy='11' r='1' fill='%23ffd84a'/%3E%3C/g%3E%3C/svg%3E")}
+  .season.yaz .edge{bottom:-11px;height:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 8 Q6 2 12 8 T24 8 T36 8 T48 8 V16 H0Z' fill='%232fc7c9'/%3E%3Cpath d='M0 8 Q6 2 12 8 T24 8 T36 8 T48 8' fill='none' stroke='%23dffcff' stroke-width='2'/%3E%3Ccircle cx='9' cy='5' r='1.2' fill='%23fff'/%3E%3Ccircle cx='33' cy='5' r='1.2' fill='%23fff'/%3E%3C/svg%3E")}
+  .season.guz .edge{top:-12px;height:22px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='22' viewBox='0 0 60 22'%3E%3Cpath d='M0 9 Q15 15 30 9 T60 9' fill='none' stroke='%237a4a22' stroke-width='2'/%3E%3Cpath d='M8 11 q-6 6 0 10 q6 -4 0 -10z' fill='%23e8642a'/%3E%3Cpath d='M22 12 q2 8 9 7 q-1 -7 -9 -7z' fill='%23f2b33a'/%3E%3Cpath d='M38 11 q-7 3 -5 10 q7 -2 5 -10z' fill='%23c8402a'/%3E%3Cpath d='M52 9 q5 7 10 3 q-4 -6 -10 -3z' fill='%23e88a2a'/%3E%3C/svg%3E")}
+  .season .co{animation:cosw 3.2s ease-in-out infinite}.season .co.b,.season .co.c{animation-delay:-1.6s}
+  @keyframes cosw{50%{translate:0 -3px}}
+  .lowfx .season .co{animation:none}
+  .sfl{position:absolute;top:-6px;font-size:10px;color:#fff;opacity:0;animation:sfl linear infinite;text-shadow:0 0 4px rgba(255,255,255,.8)}
+  @keyframes sfl{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(46px) rotate(140deg)}}
+  .lowfx .sfl{display:none}
   /* tahta çerçevesi: altın kenar ve köşelerde çini motifi (vitrinle aynı dil) */
   .boardwrap::before{content:"";position:absolute;inset:-5px;border-radius:20px;padding:3px;pointer-events:none;z-index:1;
     background:linear-gradient(135deg,#ffe58a,rgba(255,229,138,.18) 28%,rgba(255,229,138,.18) 72%,#ffe58a);
@@ -633,7 +650,7 @@
       <div class="modelbl" id="modeLbl">SERBEST</div>
     </div>
     <div class="boardwrap" id="bw">
-      <div class="bordure" id="bordure"></div>
+      <div class="bordure" id="bordure"></div><div class="season" id="season"></div>
       <div class="board" id="board"></div>
       <div class="streak" id="streak">🔥 x2</div>
       <div class="praise" id="praise"></div><div id="danger"></div>
@@ -736,6 +753,7 @@
       <div class="tg"><span data-i="fast">🖐️ Hızlı sürükleme<small>Küçük bir parmak hareketiyle parça uzağa gider</small></span> <button class="sw2" id="tgFast"></button></div>
       <div class="tg"><span data-i="off">👆 Parmak mesafesi<small>Parça parmağının ne kadar üstünde dursun</small></span> <button class="lb" id="tgOff">Normal</button></div>
       <div class="tg"><span data-i="ihint">💡 Takılınca ipucu<small>Bir süre hamle yapmazsan iyi bir yeri gösterir</small></span> <button class="sw2" id="tgHint"></button></div>
+      <div class="tg"><span data-i="seas">🍂 Mevsim süsleri<small>Tahta mevsime göre süslenir</small></span> <button class="sw2" id="tgSeas"></button></div>
       <div class="tg"><span data-i="snd">🔊 Ses efektleri</span> <button class="sw2" id="tgSnd"></button></div>
       <div class="tg"><span data-i="vib">📳 Titreşim</span> <button class="sw2" id="tgVib"></button></div>
       <div class="tg"><span data-i="cb">🎨 Renk körü modu<small>Her renge ayrı bir şekil ekler</small></span> <button class="sw2" id="tgCb"></button></div>
@@ -887,7 +905,7 @@ const EN_STATIC={
   panoH:'Tile Panels <span style="font-size:12px;color:var(--muted)">· One panel every 10 Path levels</span>', shopH:'Boosters · 🪙 <span id="shopCoins">0</span>',
   cargoD:'From a single van to a global giant: trucks, ships, trains, planes!', webD:'New games, news and play in your browser',
   setH:'Settings', fast:'🖐️ Fast drag<small>A small finger move sends the piece further</small>', snd:'🔊 Sound effects', vib:'📳 Vibration',
-  cb:'🎨 Colour-blind mode<small>Adds a unique shape to each colour</small>', low:'🪶 Reduced effects<small>Smoother on older phones</small>', ihint:'💡 Hint when stuck<small>Shows a good spot if you pause for a while</small>', off:'👆 Finger offset<small>How far above your finger the piece floats</small>',
+  cb:'🎨 Colour-blind mode<small>Adds a unique shape to each colour</small>', low:'🪶 Reduced effects<small>Smoother on older phones</small>', seas:'🍂 Seasonal decor<small>The board dresses up for each season</small>', ihint:'💡 Hint when stuck<small>Shows a good spot if you pause for a while</small>', off:'👆 Finger offset<small>How far above your finger the piece floats</small>',
   lang:'🌐 Language · Dil<small>English / Türkçe</small>', tut:'🎓 Replay tutorial', statsH:'📊 Statistics', weekH:'📅 This week',
   rot:'Turn your phone upright', pause:'⏸ Break', saved:'Your progress is saved.', resume:'▶ Resume', restart:'↻ Restart', pHome:'🏠 Main menu',
 };
@@ -1925,6 +1943,14 @@ function useBoost(k){
 }
 function consume(k){ P.boost[k]--; save(); renderBoost(); missBump('power',1); }
 function setHint(t){ $('hint').textContent=t; }
+/* mevsim süsü: ay'a göre kış (Ara-Şub), bahar (Mar-May), yaz (Haz-Ağu), güz (Eyl-Kas) */
+function seasonNow(){ const m=new Date().getMonth(); return m===11||m<2?'kis':m<5?'bahar':m<8?'yaz':'guz'; }
+function seasonDecor(){ const el=$('season'); if(!el)return; const on=!P.seasOff; el.className='season'+(on?' on '+seasonNow():''); if(!on){el.innerHTML='';el.dataset.s='';return;}
+  const S=seasonNow(), CO={kis:['❄️','⛄','❄️','🌨️'],bahar:['🌷','🌸','🌼','🌷'],yaz:['☀️','🐚','🌊','⭐'],guz:['🍁','🍂','🍄','🍁']}[S];
+  if(el.dataset.s===S)return; el.dataset.s=S;
+  el.innerHTML='<div class="edge"></div>'+['a','b','c','d'].map((k,i)=>`<span class="co ${k}">${CO[i]}</span>`).join('')+
+    (S==='kis'?Array.from({length:7},(_,i)=>`<i class="sfl" style="left:${8+i*13}%;animation-duration:${3+i%3}s;animation-delay:-${i*0.7}s">❄</i>`).join(''):'')+
+    (S==='guz'?Array.from({length:4},(_,i)=>`<i class="sfl" style="left:${12+i*24}%;animation-duration:${4+i%2}s;animation-delay:-${i*1.1}s;font-size:12px">🍂</i>`).join(''):''); }
 /* boşta ipucu: oyuncu 8 sn dokunmazsa en iyi hamleyi göster (ücretsiz, dokununca kaybolur) */
 let idleT=0, idleCells=[], idlePe=null;
 function idleClear(){ clearTimeout(idleT); idleT=0;
@@ -2196,12 +2222,13 @@ function switchTab(tab){
 }
 function syncToggles(){ $('tgSnd').classList.toggle('on',!!P.snd); $('tgVib').classList.toggle('on',!!P.vib); $('tgFast').classList.toggle('on',!!P.fast);
   $('tgOff').textContent=Lg(['Yakın','Normal','Uzak'],['Near','Normal','Far'])[P.off??1];
-  $('tgHint').classList.toggle('on',!P.hintOff);
+  $('tgHint').classList.toggle('on',!P.hintOff); $('tgSeas').classList.toggle('on',!P.seasOff); seasonDecor();
   $('tgCb').classList.toggle('on',!!P.cb); $('tgLow').classList.toggle('on',!!P.lowfx);
   $('pqSnd').classList.toggle('off',!P.snd); $('pqVib').classList.toggle('off',!P.vib);
   document.documentElement.classList.toggle('cb',!!P.cb); document.documentElement.classList.toggle('lowfx',!!P.lowfx); }
 $('tgCb').onclick=()=>{ P.cb=P.cb?0:1; save(); syncToggles(); Snd.play('tap'); };
 $('tgOff').onclick=()=>{ P.off=((P.off??1)+1)%3; save(); syncToggles(); Snd.play('tap'); };
+$('tgSeas').onclick=()=>{ P.seasOff=P.seasOff?0:1; save(); syncToggles(); Snd.play('tap'); };
 $('tgHint').onclick=()=>{ P.hintOff=P.hintOff?0:1; save(); syncToggles(); Snd.play('tap'); if(P.hintOff)idleClear(); };
 $('tgLow').onclick=()=>{ P.lowfx=P.lowfx?0:1; save(); syncToggles(); Snd.play('tap'); };
 $('sTut').onclick=()=>{ $('panel').classList.remove('show'); Snd.play('tap'); startTutorial(); };
