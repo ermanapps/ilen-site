@@ -838,6 +838,19 @@
 <div id="rot"><div><i>📱</i><span data-i="rot">Telefonu dik tut</span></div></div>
 
 <script>
+// iOS Safari 'yakınlaştırma kapalı' ayarını yok sayar: çift dokunma ve iki parmak yakınlaştırması burada engellenir,
+// sayfa yine de yakınlaşırsa ölçek kendiliğinden 1'e döner (oyun ekranı kaymış/büyümüş kalmasın)
+(() => {
+  const noZoom = (e) => e.preventDefault();
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((n) => document.addEventListener(n, noZoom, { passive: false }));
+  document.addEventListener('dblclick', noZoom, { passive: false });
+  let lastEnd = 0;
+  document.addEventListener('touchend', (e) => { const now = Date.now(); if (now - lastEnd < 320 && !e.target.closest?.('input,textarea,select,button,a,label,.cd,.bst,.slot,.piece')) e.preventDefault(); lastEnd = now; }, { passive: false });
+  document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  const vv = window.visualViewport, meta = document.querySelector('meta[name=viewport]');
+  if (vv && meta) { const base = meta.content; vv.addEventListener('resize', () => { if (vv.scale > 1.01) { meta.content = base + ',minimum-scale=1'; setTimeout(() => { meta.content = base; }, 60); window.scrollTo(0, 0); } }); }
+})();
+
 const N = 8;
 const $ = id => document.getElementById(id);
 const rand = (a,b)=>a+Math.random()*(b-a);
