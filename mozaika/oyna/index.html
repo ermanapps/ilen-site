@@ -413,6 +413,16 @@
   .card .bestT{font-size:40px;font-weight:900;color:#ffe58a;text-shadow:0 4px 0 #8a4a00,0 0 20px rgba(255,210,80,.6);margin:0 0 4px;letter-spacing:1px}
   .recstat{display:inline-flex;gap:14px;margin:4px 0 6px;padding:8px 16px;border-radius:14px;background:rgba(0,0,0,.22);font-weight:800;font-size:14px}
   .recstat b{color:#5ff0de}
+  .near{display:none;margin:6px auto 4px;max-width:270px}
+  .near.on{display:block;animation:nearIn .5s cubic-bezier(.2,1.6,.4,1) both .25s}
+  @keyframes nearIn{from{transform:scale(.6);opacity:0}}
+  .near .nt{font-weight:900;font-size:15px;color:#ffe58a;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+  .near .nb{height:12px;margin-top:7px;border-radius:8px;background:rgba(0,0,0,.3);position:relative;overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
+  .near .nb i{position:absolute;inset:0 auto 0 0;width:0;border-radius:8px;background:linear-gradient(90deg,#ff9a3a,#ffd84a,#fff3b0);transition:width 1s cubic-bezier(.2,.9,.3,1) .45s}
+  .near .nb::after{content:"🏆";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:11px}
+  .near .ns{font-size:11.5px;font-weight:800;color:var(--muted);margin-top:5px}
+  #oAgain.push{animation:agp 1.1s ease-in-out infinite;box-shadow:0 0 0 3px #ffe58a,0 6px 0 rgba(0,0,0,.25)}
+  @keyframes agp{50%{transform:scale(1.05)}}
   .card .lbl{font-size:18px;font-weight:900;color:#c8a8ff}
   .card .sc{font-size:60px;font-weight:900;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25);margin:6px 0}
   .card p{margin:4px 0 14px;color:var(--muted);font-weight:700}
@@ -650,6 +660,7 @@
   <div class="lbl" id="oLbl" data-i="score">Skor</div>
   <div class="sc" id="oScore">0</div>
   <div class="recstat" id="oRec"></div>
+  <div class="near" id="oNear"><div class="nt" id="oNearT"></div><div class="nb"><i id="oNearB"></i></div><div class="ns" id="oNearS"></div></div>
   <p id="oNote">Hiçbir parça sığmıyor.</p>
   <div class="btns">
     <button class="btn ad" id="oContAd">📺 Reklam izle, ücretsiz devam et</button>
@@ -1124,6 +1135,9 @@ function shards(x,y,size,col,power=1){
   for(let i=0;i<nS;i++){ const a=rand(0,Math.PI*2), sp=rand(2,6)*power;
     parts.push({k:'s',x:x+rand(-size/4,size/4),y:y+rand(-size/4,size/4),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rand(2,5)*power,g:.32,
       s:size*rand(.18,.36),r:rand(0,6),vr:rand(-.3,.3),c:col,hi:t.hi,dk:t.dk,l:1,d:rand(.014,.026)}); }
+  // renge özel şekil: her renk kendi sembolünü saçar (● ▲ ■ ◆ ★ ✚ ♥ ✿)
+  const si=PALETTE.indexOf(col); if(si>=0&&!P.lowfx) for(let i=0;i<(power>1.15?3:2);i++){ const a=rand(0,Math.PI*2), sp=rand(3,8)*power;
+    parts.push({k:'h',sh:si%8,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rand(3,6),g:.22,s:size*rand(.16,.24),r:rand(0,6),vr:rand(-.15,.15),c:col,hi:t.hi,l:1.2,d:rand(.012,.02)}); }
   for(let i=0;i<4;i++) parts.push({k:'p',x,y,vx:rand(-3,3)*power,vy:rand(-4,1)*power,g:.05,s:rand(2,4.5),l:1,d:rand(.02,.035),c:t.hi});
   if(power>1.15&&!P.lowfx) for(let i=0;i<Math.round(3*power);i++){ const a=rand(0,Math.PI*2), sp=rand(7,13)*power;
     parts.push({k:'l',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:.12,s:rand(1.6,2.8),l:1,d:rand(.035,.06),c:i%2?t.hi:'#fff6d0'}); }
@@ -1149,6 +1163,16 @@ function petals(n=18){ if(P.lowfx)n=Math.ceil(n*.3);
 function kick(){ if(!fxRun){fxRun=true;requestAnimationFrame(tick);} }
 // parıltı ve yıldız sprite'ları bir kez çizilip önbellekte tutulur (her karede gradyan oluşturmak çok pahalıydı)
 const SPR={};
+const SHP=(()=>{ const P2=[]; const poly=(n,r0,r1,rot=-Math.PI/2)=>{ const p=new Path2D(); for(let j=0;j<n;j++){ const an=rot+j*Math.PI*2/n, rr=j%2?r1:r0; p.lineTo(Math.cos(an)*rr,Math.sin(an)*rr);} p.closePath(); return p; };
+  const c=new Path2D(); c.arc(0,0,1,0,7); P2.push(c);                       // ●
+  P2.push(poly(3,1.1,1.1));                                                 // ▲
+  const q=new Path2D(); q.rect(-.85,-.85,1.7,1.7); P2.push(q);              // ■
+  P2.push(poly(4,1.15,1.15));                                               // ◆
+  P2.push(poly(10,1.15,.48));                                               // ★
+  const x=new Path2D(); x.rect(-.32,-1,.64,2); x.rect(-1,-.32,2,.64); P2.push(x); // ✚
+  const h=new Path2D(); h.moveTo(0,1); h.bezierCurveTo(-1.4,0,-.9,-1.2,0,-.45); h.bezierCurveTo(.9,-1.2,1.4,0,0,1); P2.push(h); // ♥
+  const f=new Path2D(); for(let j=0;j<5;j++){ const an=j*Math.PI*2/5-Math.PI/2; f.moveTo(Math.cos(an)*.55+.45,Math.sin(an)*.55); f.arc(Math.cos(an)*.55,Math.sin(an)*.55,.45,0,7); } P2.push(f); // ✿
+  return P2; })();
 function sprite(kind,col){ const key=kind+col; if(SPR[key])return SPR[key]; const n=64, c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d');
   if(kind==='g'){ const g=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2); g.addColorStop(0,col); g.addColorStop(.25,col); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(0,0,n,n); x.globalAlpha=.85; const w=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n*.12); w.addColorStop(0,'#fff'); w.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=w; x.fillRect(0,0,n,n); }
   else { x.translate(n/2,n/2); x.fillStyle=col; x.beginPath(); for(let j=0;j<8;j++){ const rr=j%2?n*.11:n*.5, an=j*Math.PI/4; x.lineTo(Math.cos(an)*rr,Math.sin(an)*rr); } x.closePath(); x.fill();
@@ -1168,10 +1192,12 @@ function tick(){
     p.vy+=p.g; if(p.flut)p.vx+=Math.sin(p.y*p.flut)*.15; p.x+=p.vx; p.y+=p.vy; p.vx*=.99; if(p.k==='f'){p.vy=Math.min(p.vy,2.2);} p.l-=p.d;
     const R=p.k==='w'?p.r+p.s+4:p.k==='l'?Math.abs(p.vx)*2.4+Math.abs(p.vy)*2.4+p.s+2:p.k==='p'?p.s*2.6:p.s+3;
     if(p.x-R<x0)x0=p.x-R; if(p.y-R<y0)y0=p.y-R; if(p.x+R>x1)x1=p.x+R; if(p.y+R>y1)y1=p.y+R;
-    if(p.k!=='s'&&p.k!=='f')continue;
+    if(p.k!=='s'&&p.k!=='f'&&p.k!=='h')continue;
     const al=Math.max(0,Math.min(1,p.l)); p.r+=p.vr; const c=Math.cos(p.r), sn=Math.sin(p.r);
     ctx.setTransform(DPR*c,DPR*sn,-DPR*sn,DPR*c,DPR*p.x,DPR*p.y); ctx.globalAlpha=al;
     if(p.k==='s'){ const s=p.s, h=s/2; ctx.fillStyle=p.dk; ctx.fillRect(-h,-h+1.5,s,s); ctx.fillStyle=p.c; ctx.fillRect(-h,-h,s,s); ctx.fillStyle=p.hi; ctx.globalAlpha=al*.7; ctx.fillRect(-h,-h,s,s*.3); }
+    else if(p.k==='h'){ const s=p.s; ctx.scale(s,s); ctx.fillStyle='rgba(0,0,0,.28)'; ctx.translate(0,.18); ctx.fill(SHP[p.sh]); ctx.translate(0,-.18);
+      ctx.fillStyle=p.c; ctx.fill(SHP[p.sh]); ctx.globalAlpha=al*.85; ctx.lineWidth=.16; ctx.strokeStyle=p.hi; ctx.stroke(SHP[p.sh]); }
     else { ctx.globalAlpha=al*.9; ctx.fillStyle=p.c; ctx.beginPath(); ctx.ellipse(0,0,p.s*.45,p.s,0,0,7); ctx.fill(); }
   }
   // 2. geçiş: ışıklı karışım (kıvılcım, şok halkası, yıldız, parıltı)
@@ -1847,6 +1873,14 @@ function gameOver(){
     $('oRec').style.display=rec&&prevBest>0?'':'none';
     if(rec&&prevBest>0){ const pct=Math.round((score-prevBest)/prevBest*100); $('oRec').innerHTML=`${Lg('Önceki rekor','Previous best')}: ${prevBest} <b>+${score-prevBest} · ${Lg('%'+pct,pct+'%')}</b>`; }
     $('oNote').textContent=rec?(prevBest>0?Lg('Yeni rekor! Bu pano müzelik.','New record! This board belongs in a museum.'):Lg('İlk rekorun!','Your first record!')):isJ()?Lg('Az kaldı! Devam et ya da tekrar dene.','So close! Continue or try again.'):Lg('Hiçbir parça sığmıyor.','No piece fits.');
+    // neredeyse rekor: rekorun %75'ine ulaşıldıysa teşvik et
+    const near=!rec&&!isJ()&&mode!=='puzzle'&&prevBest>0&&score>=prevBest*.75;
+    $('oNear').classList.toggle('on',near); $('oAgain').classList.toggle('push',near); $('oNearB').style.width='0%';
+    if(near){ const left=prevBest-score;
+      $('oNearT').textContent=left<=prevBest*.1?Lg(`🔥 Rekora sadece ${left} puan kaldı!`,`🔥 Only ${left} points from your record!`):Lg(`Rekora ${left} puan kaldı`,`${left} points from your record`);
+      $('oNearS').textContent=Lg(`${score} / ${prevBest} · bir el daha, bu sefer olur!`,`${score} / ${prevBest} · one more go, this is the one!`);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ $('oNearB').style.width=Math.round(score/prevBest*100)+'%'; }));
+      $('oNote').textContent=''; }
     $('oCont').style.display=contUsed?'none':''; $('oCont').disabled=P.coins<60;
     $('oContAd').style.display=contUsed||Ads.left()<=0?'none':'';
     $('oAgain').textContent=isJ()?Lg('▶ Tekrar dene','▶ Try again'):Lg('▶ Tekrar oyna','▶ Play again'); $('oShare').style.display=isJ()||score<=0?'none':'';
