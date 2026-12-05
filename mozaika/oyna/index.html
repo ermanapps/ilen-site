@@ -166,6 +166,14 @@
   .fest .ft{display:flex;justify-content:space-between;font-size:12px;font-weight:900}
   .fest .ft em{font-style:normal;color:#ffb3d0;background:rgba(232,52,63,.3);padding:1px 8px;border-radius:8px}
   .fest .fb{height:10px;border-radius:6px;background:rgba(0,0,0,.3);margin-top:7px;position:relative;overflow:visible}
+  .fest.kisf{display:none;background:linear-gradient(120deg,rgba(40,90,180,.45),rgba(10,30,80,.45));border-color:rgba(180,220,255,.35)}
+  .fest.kisf.on{display:block}
+  .fest.kisf .ft em{color:#dff2ff;background:rgba(90,170,255,.3)}
+  .fest.kisf .fb i{background:linear-gradient(90deg,#8fe0ff,#ffffff)}
+  .fest.kisf .nx{font-size:11px;font-weight:800;color:#cfe6ff;margin-top:6px;text-align:left}
+  @media (max-height:760px){.fest.kisf .nx{display:none}.fest.kisf{padding:7px 12px}}
+  .kisw{display:none;margin:4px auto 2px;font-weight:900;font-size:14px;color:#cfeaff}
+  .kisw.on{display:block}
   .fest .fb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ff7ab6,#ffe58a);transition:width .6s}
   .fest .fb b{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:14px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
   .fest .fb b.got{filter:grayscale(1);opacity:.5}
@@ -614,6 +622,11 @@
       <div class="ft"><span data-i="fest">🌷 Lale Festivali · <span id="fPts">0</span> puan</span><em id="fTime">7g</em></div>
       <div class="fb"><i id="fBar"></i><span id="fMs"></span></div>
     </div>
+    <div class="fest kisf" id="kisF">
+      <div class="ft"><span>🎄 <span data-i="kisT">Kış Şenliği</span> · ❄ <span id="kN">0</span></span><em id="kTime"></em></div>
+      <div class="fb"><i id="kBar"></i></div>
+      <div class="nx" id="kNext"></div>
+    </div>
     <div class="menu">
       <button class="btn" id="bClassic">▶ OYNA</button>
     </div>
@@ -677,6 +690,7 @@
   <div class="lbl" id="oLbl" data-i="score">Skor</div>
   <div class="sc" id="oScore">0</div>
   <div class="recstat" id="oRec"></div>
+  <div class="kisw" id="oKis"></div>
   <div class="near" id="oNear"><div class="nt" id="oNearT"></div><div class="nb"><i id="oNearB"></i></div><div class="ns" id="oNearS"></div></div>
   <p id="oNote">Hiçbir parça sığmıyor.</p>
   <div class="btns">
@@ -815,6 +829,8 @@ const THEMES = {
            pal:['#19c2ae','#f2a33a','#d9452f','#4d8fe8','#7fcf54','#f0d35a','#2a8f9e','#b768e0']},
   lale:   {name:'Osmanlı Lalesi', en:'Ottoman Tulip', cost:260, bg:['#e8789f','#b0406f'], board:'#5a1f3d', cellIn:'#4a1832',
            pal:['#ff4f8b','#ffa6c9','#f05454','#ffc23d','#5fc96b','#9a6cf0','#3fb6e6','#ff8a3d']},
+  yilbasi:{name:'Yılbaşı', en:'New Year', cost:0, ev:1, bg:['#c8343f','#5a0f1f'], board:'#0f2a1e', cellIn:'#0a2016',
+           pal:['#e8343f','#2fa85a','#ffd36b','#ffffff','#3a8cff','#ff8a3d','#c86bff','#7fe3d0']},
   gece:   {name:'Saray Gecesi', en:'Palace Night',   cost:400, bg:['#3a2a7a','#120c33'], board:'#0d0a26', cellIn:'#0a081e',
            pal:['#7b6cff','#ffd36b','#ff6b9a','#4fe3ff','#9cff7a','#ff9f4f','#c86bff','#6bffd0']},
 };
@@ -905,7 +921,7 @@ const EN_STATIC={
   panoH:'Tile Panels <span style="font-size:12px;color:var(--muted)">· One panel every 10 Path levels</span>', shopH:'Boosters · 🪙 <span id="shopCoins">0</span>',
   cargoD:'From a single van to a global giant: trucks, ships, trains, planes!', webD:'New games, news and play in your browser',
   setH:'Settings', fast:'🖐️ Fast drag<small>A small finger move sends the piece further</small>', snd:'🔊 Sound effects', vib:'📳 Vibration',
-  cb:'🎨 Colour-blind mode<small>Adds a unique shape to each colour</small>', low:'🪶 Reduced effects<small>Smoother on older phones</small>', seas:'🍂 Seasonal decor<small>The board dresses up for each season</small>', ihint:'💡 Hint when stuck<small>Shows a good spot if you pause for a while</small>', off:'👆 Finger offset<small>How far above your finger the piece floats</small>',
+  cb:'🎨 Colour-blind mode<small>Adds a unique shape to each colour</small>', low:'🪶 Reduced effects<small>Smoother on older phones</small>', kisT:'Winter Fest', seas:'🍂 Seasonal decor<small>The board dresses up for each season</small>', ihint:'💡 Hint when stuck<small>Shows a good spot if you pause for a while</small>', off:'👆 Finger offset<small>How far above your finger the piece floats</small>',
   lang:'🌐 Language · Dil<small>English / Türkçe</small>', tut:'🎓 Replay tutorial', statsH:'📊 Statistics', weekH:'📅 This week',
   rot:'Turn your phone upright', pause:'⏸ Break', saved:'Your progress is saved.', resume:'▶ Resume', restart:'↻ Restart', pHome:'🏠 Main menu',
 };
@@ -1309,6 +1325,7 @@ function renderFest(){ loadFest(); const max=FMS[FMS.length-1].p;
   $('fMs').innerHTML=FMS.map((m,i)=>`<b class="${P.fest.got.includes(i)?'got':''}" style="left:${m.p/max*100}%">${i===FMS.length-1?'🎁':'🧰'}</b>`).join('');
   $('fMsl').innerHTML=FMS.map((m,i)=>`<div class="${P.fest.got.includes(i)?'got':''}"><span>${m.b&&!m.c?BICON[m.b]:i===FMS.length-1?'🎁':'🪙'}</span>${m.p} ${Lg('puan','pts')}<br>${m.c?'+'+m.c:''}${m.c&&m.b?'+':''}${m.b?BICON[m.b]:''}</div>`).join(''); }
 $('fest').onclick=()=>openPanel('missions');
+$('kisF').onclick=()=>{ Snd.play('tap'); toast(Lg('❄ Serbest Atölye ve Günün Deseni\'nde her temizlediğin satır kar tanesi verir. 400 ❄ = özel Yılbaşı çini seti!','❄ Every line you clear in Free Workshop and Daily Pattern gives snowflakes. 400 ❄ = exclusive New Year tile set!'),true); };
 
 /* ================= GÖREVLER ================= */
 const MPOOL = [
@@ -1392,7 +1409,7 @@ function startGame(m,fresh,isTut){
   const run=(!fresh&&!isTut)?runFor(m):null; if(!run&&!isTut) clearRun(m);
   rngFn = m==='daily'?mulberry32(todaySeed()+(run?run.pieces*7919:0)):Math.random;
   grid=Array.from({length:N},()=>Array(N).fill(null));
-  score=0; shownScore=0; kiln=0; kilnQ=[]; pidN=0; combo=0; maxCombo=0; pieces=0; phase=0; scIdx=0; animating.clear(); ended=false; won=false; contUsed=false; hammer=false;
+  kisGame=0; score=0; shownScore=0; kiln=0; kilnQ=[]; pidN=0; combo=0; maxCombo=0; pieces=0; phase=0; scIdx=0; animating.clear(); ended=false; won=false; contUsed=false; hammer=false;
   cancelAnimationFrame(rollRaf); prevBest=bestFor(); bestShown=false;
   useLook(m==='event'?THEMES['ev_'+evNow().E.id]:THEMES[P.theme]); document.documentElement.style.setProperty('--sc','#fff');
   goals=null; if(m==='event')ICON.ev=evNow().E.ic;
@@ -1711,6 +1728,7 @@ function resolveLines(placed){
   if(!lines&&!rz.count){ combo=0; setCombo(0); return 0; }
   const seen=new Set(lineCells.map(([r,c])=>r*N+c)), cells=lineCells.slice();
   rz.cells.forEach(([r,c])=>{ const k=r*N+c; if(!seen.has(k)){seen.add(k);cells.push([r,c]);} });
+  if(lines&&(mode==='classic'||mode==='daily')&&!tutStep){ const [x,y]=cellCenter(...(lineCells[Math.floor(lineCells.length/2)]||placed[0])); kisAdd(lines+(combo>=2?1:0),x,y-20); }
   combo++; maxCombo=Math.max(maxCombo,combo); if(!hammer)setHint('');
   P.st.lines+=lines; P.st.rozet+=rz.count; { const w=wk(); w.lines+=lines; w.rozet+=rz.count; } P.st.chain=Math.max(P.st.chain,combo);
   let pure=0;
@@ -1891,6 +1909,7 @@ function gameOver(){
     $('oRec').style.display=rec&&prevBest>0?'':'none';
     if(rec&&prevBest>0){ const pct=Math.round((score-prevBest)/prevBest*100); $('oRec').innerHTML=`${Lg('Önceki rekor','Previous best')}: ${prevBest} <b>+${score-prevBest} · ${Lg('%'+pct,pct+'%')}</b>`; }
     $('oNote').textContent=rec?(prevBest>0?Lg('Yeni rekor! Bu pano müzelik.','New record! This board belongs in a museum.'):Lg('İlk rekorun!','Your first record!')):isJ()?Lg('Az kaldı! Devam et ya da tekrar dene.','So close! Continue or try again.'):Lg('Hiçbir parça sığmıyor.','No piece fits.');
+    $('oKis').classList.toggle('on',kisGame>0); $('oKis').textContent=Lg(`❄ Bu oyunda +${kisGame} kar tanesi · toplam ${kisSt().n}`,`❄ +${kisGame} snowflakes this game · ${kisSt().n} total`);
     // neredeyse rekor: rekorun %75'ine ulaşıldıysa teşvik et
     const near=!rec&&!isJ()&&mode!=='puzzle'&&prevBest>0&&score>=prevBest*.75;
     $('oNear').classList.toggle('on',near); $('oAgain').classList.toggle('push',near); $('oNearB').style.width='0%';
@@ -1943,6 +1962,22 @@ function useBoost(k){
 }
 function consume(k){ P.boost[k]--; save(); renderBoost(); missBump('power',1); }
 function setHint(t){ $('hint').textContent=t; }
+/* Kış Şenliği (15 Ara - 10 Oca): Serbest Atölye ve Günün Deseni'nde temizlenen her satır kar tanesi verir */
+const KIS_MS=[{at:30,c:50},{at:80,b:'hammer',n:2},{at:150,c:120},{at:250,b:'bomb',n:2},{at:400,theme:'yilbasi'}];
+function kisWin(d=new Date()){ const y=d.getMonth()===11?d.getFullYear():d.getFullYear()-1; return {on:(d.getMonth()===11&&d.getDate()>=15)||(d.getMonth()===0&&d.getDate()<=10), key:'k'+y, ends:new Date(y+1,0,11)}; }
+function kisSt(){ const W=kisWin(); if(!P.kis||P.kis.key!==W.key)P.kis={key:W.key,n:0,got:[]}; return P.kis; }
+let kisGame=0;
+function kisAdd(g,x,y){ const W=kisWin(); if(!W.on||g<=0)return; const st=kisSt(); st.n+=g; kisGame+=g;
+  if(x!=null)setTimeout(()=>popText(x,y,'❄+'+g,'sm'),260);
+  KIS_MS.forEach((m,i)=>{ if(st.n>=m.at&&!st.got.includes(i)){ st.got.push(i);
+    if(m.c){P.coins+=m.c; renderCoins();} if(m.b){P.boost[m.b]=(P.boost[m.b]||0)+m.n; renderBoost();}
+    if(m.theme&&!P.unlocked.includes(m.theme))P.unlocked.push(m.theme);
+    setTimeout(()=>{ toast(m.theme?Lg('🎄 Yılbaşı çini seti senin! Koleksiyondan seç.','🎄 The New Year tile set is yours! Pick it in Collection.'):Lg(`❄ Kış Şenliği ödülü: ${m.c?'+'+m.c+' 🪙':BICON[m.b]+'×'+m.n}`,`❄ Winter Fest reward: ${m.c?'+'+m.c+' 🪙':BICON[m.b]+'×'+m.n}`),true); confetti(70); Snd.play('win'); },900); } }); }
+function renderKis(){ const W=kisWin(), el=$('kisF'); el.classList.toggle('on',W.on); if(!W.on)return; const st=kisSt();
+  const nx=KIS_MS.find((m,i)=>!st.got.includes(i)), prev=[...KIS_MS].reverse().find((m,i)=>st.n>=m.at), lo=prev?prev.at:0, hi=nx?nx.at:lo||1;
+  $('kN').textContent=st.n; $('kBar').style.width=(nx?Math.min(100,(st.n-lo)/(hi-lo)*100):100)+'%';
+  const days=Math.max(1,Math.ceil((W.ends-new Date())/864e5)); $('kTime').textContent=Lg(days+'g',days+'d');
+  $('kNext').textContent=nx?Lg(`Sonraki: ❄ ${nx.at} → `,`Next: ❄ ${nx.at} → `)+(nx.theme?Lg('🎄 Yılbaşı çini seti','🎄 New Year tile set'):nx.c?'+'+nx.c+' 🪙':BICON[nx.b]+'×'+nx.n):Lg('Tüm ödüller toplandı! 🎉','All rewards collected! 🎉'); }
 /* mevsim süsü: ay'a göre kış (Ara-Şub), bahar (Mar-May), yaz (Haz-Ağu), güz (Eyl-Kas) */
 function seasonNow(){ const m=new Date().getMonth(); return m===11||m<2?'kis':m<5?'bahar':m<8?'yaz':'guz'; }
 function seasonDecor(){ const el=$('season'); if(!el)return; const on=!P.seasOff; el.className='season'+(on?' on '+seasonNow():''); if(!on){el.innerHTML='';el.dataset.s='';return;}
@@ -2004,7 +2039,7 @@ $('bBomb').onclick=()=>{
 
 /* ================= ANA EKRAN / PANEL ================= */
 function renderCoins(){ ['coins','hCoins','colCoins','shopCoins'].forEach(i=>{ const el=$(i); if(el&&el.textContent!=String(P.coins)){ el.textContent=P.coins; if(i==='coins'||i==='hCoins')bumpEl(el); } }); save(); }
-function refreshHome(){
+function refreshHome(){ renderKis();
   loadDaily(); renderFest(); wk();
   if(wkRolled){ const w=wkRolled; wkRolled=null; save(); setTimeout(()=>toast(Lg(`📅 Geçen hafta: ${w.games} oyun · en iyi ${w.best} · ${w.lines} satır`,`📅 Last week: ${w.games} games · best ${w.best} · ${w.lines} lines`),true),900); }
   $('hLvl').textContent=P.lvl; const need=xpNeed(P.lvl); $('hXp').style.width=Math.min(100,P.xp/need*100)+'%'; $('hXpT').textContent=P.xp+'/'+need;
