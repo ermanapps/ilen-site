@@ -1173,7 +1173,8 @@ const ADMOB={testing:true, android:{reward:'ca-app-pub-3940256099942544/52243549
 const AD_LIMIT=10;
 /* Ara (geçiş) reklamı: yalnız oyun sonu / seviye sonu doğal molada; Kargo Empire ile aynı ilke.
    Yeni oyuncuya hiç (ilk 5 oyun), en az 3 oyunda bir, araları en az 5 dk, ödüllü reklamdan sonraki 4 dk içinde asla, günde en fazla 8. Rekor anında gösterilmez. */
-const INTER={minGames:5,every:3,gap:5*60000,afterRew:4*60000,cap:8};
+// on:false → geçiş reklamı kapalı; yalnızca oyuncunun seçtiği ödüllü reklamlar
+const INTER={on:false,minGames:5,every:3,gap:5*60000,afterRew:4*60000,cap:8};
 const Ads={
   on:false, ready:false, busy:false, retry:0, iReady:false, iRetry:0,
   async init(){ const A=PLG('AdMob'); if(!A||PLATFORM==='web'||this.on||this.starting)return; this.starting=true;
@@ -1185,12 +1186,12 @@ const Ads={
   async load(){ const A=PLG('AdMob'), id=(ADMOB[PLATFORM]||{}).reward; if(!A||!id||this.ready)return;
     try{ await A.prepareRewardVideoAd({adId:id,isTesting:ADMOB.testing}); this.ready=true; this.retry=0; }
     catch(e){ this.retry++; setTimeout(()=>this.load(),Math.min(300,15*this.retry)*1000); } },
-  async loadInter(){ const A=PLG('AdMob'), id=(ADMOB[PLATFORM]||{}).inter; if(!A||!id||this.iReady)return;
+  async loadInter(){ if(!INTER.on)return; const A=PLG('AdMob'), id=(ADMOB[PLATFORM]||{}).inter; if(!A||!id||this.iReady)return;
     try{ await A.prepareInterstitial({adId:id,isTesting:ADMOB.testing}); this.iReady=true; this.iRetry=0; }
     catch(e){ this.iRetry++; setTimeout(()=>this.loadInter(),Math.min(300,15*this.iRetry)*1000); } },
   iSt(){ const d=dayKey(); if(!P.adI||P.adI.d!==d)P.adI={d,n:0,last:(P.adI&&P.adI.last)||0,since:(P.adI&&P.adI.since)||0}; return P.adI; },
   gameDone(){ this.iSt().since++; save(); },
-  interDue(){ const a=this.iSt(), t=Date.now(); return !!P.tutDone&&(P.st&&P.st.games||P.games||0)>=INTER.minGames&&a.since>=INTER.every&&t-a.last>=INTER.gap&&t-(P.lastRew||0)>=INTER.afterRew&&a.n<INTER.cap; },
+  interDue(){ if(!INTER.on)return false; const a=this.iSt(), t=Date.now(); return !!P.tutDone&&(P.st&&P.st.games||P.games||0)>=INTER.minGames&&a.since>=INTER.every&&t-a.last>=INTER.gap&&t-(P.lastRew||0)>=INTER.afterRew&&a.n<INTER.cap; },
   // doğal molada çağrılır; kurallar uymazsa hemen döner. Reklam kapanınca çözülür.
   async maybeInter(){ if(this.busy||!this.interDue())return false; const a=this.iSt(), mark=()=>{ a.last=Date.now(); a.n++; a.since=0; save(); };
     if(PLATFORM!=='web'&&PLG('AdMob')){ const A=PLG('AdMob'); if(!this.on){ this.init(); return false; } if(!this.iReady){ this.loadInter(); return false; }
