@@ -171,6 +171,8 @@
   .fest.kisf.soon .fb{display:none}
   .fest.kisf.soon .nx{display:block!important}
   .fest.kisf.soon{animation:kisGlow 3s ease-in-out infinite}
+.kisf.last{animation:kisGlow 1.6s ease-in-out infinite}
+.kisf.last #kTime{background:#ff5a6e;color:#fff}
   @keyframes kisGlow{50%{box-shadow:0 0 18px rgba(150,210,255,.45)}}
   #hAmb{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
   #home>.col{position:relative;z-index:1}
@@ -2105,12 +2107,14 @@ function kisAdd(g,x,y){ const W=kisWin(); if(!W.on||g<=0)return; const st=kisSt(
     setTimeout(()=>{ toast(m.theme?Lg('🎄 Yılbaşı çini seti senin! Koleksiyondan seç.','🎄 The New Year tile set is yours! Pick it in Collection.'):Lg(`❄ Kış Şenliği ödülü: ${m.c?'+'+m.c+' 🪙':BICON[m.b]+'×'+m.n}`,`❄ Winter Fest reward: ${m.c?'+'+m.c+' 🪙':BICON[m.b]+'×'+m.n}`),true); confetti(70); Snd.play('win'); },900); } }); }
 function renderKis(){ const W=kisWin(), el=$('kisF'), now=new Date(), soon=!W.on&&now.getMonth()===11&&now.getDate()<15;
   el.classList.toggle('on',W.on||soon); el.classList.toggle('soon',soon);
-  if(soon){ const d=15-now.getDate(); $('kN').textContent=Lg('yakında','soon'); $('kTime').textContent=Lg(d+' gün',d+(d>1?' days':' day'));
+  if(soon){ const d=15-now.getDate(); $('kN').textContent=Lg('yakında','soon'); $('kTime').textContent=d<=1?Lg('Yarın!','Tomorrow!'):Lg(d+' gün',d+' days');
     $('kNext').textContent=Lg('15 Aralık\'ta başlıyor: satır temizle, kar tanesi topla; altın, güçlendirici ve özel 🎄 Yılbaşı çini seti kazan!','Starts Dec 15: clear lines, collect snowflakes; win coins, boosters and an exclusive 🎄 New Year tile set!'); return; }
   if(!W.on)return; const st=kisSt();
   const nx=KIS_MS.find((m,i)=>!st.got.includes(i)), prev=[...KIS_MS].reverse().find((m,i)=>st.n>=m.at), lo=prev?prev.at:0, hi=nx?nx.at:lo||1;
   $('kN').textContent=st.n; $('kBar').style.width=(nx?Math.min(100,(st.n-lo)/(hi-lo)*100):100)+'%';
-  const days=Math.max(1,Math.ceil((W.ends-new Date())/864e5)); $('kTime').textContent=Lg(days+'g',days+'d');
+  const ms=W.ends-new Date(), days=Math.ceil(ms/864e5), last=ms<864e5; el.classList.toggle('last',last);
+  if(last){ const h=Math.floor(ms/36e5), mn=Math.max(1,Math.floor(ms%36e5/6e4)); $('kTime').textContent=h>0?Lg(`Son gün · ${h}s ${mn}dk`,`Last day · ${h}h ${mn}m`):Lg(`Son ${mn}dk!`,`Last ${mn}m!`); }
+  else $('kTime').textContent=Lg(days+'g',days+'d');
   $('kNext').textContent=nx?Lg(`Sonraki: ❄ ${nx.at} → `,`Next: ❄ ${nx.at} → `)+(nx.theme?Lg('🎄 Yılbaşı çini seti','🎄 New Year tile set'):nx.c?'+'+nx.c+' 🪙':BICON[nx.b]+'×'+nx.n):Lg('Tüm ödüller toplandı! 🎉','All rewards collected! 🎉'); }
 /* ana ekran ortamı: mevsime göre yağan kar, düşen yaprak, uçuşan çiçek ya da yükselen ışık zerreleri */
 function homeAmb(){ const el=$('hAmb'); if(!el)return; const S=P.seasOff?'':seasonNow(); if(el.dataset.s===S)return; el.dataset.s=S; el.className=S; if(!S){el.innerHTML='';return;}
