@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Riftlords: Ages at War · Strateji · İlen Games</title>
-<meta name="description" content="Riftlords: Çağ Kırığı. Zaman yarıldı. Taş Çağı, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında. 3 dakikalık kart savaşları: kartını at, ordun yürüsün, Kırık'ı tut, kaleyi yık. Kupa ligi, sıralama ve sandıklardan çıkan paralı ve büyü kartları. İlen Games'in mobil strateji oyunu.">
+<meta name="description" content="Riftlords: Çağ Kırığı. Zaman yarıldı. Taş Çağı, Antik Çağ, Ortaçağ, Gelecek ve Uzaylılar aynı savaş alanında. 3 dakikalık kart savaşları: kartını at, ordun yürüsün, Kırık'ı tut, kaleyi yık. Kupa ligi, haftalık etkinlikler, maçın anı tekrarı ve sandıklardan çıkan paralı ve büyü kartları. İlen Games'in mobil strateji oyunu.">
 <meta name="theme-color" content="#0f0b1e">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ilengames.com/cag-kirigi/">
 <meta property="og:title" content="Riftlords: Ages at War · Çağlar arası strateji">
-<meta property="og:description" content="Dört çağ, bir arena, 3 dakika. Kartını at, ordun yürüsün, düşman kalesini yık.">
+<meta property="og:description" content="Beş çağ, bir arena, 3 dakika. Kartını at, ordun yürüsün, düşman kalesini yık.">
 <meta property="og:image" content="https://ilengames.com/img/cag-kirigi/og.jpg">
 <meta property="og:site_name" content="İlen Games">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,8 @@ h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:10px 0 14px}
 .lead{color:var(--muted);font-size:19px;max-width:720px;margin:0}
 .head{margin-bottom:38px}
 
-.fac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fac{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1180px){.fac{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fc{--c:#fff;position:relative;padding:22px 18px 20px;border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,var(--panel)),var(--panel));border:1px solid var(--line);overflow:hidden}
 .fc::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
 .fc .era{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--c)}
@@ -148,8 +149,8 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
     <span class="badge"><i></i><span data-l="tr">Yapım aşamasında · Tarayıcıda oynanabilir</span><span data-l="en">In development · Playable in browser</span></span>
     <h1>Riftlords</h1>
     <div class="h1sub"><span data-l="tr">Çağ Kırığı</span><span data-l="en">Ages at War</span></div>
-    <p class="sub" data-l="tr">Zaman yarıldı. Taş Çağı klanları, Ortaçağ şövalyeleri, geleceğin askerleri ve uzaylı sürüler aynı savaş alanına düştü. Kartını at, ordun kendiliğinden yürüsün, Kırık'ı tut, düşman kalesini 3 dakikada yık.</p>
-    <p class="sub" data-l="en">Time has cracked. Stone Age clans, medieval knights, soldiers of the future and alien swarms fell onto one battlefield. Drop your cards, watch your army march, hold the Rift and topple the enemy fort in 3 minutes.</p>
+    <p class="sub" data-l="tr">Zaman yarıldı. Taş Çağı klanları, Antik Çağ'ın güneş hanedanı, Ortaçağ şövalyeleri, geleceğin askerleri ve uzaylı sürüler aynı savaş alanına düştü. Kartını at, ordun kendiliğinden yürüsün, Kırık'ı tut, düşman kalesini 3 dakikada yık.</p>
+    <p class="sub" data-l="en">Time has cracked. Stone Age clans, the Sun Dynasty of antiquity, medieval knights, soldiers of the future and alien swarms fell onto one battlefield. Drop your cards, watch your army march, hold the Rift and topple the enemy fort in 3 minutes.</p>
     <div class="ctas">
       <a class="btn pri" href="oyna/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span><small><span data-l="tr">Tarayıcıda · Ücretsiz</span><span data-l="en">In browser · Free</span></small><span data-l="tr">Hemen oyna</span><span data-l="en">Play now</span></span></a>
       <a class="btn ghost" href="#cagler"><span data-l="tr">Çağları keşfet ›</span><span data-l="en">Meet the eras ›</span></a>
@@ -157,7 +158,7 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
     <div class="chips">
       <span class="chip"><span data-l="tr">Kart savaşı · 3 dk</span><span data-l="en">Card battle · 3 min</span></span>
       <span class="chip"><span data-l="tr">1v1 · kupa ligi</span><span data-l="en">1v1 · trophy league</span></span>
-      <span class="chip"><span data-l="tr">4 çağ · 5 paralı · 7 büyü</span><span data-l="en">4 eras · 5 mercenaries · 7 spells</span></span>
+      <span class="chip"><span data-l="tr">5 çağ · 6 paralı · 8 büyü</span><span data-l="en">5 eras · 6 mercenaries · 8 spells</span></span>
       <span class="chip">Android · iOS · Web</span>
     </div>
   </div>
@@ -166,7 +167,7 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
 <section class="sec" id="cagler">
   <div class="wrap">
     <div class="head rv">
-      <div class="eyebrow"><span data-l="tr">Dört çağ, tek savaş alanı</span><span data-l="en">Four eras, one battlefield</span></div>
+      <div class="eyebrow"><span data-l="tr">Beş çağ, tek savaş alanı</span><span data-l="en">Five eras, one battlefield</span></div>
       <h2><span data-l="tr">Her çağın bir gücü, bir zaafı var</span><span data-l="en">Every era has a strength and a weakness</span></h2>
       <p class="lead"><span data-l="tr">Fraksiyonlar bir çember oluşturur: her biri birini ezer, birine yenilir. Hangi çağla savaşa gireceğin, kime karşı nasıl ordu kuracağını belirler.</span><span data-l="en">The factions form a circle: each crushes one and falls to another. The era you choose decides how you build against every opponent.</span></p>
     </div>
@@ -178,11 +179,14 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
         <p><span data-l="tr">Zırhlı ve disiplinli: tüm birlikler +3 zırh. Büyüsü Ok Yağmuru.</span><span data-l="en">Armored and disciplined: +3 armor on every unit. Spell: Arrow Storm.</span></p><div class="vs">⚔ <span data-l="tr">Yıldız Kolordusu'nu yakında ezer</span><span data-l="en">Crushes the Star Corps up close</span></div>
         <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Kalkanlı şövalye</span><span data-l="en">Shield knight</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Okçu</span><span data-l="en">Archer</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Kara Şövalye</span><span data-l="en">Black Knight</span></li><li><b><span data-l="tr">Paralı</span><span data-l="en">Mercenary</span></b> · <span data-l="tr">Gölge Ninja</span><span data-l="en">Shadow Ninja</span></li></ul></article>
       <article class="fc rv" style="--c:#3aa6ff"><div class="era"><span data-l="tr">Gelecek</span><span data-l="en">Future</span></div><h3><span data-l="tr">Yıldız Kolordusu</span><span data-l="en">Star Corps</span></h3>
-        <p><span data-l="tr">Ateş gücü: menzil +%30, hasar +%10. Büyüsü Yörünge Lazeri.</span><span data-l="en">Firepower: +30% range, +10% damage. Spell: Orbital Lance.</span></p><div class="vs">⚔ <span data-l="tr">Taş Çağı'nı uzaktan biçer</span><span data-l="en">Mows down the Stone Age</span></div>
+        <p><span data-l="tr">Ateş gücü: menzil +%30, hasar +%10. Büyüsü Yörünge Lazeri.</span><span data-l="en">Firepower: +30% range, +10% damage. Spell: Orbital Lance.</span></p><div class="vs">⚔ <span data-l="tr">Lazerleri bronz kalkanları deler</span><span data-l="en">Lasers pierce bronze shields</span></div>
         <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Uzay Korucusu</span><span data-l="en">Space Ranger</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Keskin nişancı</span><span data-l="en">Marksman</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Savaş Robotu</span><span data-l="en">Combat Mech</span></li><li><b><span data-l="tr">Paralı</span><span data-l="en">Mercenary</span></b> · <span data-l="tr">Buhar Devi</span><span data-l="en">Steam Clanker</span></li></ul></article>
       <article class="fc rv" style="--c:#a05bff"><div class="era"><span data-l="tr">Uzaylı</span><span data-l="en">Alien</span></div><h3><span data-l="tr">Vael Sürüsü</span><span data-l="en">Vael Swarm</span></h3>
         <p><span data-l="tr">Canlı doku: sürekli can yeniler, %10 daha hızlı. Büyüsü Asit Sürüsü.</span><span data-l="en">Living tissue: regenerates, moves 10% faster. Spell: Acid Swarm.</span></p><div class="vs">⚔ <span data-l="tr">Asidi Demir zırhı eritir</span><span data-l="en">Acid melts Iron armor</span></div>
         <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Bitki Savaşçısı</span><span data-l="en">Plant Warrior</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Rift büyücüsü</span><span data-l="en">Rift caster</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Canavar</span><span data-l="en">Monstrosity</span></li><li><b><span data-l="tr">Paralı</span><span data-l="en">Mercenary</span></b> · <span data-l="tr">Buz Devi</span><span data-l="en">Frost Golem</span></li></ul></article>
+      <article class="fc rv" style="--c:#2ec4b6"><div class="era"><span data-l="tr">Antik Çağ · YENİ</span><span data-l="en">Antiquity · NEW</span></div><h3><span data-l="tr">Güneş Hanedanı</span><span data-l="en">Sun Dynasty</span></h3>
+        <p><span data-l="tr">Güneş enerjisi: enerji %15 hızlı dolar. Büyüsü Güneş Sütunu: iki kez yakar, düşmanı kör eder.</span><span data-l="en">Solar power: energy refills 15% faster. Spell: Sun Pillar, burns twice and blinds the enemy.</span></p><div class="vs">⚔ <span data-l="tr">Medeniyet ilkel klanı dize getirir</span><span data-l="en">Civilization humbles the primal clan</span></div>
+        <ul><li><b><span data-l="tr">Piyade</span><span data-l="en">Infantry</span></b> · <span data-l="tr">Tunç Lejyoner</span><span data-l="en">Bronze Legionary</span></li><li><b><span data-l="tr">Nişancı</span><span data-l="en">Ranged</span></b> · <span data-l="tr">Güneş Kâhini</span><span data-l="en">Sun Oracle</span></li><li><b><span data-l="tr">Akıncı</span><span data-l="en">Shock</span></b> · <span data-l="tr">Altın Muhafız</span><span data-l="en">Golden Guard</span></li><li><b><span data-l="tr">Paralı</span><span data-l="en">Mercenary</span></b> · <span data-l="tr">Kum Golemi (can emer)</span><span data-l="en">Sand Golem (life drain)</span></li></ul></article>
     </div>
 
     <div class="wheel">
@@ -191,13 +195,14 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
         <radialGradient id="rg"><stop offset="0" stop-color="#a07bff" stop-opacity=".55"/><stop offset="1" stop-color="#a07bff" stop-opacity="0"/></radialGradient></defs>
         <circle cx="200" cy="200" r="90" fill="url(#rg)"/>
         <g fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5" marker-end="url(#ar)">
-          <path d="M120 95 Q200 60 280 95"/><path d="M305 120 Q340 200 305 280"/><path d="M280 305 Q200 340 120 305"/><path d="M95 280 Q60 200 95 120"/>
+          <path d="M239 88 Q276 93 293 127"/><path d="M318 202 Q325 239 298 266"/><path d="M234 313 Q201 331 168 313"/><path d="M103 268 Q76 242 82 204"/><path d="M106 129 Q122 94 160 89"/>
         </g>
-        <g font-family="Barlow,system-ui" font-weight="700" text-anchor="middle" font-size="17">
-          <circle cx="95" cy="95" r="44" fill="#2a1d10" stroke="#d08a3a" stroke-width="3"/><text x="95" y="100" fill="#ffd2a0"><tspan data-l="tr">Kök</tspan><tspan data-l="en">Root</tspan></text>
-          <circle cx="305" cy="95" r="44" fill="#22103a" stroke="#a05bff" stroke-width="3"/><text x="305" y="100" fill="#e2ccff">Vael</text>
-          <circle cx="305" cy="305" r="44" fill="#3a1212" stroke="#e0564c" stroke-width="3"/><text x="305" y="310" fill="#ffc9c4"><tspan data-l="tr">Demir</tspan><tspan data-l="en">Iron</tspan></text>
-          <circle cx="95" cy="305" r="44" fill="#0f2236" stroke="#3aa6ff" stroke-width="3"/><text x="95" y="310" fill="#c4e4ff"><tspan data-l="tr">Yıldız</tspan><tspan data-l="en">Star</tspan></text>
+        <g font-family="Barlow,system-ui" font-weight="700" text-anchor="middle" font-size="16">
+          <circle cx="200" cy="60" r="42" fill="#2a1d10" stroke="#d08a3a" stroke-width="3"/><text x="200" y="65" fill="#ffd2a0"><tspan data-l="tr">Kök</tspan><tspan data-l="en">Root</tspan></text>
+          <circle cx="333" cy="157" r="42" fill="#22103a" stroke="#a05bff" stroke-width="3"/><text x="333" y="162" fill="#e2ccff">Vael</text>
+          <circle cx="282" cy="313" r="42" fill="#3a1212" stroke="#e0564c" stroke-width="3"/><text x="282" y="318" fill="#ffc9c4"><tspan data-l="tr">Demir</tspan><tspan data-l="en">Iron</tspan></text>
+          <circle cx="118" cy="313" r="42" fill="#0f2236" stroke="#3aa6ff" stroke-width="3"/><text x="118" y="318" fill="#c4e4ff"><tspan data-l="tr">Yıldız</tspan><tspan data-l="en">Star</tspan></text>
+          <circle cx="67" cy="157" r="42" fill="#0b2e2b" stroke="#2ec4b6" stroke-width="3"/><text x="67" y="162" fill="#b8fff6"><tspan data-l="tr">Güneş</tspan><tspan data-l="en">Sun</tspan></text>
           <text x="200" y="196" fill="#fff" font-size="15">+%25</text><text x="200" y="216" fill="#c3bbe6" font-size="12" font-weight="400"><tspan data-l="tr">çağ üstünlüğü</tspan><tspan data-l="en">era advantage</tspan></text>
         </g>
       </svg>
@@ -218,7 +223,7 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow"><span data-l="tr">Görüntüler</span><span data-l="en">Screenshots</span></div>
-      <h2><span data-l="tr">Dört çağ, tek arena</span><span data-l="en">Four eras, one arena</span></h2>
+      <h2><span data-l="tr">Beş çağ, tek arena</span><span data-l="en">Five eras, one arena</span></h2>
       <p class="lead"><span data-l="tr">Gün doğar ve batar, fırtına gelir, nehirler taşar. Gece meşaleler ve ateşböcekleri yanar, Kırık parlar. Yağmurda zemin ıslanır, rüzgâr çimenleri ve sancakları savurur.</span><span data-l="en">The sun rises and sets, storms roll in, rivers swell. At night torches and fireflies glow and the Rift blazes. Rain soaks the ground, wind sweeps grass and banners.</span></p>
     </div>
     <div class="gal">
@@ -241,6 +246,8 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
       <div class="rv"><i>🌀</i><h3><span data-l="tr">Kırık'ı tut</span><span data-l="en">Hold the Rift</span></h3><p><span data-l="tr">Ortadaki Kırık'ı tutan tarafın Çağ Dalgası dolar: askerleri %30 güçlenir, Kırık düşmana yıldırım atar.</span><span data-l="en">Holding the central Rift charges an Era Surge: +30% damage and Rift lightning on your foes.</span></p></div>
       <div class="rv"><i>🏆</i><h3><span data-l="tr">Kupa ligi ve sıralama</span><span data-l="en">Trophy league and ranks</span></h3><p><span data-l="tr">Taş Çağı'ndan Kırık Efsanesi'ne altı lig. Kupa yolunda her 100 kupada ödül, günün ilk zaferine bonus, 7 günlük giriş ödülü, sandıklar, günlük görevler ve kart geliştirme.</span><span data-l="en">Six leagues from Stone Age to Rift Legend. A trophy road with rewards every 100 trophies, a first-win-of-the-day bonus, 7-day login rewards, chests, daily quests and card upgrades.</span></p></div>
       <div class="rv"><i>🔊</i><h3><span data-l="tr">Ses ve efektler</span><span data-l="en">Sound and effects</span></h3><p><span data-l="tr">Her silahın kendi sesi, ekranı parlatan büyüler, sekerek çarpan şimşekler, buza hapsolan ordular. Seri öldürmelerde ÜÇLÜ, KATLİAM, EFSANE duyuruları.</span><span data-l="en">Every weapon has its own sound; spells flash the screen, lightning leaps between foes, armies freeze in ice. Kill streaks call out TRIPLE, RAMPAGE, LEGENDARY.</span></p></div>
+      <div class="rv"><i>🎯</i><h3><span data-l="tr">Haftalık etkinlik</span><span data-l="en">Weekly event</span></h3><p><span data-l="tr">Her hafta özel kurallı maçlar: dev birlikler, ucuz büyüler, hızlı enerji. 1, 3, 5 ve 8 zaferde sandık ve kart ödülü; kupaların etkilenmez.</span><span data-l="en">Special-rule matches every week: giant units, cheap spells, fast energy. Chests and a card at 1, 3, 5 and 8 wins; your trophies stay safe.</span></p></div>
+      <div class="rv"><i>🎬</i><h3><span data-l="tr">Maçın anı</span><span data-l="en">Match highlight</span></h3><p><span data-l="tr">Seri öldürme, zincir şimşek ya da kale yıkımı: maçın en iyi anı yavaş çekimde tekrar oynar, tek dokunuşla video olarak paylaşılır.</span><span data-l="en">Kill streaks, chain lightning or a fort falling: your best moment replays in slow motion and shares as a video in one tap.</span></p></div>
       <div class="rv"><i>🎴</i><h3><span data-l="tr">Kart koleksiyonu</span><span data-l="en">Card collection</span></h3><p><span data-l="tr">Sandıklardan yeni paralılar ve büyüler çıkar. Usta Mühendis, Zaman Donması, Şifa Pınarı, Zincir Şimşek: destene takıp ordunu kendi tarzına göre kur.</span><span data-l="en">Chests drop new mercenaries and spells. Master Engineer, Time Freeze, Healing Spring, Chain Lightning: slot them in and build the army that fits your style.</span></p></div>
     </div>
   </div>
@@ -256,6 +263,7 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
       <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Prototip ve paralılar</span><span data-l="en">Prototype and mercenaries</span></b><p><span data-l="tr">İlk sürüm: 4 çağ, Kırık ve yapay zekâ. Ardından adım adım rehber, birlik portreleri ve başka çağlardan paralılar.</span><span data-l="en">The first build: 4 eras, the Rift and AI. Then a step-by-step guide, unit portraits and mercenaries from other eras.</span></p></div>
       <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Kart savaşı ve kupa ligi</span><span data-l="en">Card battles and trophy league</span></b><p><span data-l="tr">3 dakikalık 1v1 maçlar, dört çağa özgü kaleler ve büyüler, yeni arena grafikleri, oyun içinde üretilen ses ve müzik, sandıklar, günlük görevler.</span><span data-l="en">3-minute 1v1 matches, era-specific forts and spells, a new arena look, in-game generated sound and music, chests and daily quests.</span></p></div>
       <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Kart koleksiyonu</span><span data-l="en">Card collection</span></b><p><span data-l="tr">5 paralı ve 7 büyüden oluşan koleksiyon, sandıktan kart, yeni büyüler ve daha güçlü efekt ve sesler.</span><span data-l="en">A collection of 5 mercenaries and 7 spells, cards from chests, new spells and punchier effects and sound.</span></p></div>
+      <div class="done rv"><small><span data-l="tr">Tamamlandı</span><span data-l="en">Done</span></small><b><span data-l="tr">Beşinci çağ ve etkinlikler</span><span data-l="en">Fifth era and events</span></b><p><span data-l="tr">Antik Çağ'ın Güneş Hanedanı, haftalık özel kurallı etkinlik, maçın anı tekrarı, günlük giriş ödülü ve kupa yolu.</span><span data-l="en">The Sun Dynasty of antiquity, a weekly special-rule event, match highlight replays, daily login rewards and the trophy road.</span></p></div>
       <div class="rv"><small><span data-l="tr">Sırada</span><span data-l="en">Next</span></small><b><span data-l="tr">Çevrim içi çok oyunculu</span><span data-l="en">Online multiplayer</span></b><p><span data-l="tr">Gerçek oyuncularla kupa maçları, arkadaş düellosu, sezon ödülleri.</span><span data-l="en">Trophy matches against real players, friend duels, season rewards.</span></p></div>
       <div class="rv"><small><span data-l="tr">Sonra</span><span data-l="en">Then</span></small><b><span data-l="tr">Kahramanlar ve kuşatma</span><span data-l="en">Heroes and sieges</span></b><p><span data-l="tr">Fraksiyon kahramanları, kuşatma makineleri, savaş sisi, yeni haritalar.</span><span data-l="en">Faction heroes, siege engines, fog of war, new maps.</span></p></div>
       <div class="rv"><small><span data-l="tr">Çıkış</span><span data-l="en">Launch</span></small><b>Android · iOS</b><p><span data-l="tr">Mağazalarda çıkış: adil model, kazanmak için ödeme yok.</span><span data-l="en">Store launch: a fair model, no pay-to-win.</span></p></div>
