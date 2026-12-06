@@ -655,7 +655,7 @@
     <div class="sets"><div class="sh" data-i="setPick">Çini setini seç</div><div class="srow" id="setRow"></div><p id="setHint"></p></div>
     <div class="home-grid">
       <button class="mcard" id="bJourney" data-i="jour" style="background:linear-gradient(160deg,#22c7b8,#0d7a8a)"><span class="mi">🕌</span>Usta'nın Yolu<small id="bJLvl">Seviye 1</small><span class="dot on" id="dJ"></span></button>
-      <button class="mcard" id="bDaily" data-i="daily" style="background:linear-gradient(160deg,#ef5fa8,#9a2f78)"><span class="mi">🌷</span>Günün Deseni<small id="bDBest">Herkese aynı tahta</small></button>
+      <button class="mcard" id="bDaily" data-i="daily" style="background:linear-gradient(160deg,#ef5fa8,#9a2f78)"><span class="mi">🌷</span>Günün Deseni<small id="bDBest">Herkese aynı tahta</small><span class="dot" id="dD"></span></button>
       <button class="mcard" id="bPz" data-i="pzz" style="background:linear-gradient(160deg,#ffb84a,#c2561a)"><span class="mi">🧩</span>Bulmacalar<small id="bPzS">4 paket · 60 bulmaca</small><span class="dot" id="dPz">!</span></button>
       <button class="mcard" id="bEv"><span class="mi" id="bEvI">❄️</span><span id="bEvT">Kış Masalı</span><small id="bEvS">Bölüm 1/20</small><span class="dot on" id="dEv">!</span></button>
     </div>
@@ -949,7 +949,7 @@ const Lg=(tr,en)=>LANG==='en'?en:tr;
 const EN_STATIC={
   sub:'TILE PUZZLE · İLEN GAMES', fest:'🌷 Tulip Festival · <span id="fPts">0</span> pts',
   jour:'<span class="mi">🕌</span>Master\'s Path<small id="bJLvl">Level 1</small><span class="dot on" id="dJ"></span>',
-  daily:'<span class="mi">🌷</span>Daily Pattern<small id="bDBest">Same board for everyone</small>',
+  daily:'<span class="mi">🌷</span>Daily Pattern<small id="bDBest">Same board for everyone</small><span class="dot" id="dD"></span>',
   evtag:'EVENT · LIMITED TIME', pzz:'<span class="mi">🧩</span>Puzzles<small id="bPzS">4 packs · 60 puzzles</small><span class="dot" id="dPz">!</span>', setPick:'Choose your tile set', achH:'🏅 Achievements', bGamesL:'Games', hGiftL:'Reward', hMissL:'Missions', hColL:'Collection', hShopL:'Shop', hSetL:'Settings',
   skip:'Skip ›', score:'Score', cont:'⚡ Continue · 🪙 60', share:'📤 Share score', home:'Main menu', next:'Next level ▶',
   gift:'🎁 Daily Reward', claim:'Claim!', close:'Close', great:'Awesome!',
@@ -2001,9 +2001,18 @@ function placeSpecial(idx,p,row,col){
   afterMove(idx);
 }
 function checkDeadEnd(){ if(!ended&&tray.some(t=>t)&&!tray.some(fitsAnywhere)) gameOver(); }
+/* Günün Deseni serisi: her gün en az bir kez oyna; 3, 7, 14 ve 30. günde ödül */
+const DSER_MS=[{at:3,c:60},{at:7,c:100,b:'hammer',n:2},{at:14,c:200,b:'bomb',n:2},{at:30,c:500,b:'shuffle',n:3}];
+function dserNow(){ const s=P.dser||{last:'',n:0,best:0,got:[]}, t=dayKey(), y=dayKey(new Date(Date.now()-864e5));
+  return {n:s.last===t||s.last===y?s.n:0, today:s.last===t, best:s.best||0}; }
+function dserBump(){ const t=dayKey(), y=dayKey(new Date(Date.now()-864e5)); let s=P.dser||{last:'',n:0,best:0,got:[]};
+  if(s.last===t)return null; if(s.last!==y){ s.n=0; s.got=[]; } s.n++; s.last=t; s.best=Math.max(s.best||0,s.n); P.dser=s;
+  const i=DSER_MS.findIndex(m=>m.at===s.n&&!s.got.includes(m.at)); let rw=null;
+  if(i>=0){ const m=DSER_MS[i]; s.got.push(m.at); P.coins+=m.c; if(m.b)P.boost[m.b]=(P.boost[m.b]||0)+m.n; rw=m; renderCoins(); renderBoost(); }
+  save(); return {n:s.n,rw}; }
 function gameOver(){
   if(mode==='puzzle')return pzFail();
-  if(ended)return; ended=true; if(!tutStep)Ads.gameDone(); setCombo(0); clearRun(); document.body.classList.remove('danger'); if(!isJ()&&!tutStep){ const w=wk(); w.best=Math.max(w.best,score); }
+  if(ended)return; ended=true; if(!tutStep)Ads.gameDone(); const dser=mode==='daily'&&!tutStep?dserBump():null; setCombo(0); clearRun(); document.body.classList.remove('danger'); if(!isJ()&&!tutStep){ const w=wk(); w.best=Math.max(w.best,score); }
   setHint(Lg('Sığacak yer kalmadı…','No room left…')); Snd.play('bad'); buzz(40);
   setTimeout(()=>{ for(let r=0;r<N;r++)for(let c=0;c<N;c++){ const d=cellAt(r,c); setTimeout(()=>d.classList.add('dead'),(r+c)*35); } },700);
   addXp(score/10); save();
@@ -2020,6 +2029,7 @@ function gameOver(){
     $('oRec').style.display=rec&&prevBest>0?'':'none';
     if(rec&&prevBest>0){ const pct=Math.round((score-prevBest)/prevBest*100); $('oRec').innerHTML=`${Lg('Önceki rekor','Previous best')}: ${prevBest} <b>+${score-prevBest} · ${Lg('%'+pct,pct+'%')}</b>`; }
     $('oNote').textContent=rec?(prevBest>0?Lg('Yeni rekor! Bu pano müzelik.','New record! This board belongs in a museum.'):Lg('İlk rekorun!','Your first record!')):isJ()?Lg('Az kaldı! Devam et ya da tekrar dene.','So close! Continue or try again.'):Lg('Hiçbir parça sığmıyor.','No piece fits.');
+    if(dser){ const nx=DSER_MS.find(m=>m.at>dser.n); setTimeout(()=>{ toast(dser.rw?Lg(`🔥 ${dser.n} günlük seri ödülü: +${dser.rw.c} 🪙${dser.rw.b?' · '+BICON[dser.rw.b]+'×'+dser.rw.n:''}`,`🔥 ${dser.n}-day streak reward: +${dser.rw.c} 🪙${dser.rw.b?' · '+BICON[dser.rw.b]+'×'+dser.rw.n:''}`):Lg(`🔥 Günün Deseni serisi: ${dser.n} gün${nx?` · ${nx.at}. günde ödül`:''}`,`🔥 Daily streak: ${dser.n} days${nx?` · reward on day ${nx.at}`:''}`),!!dser.rw); if(dser.rw){ confetti(60); Snd.play('coin'); } },900); }
     $('oKis').classList.toggle('on',kisGame>0); $('oKis').textContent=Lg(`❄ Bu oyunda +${kisGame} kar tanesi · toplam ${kisSt().n}`,`❄ +${kisGame} snowflakes this game · ${kisSt().n} total`);
     // neredeyse rekor: rekorun %75'ine ulaşıldıysa teşvik et
     const near=!rec&&!isJ()&&mode!=='puzzle'&&prevBest>0&&score>=prevBest*.75;
@@ -2192,7 +2202,8 @@ function refreshHome(){ renderKis(); homeAmb();
   $('hCoins').textContent=P.coins; $('hBest').textContent=P.best;
   { const {E}=evNow(), st=evSt(), b=$('bEv'); b.style.background=`linear-gradient(160deg,${E.bg[0]},${E.bg[1]})`; $('bEvI').textContent=E.ic; $('bEvT').textContent=Lg(E.tr,E.en);
     $('bEvS').textContent=st.lv>EV_N?Lg('Tamamlandı ✓','Complete ✓'):`${Math.min(st.lv,EV_N)}/${EV_N} · ${evLeftTxt()}`; $('dEv').classList.toggle('on',st.lv<=EV_N); }
-  $('bJLvl').textContent=Lg('Seviye ','Level ')+P.jl; { const tot=PZ_PACKS.reduce((a,_,k)=>a+pzCount(k),0); $('bPzS').textContent=tot?`${tot}/${PZ_N*PZ_PACKS.length} ${Lg('çözüldü','solved')}`:Lg('4 paket · 60 bulmaca','4 packs · 60 puzzles'); $('dPz').classList.toggle('on',!tot); } $('bDBest').textContent=P.daily.best?'🏆 '+P.daily.best:Lg('Herkese aynı tahta','Same board for everyone');
+  $('bJLvl').textContent=Lg('Seviye ','Level ')+P.jl; { const tot=PZ_PACKS.reduce((a,_,k)=>a+pzCount(k),0); $('bPzS').textContent=tot?`${tot}/${PZ_N*PZ_PACKS.length} ${Lg('çözüldü','solved')}`:Lg('4 paket · 60 bulmaca','4 packs · 60 puzzles'); $('dPz').classList.toggle('on',!tot); } { const ds=dserNow(); $('bDBest').textContent=ds.n>=1?Lg(`🔥 ${ds.n} gün seri`,`🔥 ${ds.n}-day streak`)+(P.daily.best?' · 🏆 '+P.daily.best:''):P.daily.best?'🏆 '+P.daily.best:Lg('Herkese aynı tahta','Same board for everyone');
+  $('dD').classList.toggle('on',ds.n>=1&&!ds.today); }
     $('dGift').classList.toggle('on',giftAvailable());
   const left=P.daily.missions.filter(m=>!m.done).length, ac=achClaimable(); $('dMiss').textContent=ac?'🏅':left; $('dMiss').classList.toggle('on',left>0||ac>0);
   document.querySelector('#bGames .dot').classList.toggle('on',!P.seenGames);
