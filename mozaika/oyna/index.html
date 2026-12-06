@@ -495,6 +495,17 @@
   @keyframes up{from{transform:translateY(100%)}}
   .panel .scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);animation:fade .2s}
   .tabs{display:flex;gap:5px;margin-bottom:14px}
+  .grab{position:sticky;top:-16px;z-index:3;margin:-16px -16px 6px;padding:9px 0 7px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;touch-action:none;
+    background:linear-gradient(180deg,#3a56d6 75%,rgba(58,86,214,0));border-radius:24px 24px 0 0}
+  .grab i{width:48px;height:5px;border-radius:3px;background:rgba(255,255,255,.6);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+  .grab span{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:rgba(255,255,255,.78);letter-spacing:.2px}
+  .grab em{font-style:normal}.grab.mini em{display:none}
+  .grab svg{animation:grabb 1.6s ease-in-out infinite}.grab.mini svg{animation:none;opacity:.7}
+  @keyframes grabb{50%{transform:translateY(3px)}}
+  .panel.closing .scrim{opacity:0;transition:opacity .22s}
+  .ctip{position:fixed;z-index:65;background:#fff;color:#1c2457;font-weight:900;font-size:13px;line-height:1.25;padding:8px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;animation:ctip 4.2s ease forwards;max-width:240px}
+  .ctip::before{content:"";position:absolute;left:16px;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}
+  @keyframes ctip{0%{opacity:0;transform:translateY(6px)}8%,85%{opacity:1;transform:none}100%{opacity:0}}
   .tab{flex:1;padding:10px 2px;border-radius:12px;border:0;background:rgba(0,0,0,.2);color:var(--muted);font-weight:900;font-size:12px;cursor:pointer}
   .tab.on{background:#ffe58a;color:#3a2200;box-shadow:0 3px 0 #c9871a}
   .sec{display:none} .sec.on{display:block}
@@ -583,7 +594,12 @@
   .cb .c.f:not(.jk)::before,.cb .pb:not(.sp)::before,.cb .c.prev::before{content:var(--sym,"");background:none;inset:0;display:flex;align-items:center;justify-content:center;
     opacity:.92;mix-blend-mode:normal;color:rgba(255,255,255,.95);font-size:var(--symfs,18px);font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.55);line-height:1}
   /* az efekt */
-  .lowfx body::before,.lowfx .piece,.lowfx .bordure,.lowfx .kiln .kb i,.lowfx .boardwrap::after{filter:sepia(1) saturate(4)}.lowfx .logo h1 .pb,.lowfx .logo h1 .pb i.gl,.lowfx .vg .c{animation:none!important}
+  .lowfx body::before,.lowfx .piece,.lowfx .bordure,.lowfx .bordure::before,.lowfx .kiln .kb i,.lowfx .boardwrap::after,.lowfx .it,.lowfx .season *,.lowfx .ftile,.lowfx .c.jk,.lowfx .pb.jk,.lowfx .chase .cb i{animation:none!important}
+  .lowfx .c.f::before,.lowfx .pb::before,.lowfx .c.prev::before{mix-blend-mode:normal;opacity:.2}
+  .lowfx .ov{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,14,50,.86)}
+  .lowfx .drag,.lowfx .it,.lowfx .logo .rs{filter:none}
+  /* sürüklerken süs animasyonları durur: parmak altındaki parça akıcı kalsın */
+  body.dragging::before,body.dragging .piece,body.dragging .it,body.dragging .season *,body.dragging .ftile{animation-play-state:paused!important}.lowfx .logo h1 .pb,.lowfx .logo h1 .pb i.gl,.lowfx .vg .c{animation:none!important}
   .lowfx .board{transition:none}
   .toast{position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:90;background:linear-gradient(180deg,#2a3aa8,#1a2470);border:2px solid #ffe58a;color:#fff;
     padding:11px 18px;border-radius:16px;font-weight:900;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;white-space:nowrap;max-width:92%}
@@ -800,6 +816,7 @@
 <div class="panel" id="panel">
   <div class="scrim" id="scrim"></div>
   <div class="sheet">
+    <div class="grab" id="grab" role="button" aria-label="Kapat"><i></i><span id="grabT"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><em data-i="grabT">Kapatmak için aşağı kaydır</em></span></div>
     <div class="tabs">
       <button class="tab on" data-tab="missions" data-i="t_missions">Görevler</button>
       <button class="tab" data-tab="collection" data-i="t_collection">Koleksiyon</button>
@@ -1002,7 +1019,7 @@ const EN_STATIC={
   skip:'Skip ›', score:'Score', cont:'⚡ Continue · 🪙 60', share:'📤 Share score', home:'Main menu', next:'Next level ▶',
   gift:'🎁 Daily Reward', claim:'Claim!', close:'Close', great:'Awesome!',
   t_missions:'Missions', t_collection:'Collection', t_shop:'Shop', t_games:'Games', t_settings:'Settings',
-  festH:'🌷 Tulip Festival · <span id="fTime2"></span>', festP:'Clear a line (+1), collect a tulip (+3), beat a Path level (+10). Rewards are given automatically.',
+  grabT:'Swipe down to close', festH:'🌷 Tulip Festival · <span id="fTime2"></span>', festP:'Clear a line (+1), collect a tulip (+3), beat a Path level (+10). Rewards are given automatically.',
   missH:'Daily Missions · <span id="missDate"></span>', setsH:'Tile Sets · 🪙 <span id="colCoins">0</span>',
   panoH:'Tile Panels <span style="font-size:12px;color:var(--muted)">· One panel every 10 Path levels</span>', shopH:'Boosters · 🪙 <span id="shopCoins">0</span>',
   riftD:'Ages at war: drop cards, march your army, topple the enemy fort! Play now in your browser.', newT:'NEW',
@@ -1286,7 +1303,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(drag)
 
 /* ================= EFEKTLER ================= */
 const fx=$('fx'), ctx=fx.getContext('2d'); let parts=[], fxRun=false, DPR=1;
-function fxSize(){ DPR=Math.min(1.5,window.devicePixelRatio||1); fx.width=innerWidth*DPR; fx.height=innerHeight*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+function fxSize(){ DPR=Math.min(P.lowfx?1:1.5,window.devicePixelRatio||1); fx.width=innerWidth*DPR; fx.height=innerHeight*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
 fxSize(); window.addEventListener('resize',fxSize);
 // hücre konumları kare başına bir kez ölçülür (her hücre için ayrı ölçüm zorunlu yerleşim hesabına yol açıyordu)
 let ccC=null;
@@ -1589,7 +1606,7 @@ function startGame(m,fresh,isTut){
   show('game'); updChase(); updDanger(); idleArm();
   if(run){ setKiln(run.kiln||0,true); renderTray(true); if(tray.every(t=>!t)) newTray(true); else checkDeadEnd(); toast(Lg('▶ Kaldığın yerden devam','▶ Picking up where you left off'),true); }
   else { setKiln(0,true); if(!isTut){ newTray(true); P.games++; P.st.games++; wk().games++; } }
-  save();
+  save(); if(!isTut) pauseTip();
 }
 
 /* ---------- Yolculuk ---------- */
@@ -1744,7 +1761,7 @@ function startDrag(e,idx,pe){
   const el=document.createElement('div'); el.className='drag';
   makeTiles(el,p,cell,3); document.body.appendChild(el);
   const pr=pe.getBoundingClientRect(), fw=w*(cell+3)-3;
-  pe.classList.add('held');
+  pe.classList.add('held'); document.body.classList.add('dragging');
   drag={idx,p,el,cell,w,h,pe,row:-99,col:-99,key:'',sx:e.clientX,sy:e.clientY,
     lf:{x:pr.left,y:pr.top,s:Math.min(1,pr.width/fw),t:performance.now()},tx:0,ty:0};
   el.style.transform=`translate(${pr.left}px,${pr.top}px) scale(${drag.lf.s})`;
@@ -1806,7 +1823,7 @@ function moveDrag(e){
 function endDrag(){
   if(!drag)return;
   window.removeEventListener('pointermove',moveDrag); window.removeEventListener('pointerup',endDrag); window.removeEventListener('pointercancel',endDrag);
-  const {idx,p,row,col,el,pe}=drag; clearPrev();
+  const {idx,p,row,col,el,pe}=drag; clearPrev(); document.body.classList.remove('dragging');
   const ok=!ended&&fits(p.cells,row,col); drag=null;
   if(ok){ el.remove(); place(idx,p,row,col); }
   else { const r=pe.getBoundingClientRect(), fw=dims(p.cells)[1]*(cellPx()+3)-3, sc=Math.min(1,r.width/fw);
@@ -2462,7 +2479,7 @@ function renderShop(){
   b.onclick=()=>{ if(P.coins<220)return; P.coins-=220; ['hammer','shuffle','bomb'].forEach(k=>P.boost[k]=(P.boost[k]||0)+2); renderCoins(); renderShop(); renderBoost(); Snd.play('win'); confetti(50); };
   d.appendChild(b); el.appendChild(d);
 }
-function openPanel(tab){ Snd.play('tap'); loadDaily(); $('panel').classList.add('show'); switchTab(tab||'missions'); renderMissions(); renderAch(); renderThemes(); renderShop(); renderCoins(); syncToggles(); renderStats(); }
+function openPanel(tab){ Snd.play('tap'); P.pnlN=(P.pnlN||0)+1; $('grab').classList.toggle('mini',P.pnlN>6); loadDaily(); $('panel').classList.add('show'); switchTab(tab||'missions'); renderMissions(); renderAch(); renderThemes(); renderShop(); renderCoins(); syncToggles(); renderStats(); }
 function switchTab(tab){
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='sec-'+tab));
@@ -2477,7 +2494,7 @@ $('tgCb').onclick=()=>{ P.cb=P.cb?0:1; save(); syncToggles(); Snd.play('tap'); }
 $('tgOff').onclick=()=>{ P.off=((P.off??1)+1)%3; save(); syncToggles(); Snd.play('tap'); };
 $('tgSeas').onclick=()=>{ P.seasOff=P.seasOff?0:1; save(); syncToggles(); Snd.play('tap'); };
 $('tgHint').onclick=()=>{ P.hintOff=P.hintOff?0:1; save(); syncToggles(); Snd.play('tap'); if(P.hintOff)idleClear(); };
-$('tgLow').onclick=()=>{ P.lowfx=P.lowfx?0:1; save(); syncToggles(); Snd.play('tap'); };
+$('tgLow').onclick=()=>{ P.lowfx=P.lowfx?0:1; P.lowfxMan=1; save(); syncToggles(); fxSize(); Snd.play('tap'); };
 $('sTut').onclick=()=>{ $('panel').classList.remove('show'); Snd.play('tap'); startTutorial(); };
 function wkCmp(v,pv){ if(pv==null)return ''; const d=v-pv; return d>0?`<i class="up">▲ ${d}</i>`:d<0?`<i class="dn">▼ ${-d}</i>`:`<i class="eq">＝</i>`; }
 function wkNote(w,pv){ if(!w.games&&!w.lv) return Lg('Bu hafta henüz oynamadın. İlk oyununla seriyi başlat!','No games yet this week. Start your streak!');
@@ -2502,7 +2519,19 @@ $('tgVib').onclick=()=>{ P.vib=P.vib?0:1; save(); syncToggles(); buzz(30); };
 $('tgLang').textContent=LANG==='en'?'EN':'TR';
 $('tgLang').onclick=()=>{ Snd.play('tap'); saveRun(); P.lang=LANG==='en'?'tr':'en'; save(); setTimeout(()=>location.reload(),120); };
 $('tgFast').onclick=()=>{ P.fast=P.fast?0:1; save(); syncToggles(); Snd.play('tap'); };
-$('scrim').onclick=()=>{ $('panel').classList.remove('show'); refreshHome(); };
+function closePanel(){ const pn=$('panel'), sh=pn.querySelector('.sheet'); if(!pn.classList.contains('show')||pn.classList.contains('closing'))return;
+  pn.classList.add('closing'); sh.style.transition='transform .22s ease-in'; sh.style.transform='translateY(100%)';
+  setTimeout(()=>{ pn.classList.remove('show','closing'); sh.style.transition=sh.style.transform=''; refreshHome(); },220); }
+$('scrim').onclick=closePanel;
+// panel aşağı kaydırılarak kapanır: tutamaçtan her zaman, içerikten ise en üstteyken
+(()=>{ const sh=document.querySelector('#panel .sheet'); let y0=null, dy=0, act=false;
+  sh.addEventListener('touchstart',e=>{ y0=e.touches[0].clientY; dy=0; act=!!e.target.closest('.grab'); sh.style.transition='none'; },{passive:true});
+  sh.addEventListener('touchmove',e=>{ if(y0==null)return; const y=e.touches[0].clientY;
+    if(!act){ if(sh.scrollTop<=0&&y-y0>10){ act=true; y0=y; } else return; }
+    dy=Math.max(0,y-y0); sh.style.transform=dy?`translateY(${dy}px)`:''; if(e.cancelable)e.preventDefault(); },{passive:false});
+  const end=()=>{ if(y0==null)return; y0=null; if(act&&dy>Math.min(110,sh.offsetHeight*.16)){ closePanel(); } else { sh.style.transition='transform .2s ease-out'; sh.style.transform=''; } act=false; };
+  sh.addEventListener('touchend',end); sh.addEventListener('touchcancel',end);
+  $('grab').onclick=()=>{ if(!dy) closePanel(); }; })();
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ Snd.play('tap'); switchTab(b.dataset.tab); });
 
 /* ================= KALDIĞIN YERDEN DEVAM ================= */
@@ -2690,6 +2719,9 @@ $('evGo').onclick=()=>{ if(evSt().lv>EV_N)return; Snd.play('tap'); $('ovEv').cla
 $('evX').onclick=()=>{ Snd.play('tap'); $('ovEv').classList.remove('show'); };
 
 /* ================= DURAKLATMA ================= */
+function pauseTip(){ if((P.pTip||0)>=3||tutStep)return; P.pTip=(P.pTip||0)+1; save();
+  setTimeout(()=>{ if(!$('game').classList.contains('on'))return; const r=$('gHome').getBoundingClientRect(), d=document.createElement('div'); d.className='ctip';
+    d.textContent=Lg('Menü burada: yeniden başla veya ana ekrana dön','Menu is here: restart or go back home'); d.style.left=Math.max(8,r.left)+'px'; d.style.top=(r.bottom+10)+'px'; document.body.appendChild(d); setTimeout(()=>d.remove(),4300); },900); }
 function openPause(){ if(ended&&!tutStep)return goHome(); Snd.play('tap'); syncToggles(); $('ovPause').classList.add('show'); }
 $('gHome').onclick=openPause;
 $('pResume').onclick=()=>{ Snd.play('tap'); $('ovPause').classList.remove('show'); };
@@ -2799,13 +2831,20 @@ if(window.visualViewport) visualViewport.addEventListener('resize',fitSoon);
 
 
 /* Yavaş cihaz algılama: ilk oyunlarda kare hızı belirgin düşükse "Az efekt" modunu bir kez önerir ve açar */
-(()=>{ if(P.fpsChk||P.lowfx) return; let last=0, sum=0, n=0, t=0;
-  function f(now){ if(P.fpsChk||P.lowfx) return; requestAnimationFrame(f);
+// Az efekt modu otomatik: zayıf cihazı ilk açılışta tanı; sonra her oturumda oyun ekranında kare süresini ölç.
+// Oyuncu ayarı elle değiştirdiyse dokunulmaz.
+(()=>{ if(P.lowfxMan) return;
+  const lowOn=(why)=>{ if(P.lowfx) return; P.lowfx=1; save(); syncToggles(); fxSize();
+    if(why) toast(Lg('🪶 Telefonun için Az efekt modu açıldı: oyun daha akıcı (Ayarlar\'dan değiştirebilirsin)','🪶 Reduced effects enabled for smoother play (change it in Settings)'),true); };
+  if(P.devChk==null){ P.devChk=1; const m=navigator.deviceMemory, c=navigator.hardwareConcurrency||8; if((m&&m<=3)||c<=2) lowOn(false); save(); }
+  if(P.lowfx) return;
+  let last=0, fr=[], t=0, done=false, bad=0;
+  function f(now){ if(done||P.lowfx) return; requestAnimationFrame(f);
     if(!$('game').classList.contains('on')||document.hidden){ last=0; return; }
-    if(last){ const d=now-last; if(d<120){ sum+=d; n++; t+=d; } } last=now;
-    if(t>6000){ const avg=sum/n; sum=n=t=0;
-      if(avg>34){ P.lowfx=1; P.fpsChk=1; save(); syncToggles(); toast(Lg('🪶 Telefonun için Az efekt modu açıldı (Ayarlar\'dan değiştirebilirsin)','🪶 Reduced effects enabled for your phone (change it in Settings)'),true); }
-      else if(P.st.games>=3){ P.fpsChk=1; save(); } } }
+    if(last){ const d=now-last; if(d<250){ fr.push(d); t+=d; } } last=now;
+    if(t>5000){ fr.sort((a,b)=>a-b); const med=fr[fr.length>>1], p90=fr[Math.floor(fr.length*.9)], slow=fr.filter(d=>d>40).length/fr.length; fr=[]; t=0;
+      // 120/90 Hz ekranlarda da doğru: ortanca ~23 ms üstü (≈43 fps altı) ya da sık takılma
+      if(med>23||p90>45||slow>.12){ if(++bad>=2){ done=true; lowOn(true); } } else bad=0; } }
   requestAnimationFrame(f); })();
 /* ================= BAŞLAT ================= */
 { const sp=$('splash'); if(sp){ if(LANG==='en') $('spSub').textContent='presents';
