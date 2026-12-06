@@ -655,6 +655,16 @@
     #home .mcard{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:6px;padding:9px 6px}#home .mcard .mi{font-size:22px;display:inline}#home .mcard small{width:100%}}
   @media (max-height:720px){#home .fest.kisf .nx{display:none!important}#home .sets .sh{margin-bottom:4px}}
   .legal{margin:18px 0 6px;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}.legal a{color:#ffd977}
+  /* oyun sonu özeti ve düğme düzeni */
+  .ostats{display:flex;justify-content:center;gap:8px;margin:2px 0 8px;flex-wrap:wrap}
+  .ostats:empty{display:none}
+  .ostats span{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:6px 10px 7px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);font-size:15px;line-height:1.15}
+  .ostats small{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#cfe0ff;opacity:.85;margin-top:1px}
+  .ostats b{font-size:18px;font-weight:900;color:#fff}
+  .card .orow{display:flex;gap:10px}.card .orow .btn{flex:1;padding:11px 8px;font-size:15px}
+  #oAgain{font-size:22px;padding:16px 20px}
+  #oNote:empty{display:none}
+  #oContAd{background:linear-gradient(180deg,#4fe0a8,#17a374);box-shadow:0 5px 0 #0d6b4b;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -748,6 +758,7 @@
   <div class="lbl" id="oLbl" data-i="score">Skor</div>
   <div class="sc" id="oScore">0</div>
   <div class="recstat" id="oRec"></div>
+  <div class="ostats" id="oStats"></div>
   <div class="kisw" id="oKis"></div>
   <div class="near" id="oNear"><div class="nt" id="oNearT"></div><div class="nb"><i id="oNearB"></i></div><div class="ns" id="oNearS"></div></div>
   <p id="oNote">Hiçbir parça sığmıyor.</p>
@@ -756,8 +767,8 @@
     <button class="btn ad" id="oContAd">📺 Reklam izle, ücretsiz devam et</button>
     <button class="btn g" id="oCont" data-i="cont">⚡ Devam et · 🪙 60</button>
     <button class="btn" id="oAgain">▶ Tekrar oyna</button>
-    <button class="btn ghost" id="oShare" data-i="share">📤 Skoru paylaş</button>
-    <button class="btn ghost" id="oHome" data-i="home">Ana menü</button>
+    <div class="orow"><button class="btn ghost" id="oShare" data-i="share">📤 Skoru paylaş</button>
+    <button class="btn ghost" id="oHome" data-i="home">Ana menü</button></div>
   </div>
 </div></div>
 
@@ -1551,8 +1562,9 @@ function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.t
 const isJ=(m=mode)=>m==='journey'||m==='event';
 function bestFor(){ return mode==='daily'?(P.daily?P.daily.best:0):isJ()?0:P.best; }
 
+let coins0=0;
 function startGame(m,fresh,isTut){
-  mode=m; loadDaily(); loadFest(); endTutorial(); $('ovPause').classList.remove('show');
+  coins0=P.coins; mode=m; loadDaily(); loadFest(); endTutorial(); $('ovPause').classList.remove('show');
   const run=(!fresh&&!isTut)?runFor(m):null; if(!run&&!isTut) clearRun(m);
   rngFn = m==='daily'?mulberry32(todaySeed()+(run?run.pieces*7919:0)):Math.random;
   grid=Array.from({length:N},()=>Array(N).fill(null));
@@ -2077,7 +2089,11 @@ function gameOver(){
       $('oNearS').textContent=Lg(`${score} / ${prevBest} · bir el daha, bu sefer olur!`,`${score} / ${prevBest} · one more go, this is the one!`);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{ $('oNearB').style.width=Math.round(score/prevBest*100)+'%'; }));
       $('oNote').textContent=''; }
-    $('oCont').style.display=contUsed?'none':''; $('oCont').disabled=P.coins<60;
+    // bu oyunun özeti: en iyi skor, kazanılan altın ve deneyim
+    { const got=Math.max(0,P.coins-coins0), xp=Math.max(0,Math.round(score/10)), bst=Math.max(prevBest,score);
+      $('oStats').innerHTML=isJ()?'':(rec?'':`<span>🏆 <small>${Lg('En iyi','Best')}</small><b>${bst}</b></span>`)+(got>0?`<span>🪙 <small>${Lg('Kazanç','Earned')}</small><b>+${got}</b></span>`:'')+(xp>0?`<span>⭐ <small>${Lg('Deneyim','XP')}</small><b>+${xp}</b></span>`:''); }
+    // altın yetmiyorsa soluk düğme gösterme: kalabalık yapar
+    $('oCont').style.display=contUsed||P.coins<60?'none':''; $('oCont').disabled=false;
     $('oContAd').style.display=contUsed||Ads.left()<=0?'none':'';
     { const us=undoState(); $('oUndo').style.display=us==='free'||us==='ad'?'':'none'; $('oUndo').innerHTML=us==='free'?Lg('↶ Son hamleyi geri al <small>ücretsiz</small>','↶ Undo last move <small>free</small>'):Lg('📺 Son hamleyi geri al','📺 Undo last move');  }
     $('oAgain').textContent=isJ()?Lg('▶ Tekrar dene','▶ Try again'):Lg('▶ Tekrar oyna','▶ Play again'); $('oShare').style.display=isJ()||score<=0||$('oUndo').style.display===''?'none':''; $('oShare').textContent=mode==='daily'?Lg('📤 Deseni arkadaşlarına gönder','📤 Send your pattern to friends'):Lg('📤 Skoru paylaş','📤 Share score');
