@@ -542,6 +542,7 @@
   .pano .art i.off{background:rgba(255,255,255,.06)}
   .gcard{display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px;margin-bottom:12px;position:relative;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25)}
   .gcard .gi{width:74px;height:74px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:42px;background:rgba(0,0,0,.2);flex:none}
+  .gcard .gnew{font-style:normal;font-size:11px;font-weight:900;vertical-align:middle;padding:2px 7px;border-radius:8px;background:#ffd35a;color:#3a2200;margin-left:6px;text-shadow:none;letter-spacing:.05em}
   .gcard .gn{font-size:21px;font-weight:900;font-style:italic;text-shadow:0 2px 0 rgba(0,0,0,.25)}
   .gcard .gd{font-size:12px;font-weight:700;opacity:.9;margin-top:3px}
   .gcard .nw{position:absolute;right:-4px;top:-8px;background:#e8343f;color:#fff;font-size:12px;font-weight:900;font-style:italic;padding:3px 10px;border-radius:10px;box-shadow:0 2px 0 #9a1c24}
@@ -783,6 +784,7 @@
     </div>
     <div class="sec" id="sec-games">
       <div class="ph">İlen Games</div>
+      <div class="gcard" id="gRift" style="background:linear-gradient(135deg,#7b4dff,#2a1360)"><div class="gi">⚔️</div><div><div class="gn">Riftlords <span class="gnew" data-i="newT">YENİ</span></div><div class="gd" data-i="riftD">Çağlar savaşıyor: kartını at, ordunu yürüt, düşman kalesini yık! Tarayıcıda hemen oyna.</div></div></div>
       <div class="gcard" id="gCargo" style="background:linear-gradient(135deg,#ff9a3c,#e2531f)"><div class="gi">🚚</div><div><div class="gn">Cargo Empire</div><div class="gd" data-i="cargoD">Panelvandan dünya devine: tırlar, gemiler, trenler, uçaklar!</div></div></div>
       <div class="gcard" id="gWeb" style="background:linear-gradient(135deg,#3a56d6,#1c2457)"><div class="gi">🌐</div><div><div class="gn">ilengames.com</div><div class="gd" data-i="webD">Yeni oyunlar, haberler ve tarayıcıda oyna</div></div></div>
     </div>
@@ -957,6 +959,7 @@ const EN_STATIC={
   festH:'🌷 Tulip Festival · <span id="fTime2"></span>', festP:'Clear a line (+1), collect a tulip (+3), beat a Path level (+10). Rewards are given automatically.',
   missH:'Daily Missions · <span id="missDate"></span>', setsH:'Tile Sets · 🪙 <span id="colCoins">0</span>',
   panoH:'Tile Panels <span style="font-size:12px;color:var(--muted)">· One panel every 10 Path levels</span>', shopH:'Boosters · 🪙 <span id="shopCoins">0</span>',
+  riftD:'Ages at war: drop cards, march your army, topple the enemy fort! Play now in your browser.', newT:'NEW',
   cargoD:'From a single van to a global giant: trucks, ships, trains, planes!', webD:'New games, news and play in your browser',
   setH:'Settings', fast:'🖐️ Fast drag<small>A small finger move sends the piece further</small>', snd:'🔊 Sound effects', mus:'🎵 Seasonal music', vib:'📳 Vibration',
   cb:'🎨 Colour-blind mode<small>Adds a unique shape to each colour</small>', low:'🪶 Reduced effects<small>Smoother on older phones</small>', kisT:'Winter Fest', seas:'🍂 Seasonal decor<small>The board dresses up for each season</small>', ihint:'💡 Hint when stuck<small>Shows a good spot if you pause for a while</small>', off:'👆 Finger offset<small>How far above your finger the piece floats</small>',
@@ -2206,7 +2209,7 @@ function refreshHome(){ renderKis(); homeAmb();
   $('dD').classList.toggle('on',ds.n>=1&&!ds.today); }
     $('dGift').classList.toggle('on',giftAvailable());
   const left=P.daily.missions.filter(m=>!m.done).length, ac=achClaimable(); $('dMiss').textContent=ac?'🏅':left; $('dMiss').classList.toggle('on',left>0||ac>0);
-  document.querySelector('#bGames .dot').classList.toggle('on',!P.seenGames);
+  document.querySelector('#bGames .dot').classList.toggle('on',(P.seenGames||0)<2);
   const rc=runFor('classic'), rj=runFor('journey'), rd=runFor('daily');
   $('bClassic').innerHTML=rc?`${Lg('▶ DEVAM ET','▶ CONTINUE')} <small style="display:block;font-size:13px;font-style:normal;opacity:.9;letter-spacing:0">${Lg(`Skor ${rc.score} · yeni oyun için Mola › Yeniden başla`,`Score ${rc.score} · new game: Pause › Restart`)}</small>`:Lg('▶ OYNA','▶ PLAY');
   if(rj) $('bJLvl').textContent=Lg('Seviye ','Level ')+P.jl+Lg(' · devam',' · continue');
@@ -2301,10 +2304,11 @@ function buildLogo(){
 $('bClassic').onclick=()=>{ Snd.play('tap'); if(!P.tutDone&&!runFor('classic')) startTutorial(); else startGame('classic'); };
 $('bJourney').onclick=()=>{ Snd.play('tap'); startGame('journey'); };
 $('bDaily').onclick=()=>{ Snd.play('tap'); startGame('daily'); };
-$('bGames').onclick=()=>{ P.seenGames=1; save(); openPanel('games'); refreshHome(); };
+$('bGames').onclick=()=>{ P.seenGames=2; save(); openPanel('games'); refreshHome(); };
 $('gCargo').onclick=()=>{ Snd.play('tap');
   if(PLATFORM==='ios'){ toast(Lg('Cargo Empire çok yakında App Store\'da!','Cargo Empire is coming soon to the App Store!'),true); return; }
   openUrl('https://play.google.com/store/apps/details?id=com.ilengames.cargoempire'); };
+$('gRift').onclick=()=>{ Snd.play('tap'); openUrl('https://ilengames.com/cag-kirigi/oyna/'+(LANG==='en'?'?lang=en':'')); };
 $('gWeb').onclick=()=>{ Snd.play('tap'); openUrl('https://ilengames.com/'+(LANG==='en'?'?lang=en':'')); };
 function openUrl(url){ const B=PLG('Browser');
   try{ if(B&&PLATFORM!=='web'){ B.open({url}); return; } if(PLATFORM==='android') location.href=url; else window.open(url,'_blank'); }catch(e){} }
