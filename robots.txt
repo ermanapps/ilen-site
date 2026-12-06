@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /oyna/
 
 Sitemap: https://ilengames.com/sitemap.xml
