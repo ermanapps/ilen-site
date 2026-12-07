@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harf Çarşısı · Kelime Oyunu · İlen Games</title>
+<meta name="description" content="Harf Çarşısı: Türkçenin eklerle oynanan özgün kelime oyunu. Kelimeni kur, rakibin kelimesine ek getir, taşlarını kap, puanı katla. Tarayıcıda hemen oyna.">
+<meta name="theme-color" content="#121a3a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ilengames.com/harf-carsisi/">
+<meta property="og:title" content="Harf Çarşısı · Kur, Ekle, Katla">
+<meta property="og:description" content="Türkçenin eklerle oynanan özgün kelime oyunu. Rakibin kelimesine ek getir, taşlarını kap, puanı katla.">
+<meta property="og:image" content="https://ilengames.com/img/harf-carsisi/og.jpg">
+<meta property="og:site_name" content="İlen Games">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/harf-carsisi/icon-192.png">
+<link rel="apple-touch-icon" href="../img/harf-carsisi/icon-192.png">
+<link rel="canonical" href="https://ilengames.com/harf-carsisi/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Harf Çarşısı","url":"https://ilengames.com/harf-carsisi/","image":"https://ilengames.com/img/harf-carsisi/og.jpg","description":"An original Turkish word game built around suffixes: build your word, extend your rival's word with a suffix tile, take over their tiles and multiply your score.","genre":["Word","Board","Casual"],"gamePlatform":["Android","Web browser"],"applicationCategory":"Game","inLanguage":["tr"],"publisher":{"@type":"Organization","name":"İlen Games","url":"https://ilengames.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --bg:#121a3a;--bg2:#1a2350;--panel:#222c63;--panel2:#2a3576;--fg:#f4f6ff;--muted:#b6bfec;--dim:#8590c4;--line:#33418a;
+  --gold:#ffc23d;--pink:#ff5fa2;--teal:#19c3b1;--paper:#fff4dc;--paper2:#f0d9a0;--ink:#1d2557;--max:1120px;
+  --font:'Barlow',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--head:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--font);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+[data-l]{display:none!important}
+html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!important}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);font-weight:900;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,52px)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.lead{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:620px}
+.sec{padding:clamp(70px,10vw,120px) 0;position:relative}
+.sec.alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-head .lead{margin:14px auto 0}
+.pat{position:absolute;inset:0;pointer-events:none;background-image:var(--motif);background-size:110px;opacity:.06}
+
+/* harf taşı */
+.tl{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--s,48px);height:var(--s,48px);border-radius:16%;
+  background:linear-gradient(160deg,#fff6dc,#f0d9a0);box-shadow:0 calc(var(--s,48px)*.07) 0 #b98a3a,0 calc(var(--s,48px)*.13) calc(var(--s,48px)*.25) rgba(0,0,0,.35);
+  color:var(--ink);font:900 calc(var(--s,48px)*.58) var(--head);transition:background .4s,color .4s,box-shadow .4s}
+.tl b{transform:translateY(-5%)}
+.tl i{position:absolute;right:9%;bottom:3%;font-style:normal;font-size:calc(var(--s,48px)*.2);font-weight:800}
+.tl.mine{background:linear-gradient(160deg,#7ff0e2,#19c3b1);box-shadow:0 calc(var(--s,48px)*.07) 0 #0e7f73,0 calc(var(--s,48px)*.13) calc(var(--s,48px)*.25) rgba(0,0,0,.35)}
+.ek{display:inline-flex;align-items:center;height:var(--s,48px);padding:0 calc(var(--s,48px)*.26);border-radius:calc(var(--s,48px)*.18);flex:none;
+  background:linear-gradient(160deg,#ff7ab8,#d6337f);box-shadow:0 calc(var(--s,48px)*.07) 0 #8a1a50,0 calc(var(--s,48px)*.13) calc(var(--s,48px)*.25) rgba(0,0,0,.35);color:#fff;font:900 calc(var(--s,48px)*.46) var(--head);letter-spacing:.06em}
+
+/* gezinme */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(18,26,58,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.nav .home{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav .home img{height:30px;width:auto}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-weight:700;font-size:15px;color:var(--muted)}
+.nav ul a:hover{color:#fff}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:10px;padding:3px}
+.lang button{border:0;background:none;color:var(--muted);font:700 13px var(--font);padding:6px 9px;border-radius:8px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#3a2200}
+@media (max-width:760px){.nav ul{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;
+  background:radial-gradient(70% 60% at 15% 5%,#3b2a8a 0%,transparent 60%),radial-gradient(60% 50% at 100% 25%,#0f6f86 0%,transparent 60%),radial-gradient(80% 60% at 50% 110%,#5a1d5e 0%,transparent 60%),var(--bg)}
+.rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rain .tl{position:absolute;top:-70px;opacity:.5;animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes fall{to{transform:translateY(calc(100svh + 160px)) rotate(var(--r))}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%}
+.logo{display:flex;flex-direction:column;gap:clamp(8px,1.2vw,14px);margin:20px 0 24px}
+.logo .row{display:flex;gap:clamp(5px,.8vw,9px)}
+.logo .tl{--s:clamp(46px,7vw,84px);animation:bob 3.2s ease-in-out infinite}
+.logo .row.r2 .tl{--s:clamp(34px,5vw,60px)}
+.logo .tl:nth-child(odd){--rot:3deg}.logo .tl:nth-child(even){--rot:-3deg;animation-delay:-.6s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(var(--rot))}}
+.hero h1{font-size:clamp(20px,2.6vw,28px);color:var(--gold);font-weight:900;letter-spacing:.16em}
+.hero .lead{margin:14px 0 0;font-size:clamp(17px,2vw,21px);color:#dfe4ff}
+.hero .lead b{color:#ffd2e6}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 24px;border-radius:16px;font:900 18px var(--head);text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(180deg,#ffd56a,#f59a16);color:#3a2200;box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 6px 0 #b8670a,0 14px 30px -6px rgba(255,160,20,.6)}
+.btn.pri:active{transform:translateY(4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 2px 0 #b8670a}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);cursor:default}
+.btn.ghost:hover{transform:none}
+.btn svg{width:22px;height:22px;flex:none}
+.btn>span{display:flex;flex-direction:column;align-items:flex-start}
+.btn small{display:block;font:700 11px var(--font);opacity:.75;line-height:1;text-transform:uppercase;letter-spacing:.08em}
+.btn b{display:block;line-height:1.15;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:13px;font-weight:700;color:var(--muted);background:rgba(0,0,0,.22);border-radius:20px;padding:5px 12px}
+
+.phone{position:relative;justify-self:center;width:min(320px,74vw);aspect-ratio:9/16;border-radius:44px;padding:11px;background:linear-gradient(160deg,#2a2f45,#0c0f1c);
+  box-shadow:0 0 0 2px #5a6080,0 40px 80px -20px rgba(0,0,0,.7),0 0 120px rgba(255,95,162,.22);transform:rotate(3deg)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--bg)}
+.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.phone .scr img.on{opacity:1}
+.phone .badge{position:absolute;left:-30px;bottom:60px;padding:10px 14px;border-radius:16px;background:#fffdf4;color:#3a2a10;font-weight:700;font-size:14px;
+  box-shadow:0 0 0 3px var(--pink),0 14px 30px rgba(0,0,0,.4);transform:rotate(-6deg);max-width:210px;line-height:1.3}
+.phone .badge b{color:#c2246b}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.logo{align-items:center}.ctas,.chips{justify-content:center}.hero .lead{margin-inline:auto}.phone{margin-top:30px}}
+
+/* kural kartları */
+.mech{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:26px;padding:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 40px -20px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.mcard h3{font-size:26px;margin:18px 0 8px}
+.mcard p{margin:0;color:var(--muted);font-size:16px}
+.mcard .tag{position:absolute;z-index:3;top:34px;right:34px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#fff;background:var(--pink);border-radius:20px;padding:3px 10px}
+.demo{height:190px;border-radius:18px;background:#141b45;box-shadow:inset 0 3px 12px rgba(0,0,0,.5);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;--s:40px}
+.demo .w{display:flex;gap:5px;align-items:center}
+.demo .lbl{position:absolute;top:18px;left:50%;transform:translateX(-50%);font:900 22px var(--head);color:#fff;padding:3px 14px;border-radius:30px;background:var(--pink);box-shadow:0 0 0 3px rgba(255,255,255,.25);opacity:0}
+.demo .pts{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:900 22px var(--head);color:#5dffb0;opacity:0}
+/* ek taşı demosu: EV + -LER → EVLER, taşlar senin olur */
+.d-ek .ek{animation:ekIn 5s infinite}
+.d-ek .nw{display:none}
+@keyframes ekIn{0%,12%{opacity:0;transform:translate(70px,60px) rotate(12deg)}28%{opacity:1;transform:none}40%{opacity:1;transform:none}48%,100%{opacity:0;transform:scale(.4)}}
+.d-ek .x{animation:xIn 5s infinite;opacity:0;width:0;margin-left:-5px;overflow:hidden}
+@keyframes xIn{0%,46%{opacity:0;width:0;margin-left:-5px}54%,92%{opacity:1;width:var(--s);margin-left:0}100%{opacity:0;width:0;margin-left:-5px}}
+.d-ek .o{animation:own 5s infinite}
+.d-ek .o.x{animation:xIn 5s infinite,own 5s infinite}
+@keyframes own{0%,56%{background:linear-gradient(160deg,#ffd0c8,#ff8a80)}64%,92%{background:linear-gradient(160deg,#7ff0e2,#19c3b1)}100%{background:linear-gradient(160deg,#ffd0c8,#ff8a80)}}
+.d-ek .lbl{animation:lb 5s infinite}.d-ek .pts{animation:lb 5s infinite}
+@keyframes lb{0%,54%{opacity:0;transform:translateX(-50%) scale(.5)}62%{opacity:1;transform:translateX(-50%) scale(1.1)}70%,90%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0}}
+.pts{transform:none!important}
+/* ek zinciri demosu: KİTAP + kendi harflerin L A R */
+.d-ch .n{animation:drop 5s infinite;opacity:0}
+.d-ch .n:nth-child(7){animation-delay:.15s}.d-ch .n:nth-child(8){animation-delay:.3s}
+@keyframes drop{0%,10%{opacity:0;transform:translateY(-80px) rotate(-12deg)}26%,90%{opacity:1;transform:none}100%{opacity:0}}
+.d-ch .o{animation:own 5s infinite}
+.d-ch .lbl{animation:lb 5s infinite}.d-ch .pts{animation:lb 5s infinite}
+/* kök kartı demosu */
+.kk{display:flex;flex-direction:column;align-items:center;gap:14px}
+.kk .word{font:900 30px var(--head);letter-spacing:.06em;color:#fff}
+.kk .parts{display:flex;gap:8px}
+.kk .parts span{padding:6px 12px;border-radius:10px;font:800 15px var(--head);line-height:1.1;text-align:center;opacity:0;animation:pIn 5s infinite}
+.kk .parts span small{display:block;font:600 11px var(--font);opacity:.8}
+.kk .parts .r{background:var(--paper);color:var(--ink)}
+.kk .parts .s{background:linear-gradient(160deg,#ff7ab8,#d6337f);color:#fff}
+.kk .parts span:nth-child(2){animation-delay:.5s}.kk .parts span:nth-child(3){animation-delay:1s}
+@keyframes pIn{0%,8%{opacity:0;transform:translateY(14px) scale(.8)}18%,88%{opacity:1;transform:none}100%{opacity:0}}
+@media (max-width:900px){.mech{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+
+/* özellik ızgarası */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:20px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.f .ic{font-size:30px;width:56px;height:56px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25)}
+.f h3{font-size:19px;margin:2px 0 4px}
+.f p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+@media (max-width:900px){.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.feat{grid-template-columns:1fr}}
+
+/* adımlar */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{padding:26px;border-radius:22px;background:linear-gradient(180deg,var(--panel2),var(--panel));position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:900 20px var(--head);color:var(--ink);background:linear-gradient(160deg,#fff6dc,#f0d9a0);box-shadow:0 4px 0 #b98a3a}
+.step h3{font-size:21px;margin:12px 0 6px}.step p{margin:0;color:var(--muted);font-size:15.5px}
+@media (max-width:800px){.steps{grid-template-columns:1fr}}
+
+/* harf puanları */
+.pts-t{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-top:34px}
+.pts-t div{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.05)}
+.pts-t em{font-style:normal;font:900 14px var(--head);color:var(--gold);min-width:30px}
+.pts-t .tl{--s:30px}
+
+/* galeri */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 24px;scrollbar-width:thin}
+.gal img{width:min(260px,64vw);flex:none;border-radius:22px;scroll-snap-align:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.7)}
+@media (min-width:1200px){.gal{justify-content:center}}
+
+/* çağrı */
+.cta{margin-top:20px;padding:clamp(36px,6vw,60px);border-radius:30px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(80% 140% at 50% 0%,rgba(255,95,162,.28),transparent 60%),linear-gradient(180deg,#3b2a8a,#1a2350);box-shadow:inset 0 0 0 2px rgba(255,194,61,.4)}
+.cta .icon{width:110px;height:110px;border-radius:26px;margin:0 auto 20px;box-shadow:0 16px 40px -10px rgba(0,0,0,.7)}
+.cta .lead{margin:12px auto 0}.cta .ctas{justify-content:center}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:14px;color:#dfe4ff}
+.links a:hover{background:rgba(0,0,0,.35)}
+footer{border-top:1px solid var(--line);margin-top:clamp(60px,9vw,100px);padding:30px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.d-ch .n,.kk .parts span,.d-ek .x{opacity:1;width:var(--s)}}
+@media (max-width:480px){.btn.soon{padding:0 14px;gap:8px}.btn.soon b{font-size:16px}.btn.soon svg{width:20px;height:20px}.demo{--s:34px}}
+
+/* FRAGMAN */
+.trailer{padding:clamp(56px,8vw,100px) 0 0}
+.trailer .sec-head{text-align:center;margin-bottom:36px}
+.player{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.player video{width:100%;height:100%;display:block;object-fit:cover}
+.player .play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+.player .play>span{width:clamp(72px,10vw,104px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffd56a,#ffc23d);box-shadow:0 0 0 10px rgba(255,255,255,.14),0 20px 50px -10px rgba(0,0,0,.6);animation:tpulse 2.2s ease-in-out infinite;transition:transform .2s}
+.player .play:hover>span{transform:scale(1.08)}
+.player .play svg{width:38%;height:38%;margin-left:8%;fill:#1a1430}
+.player .play em{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#fff;font-style:normal;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.player.on .play{display:none}
+@keyframes tpulse{0%,100%{box-shadow:0 0 0 10px rgba(255,255,255,.14),0 20px 50px -10px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 22px rgba(255,255,255,.04),0 20px 50px -10px rgba(0,0,0,.6)}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="home" href="../"><img src="../img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"></a>
+    <ul>
+      <li><a href="#farki"><span data-l="tr">Farkı</span><span data-l="en">What’s new</span></a></li>
+      <li><a href="#ozellikler"><span data-l="tr">Özellikler</span><span data-l="en">Features</span></a></li>
+      <li><a href="#galeri"><span data-l="tr">Galeri</span><span data-l="en">Gallery</span></a></li>
+      <li><a href="oyna/"><span data-l="tr">Oyna</span><span data-l="en">Play</span></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language"><button data-set="tr">TR</button><button data-set="en">EN</button></div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="pat"></div>
+  <div class="rain" id="rain"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span data-l="tr">İlen Games'in yeni oyunu</span><span data-l="en">The new game from İlen Games</span></div>
+      <div class="logo" aria-label="Harf Çarşısı"><div class="row"><span class="tl"><b>H</b><i>5</i></span><span class="tl"><b>A</b><i>1</i></span><span class="tl"><b>R</b><i>1</i></span><span class="tl"><b>F</b><i>6</i></span></div><div class="row r2"><span class="tl"><b>Ç</b><i>4</i></span><span class="tl"><b>A</b><i>1</i></span><span class="tl"><b>R</b><i>1</i></span><span class="tl"><b>Ş</b><i>4</i></span><span class="tl"><b>I</b><i>1</i></span><span class="tl"><b>S</b><i>2</i></span><span class="tl"><b>I</b><i>1</i></span></div></div>
+      <h1><span data-l="tr">KUR · EKLE · KATLA</span><span data-l="en">BUILD · SUFFIX · MULTIPLY</span></h1>
+      <p class="lead"><span data-l="tr">Türkçenin eklerle oynanan kelime oyunu. Kelimeni kur, rakibin kelimesine <b>ek getir</b>: EV, EVLER olur, taşlar senin olur, puan katlanır.</span><span data-l="en">A Turkish word game played with suffixes. Build your word, then <b>add a suffix</b> to your rival’s: EV becomes EVLER, the tiles turn yours and the score multiplies.</span></p>
+      <div class="ctas">
+        <a class="btn pri" href="oyna/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><span><small data-l="tr">Ücretsiz · indirmeden</small><small data-l="en">Free · no download</small><b data-l="tr">Tarayıcıda oyna</b><b data-l="en">Play in browser</b></span></a>
+        <span class="btn ghost soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .4.4.6.7.4l10.6-9.4a.5.5 0 0 0 0-.8L4.7 2.2c-.3-.2-.7 0-.7.4Zm12.8 7.1 2.9 1.7c.4.2.4.8 0 1.1l-2.9 1.7-2.6-2.3 2.6-2.2Z"/></svg><span><small data-l="tr">Yakında</small><small data-l="en">Coming soon</small><b>Google Play</b></span></span>
+      </div>
+      <div class="chips"><span data-l="tr">🇹🇷 Türkçe sözlük</span><span data-l="en">🇹🇷 Turkish dictionary</span><span data-l="tr">🤖 Botlara ya da arkadaşına karşı</span><span data-l="en">🤖 Against bots or friends</span><span data-l="tr">👤 Hesap gerekmez</span><span data-l="en">👤 No account needed</span></div>
+    </div>
+    <div class="phone rv">
+      <div class="scr" id="scr">
+        <img class="on" src="../img/harf-carsisi/tr-3.jpg" alt="">
+        <img src="../img/harf-carsisi/tr-2.jpg" alt="" loading="lazy">
+        <img src="../img/harf-carsisi/tr-4.jpg" alt="" loading="lazy">
+        <img src="../img/harf-carsisi/tr-5.jpg" alt="" loading="lazy">
+        <img src="../img/harf-carsisi/tr-6.jpg" alt="" loading="lazy">
+        <img src="../img/harf-carsisi/tr-1.jpg" alt="" loading="lazy">
+      </div>
+      <div class="badge"><span data-l="tr">🧩 <b>Ek getir:</b> KALEM + DE = KALEMDE, taşlar artık senin!</span><span data-l="en">🧩 <b>Add a suffix:</b> KALEM + DE = KALEMDE, and the tiles are yours!</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="farki">
+  <div class="pat"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv"><span data-l="tr">Harf Çarşısı'nı farklı kılan</span><span data-l="en">What makes Harf Çarşısı different</span></div>
+      <h2 class="rv d1"><span data-l="tr">Türkçenin gücü: ekler</span><span data-l="en">The power of Turkish: suffixes</span></h2>
+      <p class="lead rv d2"><span data-l="tr">Türkçede bir kelime eklerle büyür. Harf Çarşısı bu yüzden yalnızca kelime kurmakla bitmez: tahtadaki her kelime uzatılmayı bekler.</span><span data-l="en">In Turkish, words grow with suffixes. That is why Harf Çarşısı does not end with building words: every word on the board is waiting to be extended.</span></p>
+    </div>
+    <div class="mech">
+      <div class="mcard rv">
+        <span class="tag" data-l="tr">YENİ KURAL</span><span class="tag" data-l="en">NEW RULE</span>
+        <div class="demo d-ek"><div class="w"><span class="tl o"><b>E</b><i>1</i></span><span class="tl o"><b>V</b><i>6</i></span><span class="tl o x"><b>L</b><i>1</i></span><span class="tl o x"><b>E</b><i>1</i></span><span class="tl o x"><b>R</b><i>1</i></span><span class="ek">-LER</span></div><div class="lbl">×2</div></div>
+        <h3><span data-l="tr">🧩 Ek taşı</span><span data-l="en">🧩 Suffix tiles</span></h3>
+        <p><span data-l="tr">Kelimeni kurduktan sonra pembe ek taşınla tahtadaki herhangi bir kelimeyi uzat: EV + LER = EVLER. Ek hamlesi iki kat puan getirir ve rakibin taşları senin olur.</span><span data-l="en">After your word, use a pink suffix tile on any word on the board: EV + LER = EVLER. The suffix move scores double and your rival’s tiles become yours.</span></p>
+      </div>
+      <div class="mcard rv d1">
+        <span class="tag" data-l="tr">YENİ KURAL</span><span class="tag" data-l="en">NEW RULE</span>
+        <div class="demo d-ch" style="--s:31px"><div class="w"><span class="tl o"><b>K</b><i>1</i></span><span class="tl o"><b>İ</b><i>1</i></span><span class="tl o"><b>T</b><i>2</i></span><span class="tl o"><b>A</b><i>1</i></span><span class="tl o"><b>P</b><i>4</i></span><span class="tl mine n"><b>L</b><i>1</i></span><span class="tl mine n"><b>A</b><i>1</i></span><span class="tl mine n"><b>R</b><i>1</i></span></div><div class="lbl">×1,5</div></div>
+        <h3><span data-l="tr">🔗 Ek zinciri</span><span data-l="en">🔗 Suffix chain</span></h3>
+        <p><span data-l="tr">Tahtadaki bir kelimenin sonuna kendi harflerinle ek koy: KİTAP → KİTAPLAR. Kelime ×1,5 puan getirir, kök kelimenin taşları da senin olur.</span><span data-l="en">Add a suffix to a word on the board with your own letters: KİTAP → KİTAPLAR. The word scores ×1.5 and the root’s tiles become yours.</span></p>
+      </div>
+      <div class="mcard rv d2">
+        <div class="demo"><div class="kk"><div class="word">KİTAPLARIMIZ</div><div class="parts"><span class="r">KİTAP<small><span data-l="tr">kök</span><span data-l="en">root</span></small></span><span class="s">+LAR<small><span data-l="tr">çoğul</span><span data-l="en">plural</span></small></span><span class="s">+IMIZ<small><span data-l="tr">bizim</span><span data-l="en">our</span></small></span></div></div></div>
+        <h3><span data-l="tr">🔍 Kökünü gör</span><span data-l="en">🔍 See the root</span></h3>
+        <p><span data-l="tr">Tahtadaki her kelimeye dokun: kökü ve ekleri anlamlarıyla açılır. Oynarken Türkçenin nasıl kurulduğunu keşfet.</span><span data-l="en">Tap any word on the board to split it into its root and suffixes, each with its meaning. Discover how Turkish is built while you play.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="ozellikler">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv"><span data-l="tr">Özellikler</span><span data-l="en">Features</span></div>
+      <h2 class="rv d1"><span data-l="tr">Çarşıda her gün yeni bir kelime</span><span data-l="en">A new word in the bazaar every day</span></h2>
+    </div>
+    <div class="feat"><div class="f rv"><div class="ic">📅</div><div><h3><span data-l="tr">Günün Bulmacası</span><span data-l="en">Daily Puzzle</span></h3><p><span data-l="tr">Herkese aynı harfler, 6 hamle. Puanına göre 1–3 yıldız; her gün çöz, serini büyüt, sonucunu renkli karelerle paylaş.</span><span data-l="en">Everyone gets the same letters and 6 moves. Earn 1–3 stars, grow your daily streak and share your result as colored squares.</span></p></div></div><div class="f rv d1"><div class="ic">🏆</div><div><h3><span data-l="tr">Haftalık Lig</span><span data-l="en">Weekly League</span></h3><p><span data-l="tr">Haftanın günlük bulmaca puanları toplanır, pazartesi yeni hafta başlar. Çarşının ustalarıyla aynı sıralamada yarış.</span><span data-l="en">Your daily puzzle scores add up through the week; a new week starts on Monday. Climb the board against the bazaar masters.</span></p></div></div><div class="f rv d2"><div class="ic">⏱️</div><div><h3><span data-l="tr">Hızlı Düello</span><span data-l="en">Speed Duel</span></h3><p><span data-l="tr">Hamle başına 60 ya da 30 saniye. Süre dolarsa sıra rakibe geçer; son saniyelerde tik tak başlar.</span><span data-l="en">60 or 30 seconds per move. When time runs out the turn passes; the clock starts ticking in the final seconds.</span></p></div></div><div class="f rv"><div class="ic">👑</div><div><h3><span data-l="tr">Dörtlü Meydan</span><span data-l="en">Four-Player Square</span></h3><p><span data-l="tr">Üç rakiple 11×11 tahtada. Her rakibin kendi oyun tarzı var: kimi temkinli, kimi atak.</span><span data-l="en">Take on three rivals on an 11×11 board. Each has a style of their own: some careful, some aggressive.</span></p></div></div><div class="f rv d1"><div class="ic">👥</div><div><h3><span data-l="tr">Arkadaşla</span><span data-l="en">Pass and Play</span></h3><p><span data-l="tr">Aynı telefonda 2–4 kişi sırayla oynar. Sıra değişince harfler gizlenir, telefon sıradakine geçer.</span><span data-l="en">2–4 players take turns on one phone. Letters hide between turns so nobody peeks.</span></p></div></div><div class="f rv d2"><div class="ic">🎯</div><div><h3><span data-l="tr">Hamle isabeti</span><span data-l="en">Move accuracy</span></h3><p><span data-l="tr">Oyun sonunda hamlelerinin en iyi olası hamleye ne kadar yakın olduğunu ve kaçırdığın en büyük fırsatı gör.</span><span data-l="en">After each game, see how close your moves came to the best possible play and the biggest chance you missed.</span></p></div></div><div class="f rv"><div class="ic">💡</div><div><h3><span data-l="tr">İpucu ve puan dökümü</span><span data-l="en">Hints and score breakdown</span></h3><p><span data-l="tr">İpucu en iyi hamleyi tahtaya dizer. Puana dokun, hesabı gör: harfler, kareler, katlar.</span><span data-l="en">A hint lays out the best move on the board. Tap any score to see how it adds up: letters, squares, multipliers.</span></p></div></div><div class="f rv d1"><div class="ic">🔤</div><div><h3><span data-l="tr">Kalan harfler</span><span data-l="en">Letters left</span></h3><p><span data-l="tr">Torbaya dokun: henüz görmediğin harfler ve sayıları, sesli ve sessiz dengesiyle birlikte.</span><span data-l="en">Tap the bag to see the letters you have not seen yet, with the vowel and consonant balance.</span></p></div></div><div class="f rv d2"><div class="ic">🏅</div><div><h3><span data-l="tr">Seviye ve rozetler</span><span data-l="en">Levels and badges</span></h3><p><span data-l="tr">Her oyun XP kazandırır. Ek Ustası, Yedi Harf, Meydanın Sahibi gibi 12 rozeti topla.</span><span data-l="en">Every game earns XP. Collect 12 badges like Suffix Master, Seven Letters and Lord of the Square.</span></p></div></div><div class="f rv"><div class="ic">🎓</div><div><h3><span data-l="tr">Oynayarak öğren</span><span data-l="en">Learn by playing</span></h3><p><span data-l="tr">İlk açılışta kısa, baloncuklu bir tanıtım: neye nereden basacağını adım adım gösterir.</span><span data-l="en">A short guided intro on first launch shows you exactly where to tap, step by step.</span></p></div></div><div class="f rv d1"><div class="ic">🔊</div><div><h3><span data-l="tr">Ahşap taş sesleri</span><span data-l="en">Wooden tile sounds</span></h3><p><span data-l="tr">Taşlar ahşap gibi tıkırdar, kelimeler marimba notalarıyla onaylanır. Tümü oyunun içinde üretilen özgün sesler.</span><span data-l="en">Tiles click like wood and words are confirmed with marimba notes. All original sounds generated in the game.</span></p></div></div><div class="f rv d2"><div class="ic">💾</div><div><h3><span data-l="tr">Kaldığın yerden</span><span data-l="en">Pick up where you left</span></h3><p><span data-l="tr">Oyun her hamlede kaydedilir. Kapat, sonra devam et. Hesap gerekmez.</span><span data-l="en">Your game saves on every move. Close it and carry on later. No account needed.</span></p></div></div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv"><span data-l="tr">Nasıl oynanır</span><span data-l="en">How to play</span></div>
+      <h2 class="rv d1"><span data-l="tr">Üç adımda çarşının ustası</span><span data-l="en">Master of the bazaar in three steps</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3><span data-l="tr">Kur</span><span data-l="en">Build</span></h3><p><span data-l="tr">Harfe dokun, sonra kareye. İlk kelime ortadaki ★ kareden geçer; sonrakiler tahtadaki harflere değer.</span><span data-l="en">Tap a letter, then a square. The first word crosses the ★ in the middle; the rest connect to letters on the board.</span></p></div>
+      <div class="step rv d1"><h3><span data-l="tr">Ekle</span><span data-l="en">Suffix</span></h3><p><span data-l="tr">Bonus hamlede ek taşınla bir kelimeyi uzat. Ünlü uyumu kendiliğinden: -LAR, EV için -LER olur.</span><span data-l="en">In the bonus move, extend a word with a suffix tile. Vowel harmony is automatic: -LAR becomes -LER for EV.</span></p></div>
+      <div class="step rv d2"><h3><span data-l="tr">Katla</span><span data-l="en">Multiply</span></h3><p><span data-l="tr">Renkli kareler puanı katlar: ×2 HARF, ×2 KELİME, ×3 KELİME. 7 harfin hepsini kullanırsan +30.</span><span data-l="en">Colored squares multiply your score: ×2 LETTER, ×2 WORD, ×3 WORD. Use all 7 letters for +30.</span></p></div>
+    </div>
+    <div class="pts-t rv"><div><em>1</em><span class="tl"><b>A</b><i>1</i></span><span class="tl"><b>E</b><i>1</i></span><span class="tl"><b>İ</b><i>1</i></span><span class="tl"><b>I</b><i>1</i></span><span class="tl"><b>L</b><i>1</i></span><span class="tl"><b>R</b><i>1</i></span><span class="tl"><b>N</b><i>1</i></span><span class="tl"><b>K</b><i>1</i></span></div><div><em>2</em><span class="tl"><b>M</b><i>2</i></span><span class="tl"><b>T</b><i>2</i></span><span class="tl"><b>D</b><i>2</i></span><span class="tl"><b>S</b><i>2</i></span><span class="tl"><b>U</b><i>2</i></span></div><div><em>3</em><span class="tl"><b>Y</b><i>3</i></span><span class="tl"><b>Z</b><i>3</i></span><span class="tl"><b>O</b><i>3</i></span><span class="tl"><b>Ü</b><i>3</i></span><span class="tl"><b>B</b><i>3</i></span></div><div><em>4</em><span class="tl"><b>Ş</b><i>4</i></span><span class="tl"><b>Ç</b><i>4</i></span><span class="tl"><b>C</b><i>4</i></span><span class="tl"><b>P</b><i>4</i></span></div><div><em>5</em><span class="tl"><b>G</b><i>5</i></span><span class="tl"><b>Ğ</b><i>5</i></span><span class="tl"><b>H</b><i>5</i></span></div><div><em>6</em><span class="tl"><b>F</b><i>6</i></span><span class="tl"><b>V</b><i>6</i></span><span class="tl"><b>Ö</b><i>6</i></span></div><div><em>10</em><span class="tl"><b>J</b><i>10</i></span></div></div>
+  </div>
+</section>
+
+<section class="sec alt" id="galeri" style="padding-bottom:30px">
+  <div class="wrap"><div class="sec-head" style="margin-bottom:28px">
+    <div class="eyebrow rv"><span data-l="tr">Galeri</span><span data-l="en">Gallery</span></div>
+    <h2 class="rv d1"><span data-l="tr">Oyundan kareler</span><span data-l="en">Inside the game</span></h2>
+  </div></div>
+  <div class="gal" id="gal"><img src="../img/harf-carsisi/tr-1.jpg" alt="Harf Çarşısı" loading="lazy" width="540" height="960"><img src="../img/harf-carsisi/tr-2.jpg" alt="Harf Çarşısı" loading="lazy" width="540" height="960"><img src="../img/harf-carsisi/tr-3.jpg" alt="Harf Çarşısı" loading="lazy" width="540" height="960"><img src="../img/harf-carsisi/tr-4.jpg" alt="Harf Çarşısı" loading="lazy" width="540" height="960"><img src="../img/harf-carsisi/tr-5.jpg" alt="Harf Çarşısı" loading="lazy" width="540" height="960"><img src="../img/harf-carsisi/tr-6.jpg" alt="Harf Çarşısı" loading="lazy" width="540" height="960"><img src="../img/harf-carsisi/tr-7.jpg" alt="Harf Çarşısı" loading="lazy" width="540" height="960"></div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="cta rv">
+      <div class="pat"></div>
+      <img class="icon" src="../img/harf-carsisi/icon-512.png" alt="Harf Çarşısı" width="512" height="512" loading="lazy">
+      <h2><span data-l="tr">Çarşı açıldı</span><span data-l="en">The bazaar is open</span></h2>
+      <p class="lead"><span data-l="tr">Harf Çarşısı'nı şimdi tarayıcında ücretsiz oyna. Android sürümü çok yakında.</span><span data-l="en">Play Harf Çarşısı free in your browser now. The Android version is coming very soon.</span></p>
+      <div class="ctas"><a class="btn pri" href="oyna/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><b data-l="tr">Hemen oyna</b><b data-l="en">Play now</b></a></div>
+      <div class="links">
+        <a href="harf-carsisi-basin-kiti.zip" download><span data-l="tr">⬇️ Basın kiti (ikon, banner, ekran görüntüleri)</span><span data-l="en">⬇️ Press kit (icon, banner, screenshots)</span></a>
+        <a href="privacy/"><span data-l="tr">🛡️ Gizlilik politikası</span><span data-l="en">🛡️ Privacy policy</span></a>
+        <a href="../mozaika/"><span data-l="tr">🧩 Mozaika'yı da keşfet</span><span data-l="en">🧩 Discover Mozaika too</span></a>
+        <a href="../cargo-empire/"><span data-l="tr">🚚 Cargo Empire'ı da keşfet</span><span data-l="en">🚚 Discover Cargo Empire too</span></a>
+      </div>
+      <p class="lead" style="font-size:13px;margin-top:22px;opacity:.75"><span data-l="tr">Sözlük verisi: TRmorph (MIT), hunspell-tr (MPL-2.0), FrequencyWords (CC BY-SA 4.0).</span><span data-l="en">Dictionary data: TRmorph (MIT), hunspell-tr (MPL-2.0), FrequencyWords (CC BY-SA 4.0).</span></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 İlen Games · İstanbul</span>
+    <nav>
+      <a href="../">İlen Games</a>
+      <a href="privacy/"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
+      <a href="mailto:ilengames.dev@gmail.com"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var STAR = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'><path d='M55 7 L65 45 L103 55 L65 65 L55 103 L45 65 L7 55 L45 45Z' fill='none' stroke='white' stroke-width='3'/></svg>";
+  document.documentElement.style.setProperty('--motif', 'url("data:image/svg+xml,' + encodeURIComponent(STAR) + '")');
+  // düşen harf taşları
+  var rain = document.getElementById('rain'), A = 'AEİKLMNRSTYÇŞĞÖÜ', P = {A:1,E:1,İ:1,K:1,L:1,M:2,N:1,R:1,S:2,T:2,Y:3,Ç:4,Ş:4,Ğ:5,Ö:6,Ü:3};
+  for (var i = 0; i < 14; i++) { var c = A[(i * 7) % A.length], t = document.createElement('span'); t.className = 'tl';
+    var s = 22 + (i * 7) % 24; t.innerHTML = '<b>' + c + '</b><i>' + P[c] + '</i>';
+    t.style.cssText = '--s:' + s + 'px;left:' + ((i * 67) % 100) + '%;--d:' + (10 + (i * 3) % 9) + 's;--dl:-' + ((i * 1.9) % 13) + 's;--r:' + (i % 2 ? 260 : -220) + 'deg';
+    rain.appendChild(t); }
+  // telefon ekranı slayt gösterisi
+  var imgs = document.querySelectorAll('#scr img'), k = 0;
+  setInterval(function(){ imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); }, 2600);
+  var nav = document.getElementById('nav');
+  addEventListener('scroll', function(){ nav.classList.toggle('solid', scrollY > 30); }, {passive: true});
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold: .12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  var saved; try { saved = localStorage.getItem('ilen-site-lang'); } catch (e) {}
+  var lang = saved || ((navigator.language || 'en').slice(0, 2) === 'tr' ? 'tr' : 'en');
+  function setLang(l){ document.documentElement.lang = l;
+    document.querySelectorAll('[data-set]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === l); });
+    try { localStorage.setItem('ilen-site-lang', l); } catch (e) {} }
+  document.querySelectorAll('[data-set]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
