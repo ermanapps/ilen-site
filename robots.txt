@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /deneme/
 Allow: /
 
 Sitemap: https://ilengames.com/sitemap.xml
