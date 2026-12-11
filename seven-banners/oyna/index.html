@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a10">
+<meta name="robots" content="noindex">
+<title>Seven Banners — İlen Games</title>
+<meta name="description" content="Seven Banners: tarihin yedi seçkin savaşçısıyla izometrik aksiyon RPG. Tarayıcıda ücretsiz oyna. Play free in your browser.">
+<meta property="og:title" content="Seven Banners · Tarayıcıda oyna"><meta property="og:image" content="https://ilengames.com/img/seven-banners/og.jpg"><meta property="og:url" content="https://ilengames.com/seven-banners/oyna/">
+<link rel="canonical" href="https://ilengames.com/seven-banners/">
+<link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-D3U1QIE8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-InnhRjHL.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vig"></div><div id="ultfx"></div><div id="hurt"></div>
+<div id="labels"></div>
+<div id="stick"><div id="knob"></div></div>
+
+<!-- HUD -->
+<div id="hud" class="hide">
+  <div id="topL">
+    <div id="lvl">1</div>
+    <div class="bars">
+      <div class="bar hp"><i id="hpF"></i><span id="hpT"></span></div>
+      <div class="bar zl"><i id="zlF"></i><span id="zlT"></span></div>
+      <div class="bar xp"><i id="xpF"></i></div>
+    </div>
+  </div>
+  <div id="buffs"></div>
+  <div id="combo" class="hide"><b>0</b><span></span></div>
+  <div id="topR">
+    <div id="floorName"></div><div id="mods"></div><div id="evt" class="hide"></div>
+    <div class="row"><span id="gold">0</span>
+      <button class="ib" id="bInv" aria-label="Çanta">🎒<b id="invDot" class="dot hide"></b></button>
+      <button class="ib" id="bSk" aria-label="Yetenekler">✦<b id="skDot" class="dot hide"></b></button>
+      <button class="ib" id="bPause" aria-label="Duraklat">❚❚</button></div>
+    <canvas id="mini" width="220" height="220"></canvas>
+  </div>
+  <div id="tgt" class="hide"><b id="tgtN"></b><div class="bar"><i id="tgtF"></i></div></div>
+  <canvas id="bigmap" class="hide" width="640" height="640"></canvas>
+  <div id="bossBar" class="hide"><div id="bossName"></div><div class="bar"><i id="bossF"></i></div></div>
+  <div id="acts">
+    <button class="sk" id="s1"><span class="ic"></span><i class="cd"></i><kbd>1</kbd></button>
+    <button class="sk" id="s2"><span class="ic"></span><i class="cd"></i><kbd>2</kbd></button>
+    <button class="sk" id="s3"><span class="ic"></span><i class="cd"></i><kbd>3</kbd></button>
+    <button class="sk pot" id="sPot"><span class="ic">⚱</span><b id="potN">0</b><kbd>Q</kbd></button>
+    <button class="sk mv" id="sRoll" aria-label="Takla"><span class="ic"><svg viewBox="0 0 48 48"><path d="M10 30a14 14 0 1 1 22 8" fill="none" stroke="#9fe8ff" stroke-width="4" stroke-linecap="round"/><path d="M28 34l6 5-8 3z" fill="#9fe8ff"/><circle cx="24" cy="24" r="4" fill="#e9f6ff"/><path d="M4 40h12M8 34h8" stroke="#9fe8ff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/></svg></span><i class="cd"></i><kbd>⇧</kbd></button>
+    <button class="sk mv" id="sJump" aria-label="Sıçra"><span class="ic"><svg viewBox="0 0 48 48"><path d="M24 30V8M16 16l8-8 8 8" fill="none" stroke="#ffd27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40l6-4M40 40l-6-4M24 42v-4M14 44h20" stroke="#ffb050" stroke-width="3" stroke-linecap="round"/></svg></span><i class="cd"></i><kbd>F</kbd></button>
+    <button class="sk ult hide" id="sUlt" aria-label="Destan"><span class="ic">✦</span><i class="uf"></i><kbd>R</kbd></button>
+    <button class="sk atk" id="sAtk"><span class="ic"></span></button>
+  </div>
+  <button id="descend" class="hide"></button>
+  <button id="trade" class="hide"></button>
+  <div id="toasts"></div>
+</div>
+
+<div id="ovl"></div>
+<div id="tip" class="hide"></div>
+
+<div id="loading">
+  <div id="embers" aria-hidden="true"></div>
+  <div id="studio"><div class="lgw"><img src="./ilen-logo.png" alt="İlen Games"><i class="shine" style="-webkit-mask-image:url(./ilen-logo.png);mask-image:url(./ilen-logo.png)"></i></div><small id="presents">SUNAR</small></div>
+  <div id="titleC" class="wait">
+    <div class="ttlw"><img src="./logo.webp" alt="Seven Banners" width="700" height="263"><i class="shine" style="-webkit-mask-image:url(./logo.webp);mask-image:url(./logo.webp)"></i></div>
+    <div class="tg" id="tagL">Yedi savaşçı · tek başına</div>
+    <div class="lb"><i id="lbF"></i></div><div id="lbT"></div>
+  </div>
+</div>
+</body>
+</html>
