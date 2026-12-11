@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>İlen Games · Cargo Empire, Mozaika, Riftlords ve Harf Çarşısı</title>
+<title>İlen Games · Independent Game Studio · Istanbul</title>
 <meta name="description" content="İlen Games: İstanbul'dan bağımsız mobil oyun stüdyosu. Oyunlarımız: Cargo Empire (lojistik tycoon), Mozaika (Türk çinisi temalı blok bulmaca), Riftlords (çağlar arası kart savaşı) ve Harf Çarşısı (eklerle oynanan Türkçe kelime oyunu).">
 <meta name="theme-color" content="#0b1520">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ilengames.com/">
-<meta property="og:title" content="İlen Games · Cargo Empire, Mozaika, Riftlords ve Harf Çarşısı">
+<meta property="og:title" content="İlen Games · Independent Game Studio · Istanbul">
 <meta property="og:description" content="İstanbul'dan dünyaya mobil oyunlar: Cargo Empire, Mozaika, Riftlords ve Harf Çarşısı.">
 <meta property="og:image" content="https://ilengames.com/img/cargo-empire.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -258,7 +258,7 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .contact .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(142,203,255,.1);color:var(--sky)}
 .contact .ic svg{width:24px;height:24px}
 .contact b{display:block}
-.contact small{color:var(--muted);word-break:break-all}
+.contact small{color:var(--muted);overflow-wrap:anywhere}
 .contact .arr{color:var(--dim);font-size:20px}
 @media (max-width:860px){.studio{grid-template-columns:1fr}}
 
@@ -411,6 +411,24 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
   .rv{opacity:1;translate:none}
   html{scroll-behavior:auto}
 }
+
+/* kurumsal: menü düğmesi, rakamlar bandı, çok sütunlu alt bilgi */
+.nav ul a.navcta{color:#1d1203;background:linear-gradient(180deg,#ffc94d,#ff9f1c);margin-left:6px}
+.nav ul a.navcta:hover{color:#1d1203;filter:brightness(1.06)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 clamp(56px,8vw,88px);border-radius:var(--r);background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.facts>div{padding:26px 22px;text-align:center;box-shadow:inset -1px 0 0 var(--line)}
+.facts>div:last-child{box-shadow:none}
+.facts b{display:block;font:800 clamp(38px,5vw,54px)/1 var(--head);color:var(--acc);letter-spacing:.01em}
+.facts span{display:block;margin-top:8px;color:var(--muted);font-size:15px;line-height:1.35}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>div:nth-child(2){box-shadow:inset 0 -1px 0 var(--line)}.facts>div:nth-child(1){box-shadow:inset -1px -1px 0 var(--line)}.facts>div:nth-child(3){box-shadow:inset -1px 0 0 var(--line)}}
+footer .fcols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;align-items:start}
+footer .fb img{height:52px;width:auto}
+footer .fb p{margin:14px 0 0;color:var(--muted);max-width:300px;font-size:15px}
+footer .fcols nav{display:flex;flex-direction:column;gap:9px}
+footer h4{margin:0 0 6px;font:700 12px var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--fg)}
+footer .fbot{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
+@media (max-width:860px){footer .fcols{grid-template-columns:repeat(3,minmax(0,1fr))}footer .fb{grid-column:1/-1}}
+@media (max-width:520px){footer .fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}}
 </style>
 </head>
 <body>
@@ -420,12 +438,11 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
     <a class="logo" href="#top" aria-label="İlen Games"><img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"></a>
     <ul>
       <li><a href="#oyunlar"><span data-l="tr">Oyunlarımız</span><span data-l="en">Our games</span></a></li>
-      <li><a href="cargo-empire/">Cargo Empire</a></li>
-      <li><a href="mozaika/">Mozaika</a></li>
-      <li><a href="cag-kirigi/">Riftlords</a></li>
-      <li><a class="navnew" href="harf-carsisi/">Harf Çarşısı <em data-l="tr">YENİ</em><em data-l="en">NEW</em></a></li>
-      <li><a href="#yaklasim"><span data-l="tr">Yaklaşım</span><span data-l="en">Approach</span></a></li>
       <li><a href="#studyo"><span data-l="tr">Stüdyo</span><span data-l="en">Studio</span></a></li>
+      <li><a href="#yaklasim"><span data-l="tr">Yaklaşım</span><span data-l="en">Approach</span></a></li>
+      <li><a href="#iletisim"><span data-l="tr">Basın</span><span data-l="en">Press</span></a></li>
+      <li><a href="legal/"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a></li>
+      <li><a class="navcta" href="#iletisim"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a></li>
     </ul>
     <div class="lang" role="group" aria-label="Language"><button data-set="tr">TR</button><button data-set="en">EN</button></div>
   </div>
@@ -697,6 +714,12 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
 <!-- DEĞERLER -->
 <section class="sec alt" id="yaklasim">
   <div class="wrap">
+    <div class="facts rv" aria-label="İlen Games">
+      <div><b>4</b><span data-l="tr">oyun, hepsi tarayıcıda oynanabilir</span><span data-l="en">games, all playable in your browser</span></div>
+      <div><b>8</b><span data-l="tr">dile kadar yerelleştirme</span><span data-l="en">languages supported</span></div>
+      <div><b>3</b><span data-l="tr">platform: Android, iOS, web</span><span data-l="en">platforms: Android, iOS, web</span></div>
+      <div><b>2026</b><span data-l="tr">İstanbul’da kuruldu</span><span data-l="en">founded in Istanbul</span></div>
+    </div>
     <div class="sec-head">
       <div class="eyebrow rv"><span data-l="tr">Yaklaşımımız</span><span data-l="en">Our approach</span></div>
       <h2 class="rv d1"><span data-l="tr">Nasıl oyun yapıyoruz</span><span data-l="en">How we make games</span></h2>
@@ -704,7 +727,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
     <div class="grid">
       <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3><span data-l="tr">Zamanına saygı</span><span data-l="en">Respect for your time</span></h3><p><span data-l="tr">Kısa molada da uzun akşamda da keyif veren, adil ve dürüst tasarlanmış oyunlar.</span><span data-l="en">Games that are fun in a short break or a long evening, designed fairly and honestly.</span></p></div>
       <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div><h3><span data-l="tr">Özgün fikirler</span><span data-l="en">Original ideas</span></h3><p><span data-l="tr">Kendi mekaniklerimizi ve kendi görsel dilimizi kuruyoruz; Anadolu'dan ilham alıp dünyaya anlatıyoruz.</span><span data-l="en">We build our own mechanics and visual language, inspired by Anatolia and told to the world.</span></p></div>
-      <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3><span data-l="tr">İlk günden küresel</span><span data-l="en">Global from day one</span></h3><p><span data-l="tr">Her oyun çok dilli çıkar; Android, iOS ve web'de aynı özenle oyuncuya ulaşır.</span><span data-l="en">Every game launches multilingual and reaches players on Android, iOS and the web with the same care.</span></p></div>
+      <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3><span data-l="tr">İlk günden küresel</span><span data-l="en">Global from day one</span></h3><p><span data-l="tr">Oyunlarımızı sekiz dile kadar yerelleştiriyor; Android, iOS ve web'de aynı özenle oyuncuya ulaştırıyoruz.</span><span data-l="en">We localize our games into up to eight languages and bring them to Android, iOS and the web with the same care.</span></p></div>
     </div>
   </div>
 </section>
@@ -718,14 +741,14 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
         <div class="eyebrow" style="margin-bottom:10px"><span data-l="tr">Stüdyo</span><span data-l="en">Studio</span></div>
         <h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:16px"><span data-l="tr">İstanbul'dan dünyaya oyunlar</span><span data-l="en">Games for the world, made in Istanbul</span></h2>
         <p><span data-l="tr">İlen Games, 2026 yılında İstanbul'da kurulmuş bağımsız bir mobil oyun stüdyosudur. Amacımız; farklı kültürlerden ve her yaştan oyuncuya hitap eden, kolay öğrenilen ve uzun süre keyif veren oyunlar geliştirmektir.</span><span data-l="en">İlen Games is an independent mobile game studio founded in Istanbul in 2026. Our mission is to create games that are easy to learn and lasting to enjoy, built for players of every culture and age.</span></p>
-        <p><span data-l="tr">Çalışmalarımızı üç temel ilke üzerine kuruyoruz: oyuncunun zamanına saygı, adil ve şeffaf bir oyun ekonomisi, ilk günden itibaren küresel erişim. Her oyunumuz sekiz dilde, dünyanın dört bir yanındaki oyunculara aynı özenle ulaşır.</span><span data-l="en">Our work rests on three principles: respect for the player's time, a fair and transparent game economy, and global reach from day one. Every title launches in eight languages, crafted with the same care for players everywhere.</span></p>
+        <p><span data-l="tr">Çalışmalarımızı üç temel ilke üzerine kuruyoruz: oyuncunun zamanına saygı, adil ve şeffaf bir oyun ekonomisi, ilk günden itibaren küresel erişim. Oyunlarımız sekiz dile kadar yerelleştirilir ve dünyanın dört bir yanındaki oyunculara aynı özenle ulaşır.</span><span data-l="en">Our work rests on three principles: respect for the player's time, a fair and transparent game economy, and global reach from day one. Our games are localized into up to eight languages, crafted with the same care for players everywhere.</span></p>
         <p style="color:var(--acc);font-weight:700"><span data-l="tr">Cargo Empire, Mozaika, Riftlords ve Harf Çarşısı ile bu yolculuğa başlıyoruz. Sizi de aramızda görmekten mutluluk duyarız.</span><span data-l="en">Cargo Empire, Mozaika, Riftlords and Harf Çarşısı mark the beginning of our journey. We'd love for you to be part of it.</span></p>
       </div>
-      <div class="contact">
-        <a class="rv d1" href="mailto:ilengames.dev@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b><span data-l="tr">Destek ve iletişim</span><span data-l="en">Support and contact</span></b><small>ilengames.dev@gmail.com</small></span><span class="arr">›</span></a>
-        <a class="rv d2" href="privacy/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span><span><b><span data-l="tr">Gizlilik politikası</span><span data-l="en">Privacy policy</span></b><small>Cargo Empire</small></span><span class="arr">›</span></a>
-        <a class="rv d2" href="mozaika/privacy/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span><span><b><span data-l="tr">Gizlilik politikası</span><span data-l="en">Privacy policy</span></b><small>Mozaika</small></span><span class="arr">›</span></a>
-        <a class="rv d3" href="img/ilen-games-logo.png" download><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span><span><b><span data-l="tr">Basın kiti</span><span data-l="en">Press kit</span></b><small><span data-l="tr">Logo ve oyun görseli</span><span data-l="en">Logo and key art</span></small></span><span class="arr">›</span></a>
+      <div class="contact" id="iletisim">
+        <a class="rv d1" href="mailto:ilengames.dev@gmail.com?subject=Support%20%2F%20Destek"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b><span data-l="tr">Destek ve iletişim</span><span data-l="en">Support and contact</span></b><small>ilengames.dev@gmail.com</small></span><span class="arr">›</span></a>
+        <a class="rv d1" href="mailto:ilengames.dev@gmail.com?subject=Business%20%2F%20Press"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M8 7V5h8v2M3 12h18"/></svg></span><span><b><span data-l="tr">İş birlikleri ve basın</span><span data-l="en">Business and press</span></b><small><span data-l="tr">Yayıncılık, ortaklık ve röportaj talepleri</span><span data-l="en">Publishing, partnerships and interviews</span></small></span><span class="arr">›</span></a>
+        <a class="rv d2" href="legal/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span><span><b><span data-l="tr">Gizlilik ve yasal</span><span data-l="en">Privacy and legal</span></b><small><span data-l="tr">4 oyunun gizlilik politikaları tek sayfada</span><span data-l="en">All four games’ privacy policies in one place</span></small></span><span class="arr">›</span></a>
+        <a class="rv d3" href="medya/ilen-games-press-kit.zip" download><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span><span><b><span data-l="tr">Basın kiti</span><span data-l="en">Press kit</span></b><small><span data-l="tr">Logolar, oyun ikonları ve görselleri (ZIP)</span><span data-l="en">Logos, game icons and key art (ZIP)</span></small></span><span class="arr">›</span></a>
       </div>
     </div>
 
@@ -734,17 +757,21 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
 </main>
 
 <footer>
-  <div class="wrap">
-    <span class="fbrand"><img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"><span>© 2026 İlen Games · İstanbul</span></span>
-    <nav>
-      <a href="privacy/"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
-      <a href="cargo-empire/">Cargo Empire</a>
-      <a href="mozaika/">Mozaika</a>
-      <a href="cag-kirigi/">Riftlords</a>
-      <a href="harf-carsisi/">Harf Çarşısı</a>
-      <a href="mailto:ilengames.dev@gmail.com"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a>
-      <a href="#top"><span data-l="tr">Başa dön ↑</span><span data-l="en">Back to top ↑</span></a>
-    </nav>
+  <div class="wrap fcols">
+    <div class="fb">
+      <img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301" loading="lazy">
+      <p><span data-l="tr">İstanbul’dan dünyaya bağımsız oyun stüdyosu.</span><span data-l="en">An independent game studio from Istanbul, made for the world.</span></p>
+    </div>
+    <nav aria-label="Oyunlar / Games"><h4><span data-l="tr">Oyunlar</span><span data-l="en">Games</span></h4>
+      <a href="cargo-empire/">Cargo Empire</a><a href="mozaika/">Mozaika</a><a href="cag-kirigi/">Riftlords</a><a href="harf-carsisi/">Harf Çarşısı</a></nav>
+    <nav aria-label="Şirket / Company"><h4><span data-l="tr">Şirket</span><span data-l="en">Company</span></h4>
+      <a href="#studyo"><span data-l="tr">Hakkımızda</span><span data-l="en">About us</span></a><a href="#yaklasim"><span data-l="tr">Yaklaşımımız</span><span data-l="en">Our approach</span></a><a href="medya/ilen-games-press-kit.zip" download><span data-l="tr">Basın kiti</span><span data-l="en">Press kit</span></a><a href="mailto:ilengames.dev@gmail.com"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a></nav>
+    <nav aria-label="Yasal / Legal"><h4><span data-l="tr">Yasal</span><span data-l="en">Legal</span></h4>
+      <a href="legal/"><span data-l="tr">Gizlilik merkezi</span><span data-l="en">Privacy center</span></a><a href="privacy/"><span data-l="tr">Cargo Empire gizlilik</span><span data-l="en">Cargo Empire privacy</span></a><a href="mozaika/privacy/"><span data-l="tr">Mozaika gizlilik</span><span data-l="en">Mozaika privacy</span></a><a href="cag-kirigi/privacy/"><span data-l="tr">Riftlords gizlilik</span><span data-l="en">Riftlords privacy</span></a><a href="harf-carsisi/privacy/"><span data-l="tr">Harf Çarşısı gizlilik</span><span data-l="en">Harf Çarşısı privacy</span></a></nav>
+  </div>
+  <div class="wrap fbot">
+    <span>© 2026 İlen Games. <span data-l="tr">Tüm hakları saklıdır.</span><span data-l="en">All rights reserved.</span> · <span data-l="tr">İstanbul, Türkiye</span><span data-l="en">Istanbul, Türkiye</span></span>
+    <a href="#top"><span data-l="tr">Başa dön ↑</span><span data-l="en">Back to top ↑</span></a>
   </div>
 </footer>
 
