@@ -152,7 +152,8 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .sbtitle{margin:10px 0 4px;line-height:0;filter:drop-shadow(0 8px 26px rgba(0,0,0,.6))}.sbtitle img{width:min(100%,440px);height:auto}
 .sbtag{display:block;font:700 15px var(--font);letter-spacing:.32em;text-transform:uppercase;color:#f3dfa8}
 .s-sb .btn.pri{background:linear-gradient(180deg,#f2c86a,#d99a2b 55%,#a8621a);color:#2a1300;box-shadow:0 10px 30px -8px rgba(226,150,40,.6),inset 0 -3px 0 rgba(0,0,0,.18)}
-@media (max-width:900px){.s-sb .rbg{background-position:78% 30%}.s-sb::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(18,10,11,.82) 45%,rgba(18,10,11,.35) 100%)}.sbtitle img{margin:auto}}
+.sbph{display:none}
+@media (max-width:900px){.sbph{display:block}.sbph .p1{left:8%}.sbph .p2{left:auto;right:8%;top:4%;transform:rotate(5deg)}.s-sb .rbg{background-position:78% 30%}.s-sb::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(18,10,11,.82) 45%,rgba(18,10,11,.35) 100%)}.sbtitle img{margin:auto}}
 .pfc[style*="e2b34f"] .btn.pri{background:linear-gradient(180deg,#f2c86a,#d99a2b 55%,#a8621a);color:#2a1300}
 .st.gold{background:#a8621a}
 @media (max-width:900px) and (min-width:521px){html .switch .sw small[data-l]{display:none!important}.sw span{min-width:0}.sw b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}}
@@ -678,6 +679,10 @@ footer .fbot{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-bet
         <span class="chip"><span data-l="tr">14 kahraman · 3 perde</span><span data-l="en">14 heroes · 3 acts</span></span>
         <span class="chip"><span data-l="tr">Bilgisayar ve telefon</span><span data-l="en">Desktop and phone</span></span>
       </div>
+    </div>
+    <div class="phones sbph" aria-hidden="true">
+      <div class="phone p1"><img src="img/seven-banners/p-menu.jpg" alt="" width="540" height="960" loading="lazy"></div>
+      <div class="phone p2"><img src="img/seven-banners/p-fight.jpg" alt="" width="540" height="960" loading="lazy"></div>
     </div>
   </div>
  </div>
