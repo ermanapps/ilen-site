@@ -1,7 +1,7 @@
 // Çevrimdışı oynama (yalnızca web sürümü). Her istek önce ağdan denenir; ağ yoksa ya da 4 sn'de yanıt
 // gelmezse önbellekteki kopya verilir. İlk açılışta oyunun tüm dosyaları arka planda önbelleğe alınır.
 // Yayın betiği (web/stamp-sw.mjs) ad, sürüm ve dosya listesini doldurur; her yayın yeni önbellek demektir.
-const C = 'ilen-mozaika-202612120631', FILES = ["./","manifest.webmanifest"];
+const C = 'ilen-mozaika-202612120912', FILES = ["./","manifest.webmanifest"];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(C).then((x) => x.addAll(FILES)).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
   .then((ks) => Promise.all(ks.filter((k) => k.startsWith('ilen-mozaika-') && k !== C).map((k) => caches.delete(k))))
