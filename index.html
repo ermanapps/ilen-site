@@ -951,7 +951,7 @@ footer .fbot{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-bet
 
   // paralaks: açılış sahnesi kaydırırken derinlik kazanır
   var scn = document.querySelector('.scene svg'), phs = document.querySelector('.phones');
-  if (scn && !reduce) addEventListener('scroll', function(){ var y = scrollY; if (y > innerHeight * 1.2) return; scn.style.transform = 'translateY(' + (y * .35).toFixed(1) + 'px) scale(' + (1 + y / 6000).toFixed(4) + ')'; if (phs) phs.style.transform = 'translateY(' + (-y * .12).toFixed(1) + 'px)'; }, {passive: true});
+  if (scn && !reduce) addEventListener('scroll', function(){ var y = scrollY; if (y > innerHeight * 1.2) return; scn.style.transform = 'translateY(' + (y * .35).toFixed(1) + 'px) scale(' + (1 + y / 6000).toFixed(4) + ')'; if (phs && innerWidth > 900) phs.style.transform = 'translateY(' + (-y * .12).toFixed(1) + 'px)'; }, {passive: true});
   // galeri
   var tr = document.getElementById('track');
   if (tr) (function(){

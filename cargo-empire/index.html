@@ -722,10 +722,10 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
           <span><small data-l="tr">Ücretsiz · Hemen</small><small data-l="en">Free · Instantly</small><b data-l="tr">Tarayıcıda oyna</b><b data-l="en">Play in browser</b></span>
         </a>
-        <span class="btn ghost" style="cursor:default">
+        <a class="btn ghost" href="../test/">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .4.4.6.7.4l10.6-9.4a.5.5 0 0 0 0-.8L4.7 2.2c-.3-.2-.7 0-.7.4Zm12.8 7.1 2.9 1.7c.4.2.4.8 0 1.1l-2.9 1.7-2.6-2.3 2.6-2.2Z"/></svg>
-          <span><small data-l="tr">Yakında</small><small data-l="en">Coming soon</small><b>Google Play</b></span>
-        </span>
+          <span><small>Google Play</small><b data-l="tr">Testçi ol</b><b data-l="en">Join the test</b></span>
+        </a>
         <span class="btn ghost" style="cursor:default">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3.1.7 2-1.1 2.8-2.3c.9-1.3 1.2-2.5 1.2-2.6 0 0-2.4-.9-2.4-3.7ZM14.2 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3Z"/></svg>
           <span><small data-l="tr">Sonra</small><small data-l="en">Later</small><b>App Store</b></span>
@@ -873,7 +873,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
 
   // paralaks: açılış sahnesi kaydırırken derinlik kazanır
   var scn = document.querySelector('.scene svg'), phs = document.querySelector('.phones');
-  if (scn && !reduce) addEventListener('scroll', function(){ var y = scrollY; if (y > innerHeight * 1.2) return; scn.style.transform = 'translateY(' + (y * .35).toFixed(1) + 'px) scale(' + (1 + y / 6000).toFixed(4) + ')'; if (phs) phs.style.transform = 'translateY(' + (-y * .12).toFixed(1) + 'px)'; }, {passive: true});
+  if (scn && !reduce) addEventListener('scroll', function(){ var y = scrollY; if (y > innerHeight * 1.2) return; scn.style.transform = 'translateY(' + (y * .35).toFixed(1) + 'px) scale(' + (1 + y / 6000).toFixed(4) + ')'; if (phs && innerWidth > 900) phs.style.transform = 'translateY(' + (-y * .12).toFixed(1) + 'px)'; }, {passive: true});
   // galeri
   var tr = document.getElementById('track');
   function step(d){ var w = tr.querySelector('img').getBoundingClientRect().width + 18; tr.scrollBy({left: d * w, behavior: reduce ? 'auto' : 'smooth'}); }
