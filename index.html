@@ -23,9 +23,10 @@
 {"@type":"Organization","@id":"https://ilengames.com/#org","name":"İlen Games","url":"https://ilengames.com/","logo":"https://ilengames.com/img/ilen-games-logo.png","email":"ilengames.dev@gmail.com","address":{"@type":"PostalAddress","addressLocality":"İstanbul","addressCountry":"TR"}},
 {"@type":"VideoGame","name":"Cargo Empire","url":"https://ilengames.com/cargo-empire/","image":"https://ilengames.com/img/cargo-empire.jpg","description":"Start with a single van and connect the continents. Build your own logistics empire with trucks, ships, trains and planes.","genre":["Simulation","Strategy","Tycoon"],"gamePlatform":["Android","iOS"],"applicationCategory":"Game","operatingSystem":"Android, iOS","inLanguage":["tr","en","de","fr","es","it","nl","pl"],"publisher":{"@id":"https://ilengames.com/#org"},"author":{"@id":"https://ilengames.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"trailer":{"@type":"VideoObject","name":"Cargo Empire trailer","description":"30-second trailer of Cargo Empire","thumbnailUrl":"https://ilengames.com/video/cargo-empire-trailer.jpg","contentUrl":"https://ilengames.com/video/cargo-empire-trailer.mp4","uploadDate":"2026-12-01","duration":"PT30S"}},
 {"@type":"VideoGame","name":"Mozaika","url":"https://ilengames.com/mozaika/","image":"https://ilengames.com/img/mozaika/og.jpg","description":"An original block puzzle inspired by Turkish tiles.","genre":["Puzzle"],"gamePlatform":["Android","iOS","Web browser"],"applicationCategory":"Game","publisher":{"@id":"https://ilengames.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
-{"@type":"VideoGame","name":"Riftlords: Ages at War","alternateName":"Riftlords: Çağ Kırığı","url":"https://ilengames.com/cag-kirigi/","image":"https://ilengames.com/img/cag-kirigi/og.jpg","description":"A fast cross-era card battle game: Stone Age, Middle Ages, Future and Aliens clash in 3-minute 1v1 matches with a trophy league and a collection of mercenary and spell cards.","genre":["Strategy"],"gamePlatform":["Android","iOS","Web browser"],"applicationCategory":"Game","publisher":{"@id":"https://ilengames.com/#org"}},
+{"@type":"VideoGame","name":"Riftlords: Ages at War","alternateName":"Riftlords: Çağ Kırığı","url":"https://ilengames.com/cag-kirigi/","image":"https://ilengames.com/img/cag-kirigi/og.jpg","description":"A fast cross-era card battle game: Stone Age, Middle Ages, Future and Aliens clash in 3-minute 1v1 matches with a trophy league and a collection of mercenary and spell cards.","genre":["Strategy"],"gamePlatform":["Android","iOS","Web browser"],"applicationCategory":"Game","publisher":{"@type":"Organization","name":"İlen Games"}},
 {"@type":"VideoGame","name":"Harf Çarşısı","url":"https://ilengames.com/harf-carsisi/","image":"https://ilengames.com/img/harf-carsisi/og.jpg","description":"An original Turkish word game built around suffixes: build words, extend your rival's word with a suffix tile and take over their tiles.","genre":["Word","Board"],"gamePlatform":["Android","iOS","Web browser"],"applicationCategory":"Game","inLanguage":"tr","publisher":{"@id":"https://ilengames.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
-{"@type":"VideoGame","name":"Seven Banners","alternateName":"Yedi Sancak","url":"https://ilengames.com/seven-banners/","image":"https://ilengames.com/img/seven-banners/og.jpg","description":"An isometric action RPG with seven banners and fourteen heroes from history. Fight the risen dead through a three-act campaign, collect loot and descend into the Endless Deep.","genre":["Action RPG"],"gamePlatform":["Web browser"],"applicationCategory":"Game","publisher":{"@type":"Organization","name":"İlen Games"}}
+{"@type":"VideoGame","name":"Seven Banners","alternateName":"Yedi Sancak","url":"https://ilengames.com/seven-banners/","image":"https://ilengames.com/img/seven-banners/og.jpg","description":"An isometric action RPG with seven banners and fourteen heroes from history. Fight the risen dead through a three-act campaign, collect loot and descend into the Endless Deep.","genre":["Action RPG"],"gamePlatform":["Web browser"],"applicationCategory":"Game","publisher":{"@type":"Organization","name":"İlen Games"}},
+{"@type":"VideoGame","name":"Stackfort","alternateName":"Stackfort: Village Defense","url":"https://ilengames.com/stackfort/","image":"https://ilengames.com/img/stackfort/og.jpg","description":"A casual village-defense game: chop trees, stack the logs on your back, build towers, a gold mine, a market and barracks, and hold your village against skeleton raids at dusk.","genre":["Casual","Tower defense"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","publisher":{"@type":"Organization","name":"İlen Games"}}
 ]}
 </script>
 
@@ -106,6 +107,7 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .hero.paused .sw.on i{animation-play-state:paused}
 @keyframes swbar{to{width:100%}}
 .swlbl{align-self:center;margin-right:6px;font:700 11px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);writing-mode:vertical-rl;transform:rotate(180deg)}
+@media (min-width:901px){.sw{flex:1 1 0;min-width:0;gap:10px;padding:10px 10px 10px 10px}.sw img{width:42px;height:42px}.sw>span{min-width:0}.sw b{font-size:17px;line-height:1.05}.sw small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:900px){.switch{top:88px;bottom:auto}.switch .wrap{justify-content:center}.swlbl{display:none}.slide{padding:170px 0 40px;align-items:start}}
 @media (max-width:520px){.sw span{min-width:0}.sw b{overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:440px){.switch .sw{justify-content:center;padding:7px}.switch .sw>span{display:none}.switch .sw img{width:40px;height:40px}}
@@ -154,6 +156,13 @@ html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!impor
 .s-sb .btn.pri{background:linear-gradient(180deg,#f2c86a,#d99a2b 55%,#a8621a);color:#2a1300;box-shadow:0 10px 30px -8px rgba(226,150,40,.6),inset 0 -3px 0 rgba(0,0,0,.18)}
 .sbph{display:none}
 @media (max-width:900px){.s-sb .sbph{display:block;height:380px}.s-sb .rbg{background-position:78% 30%}.s-sb::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(18,10,11,.82) 45%,rgba(18,10,11,.35) 100%)}.sbtitle img{margin:auto}}
+.s-sf{--acc:#f2c14e;--acc2:#4aa3ff;background:#0b1710}
+.s-sf .rbg{position:absolute;inset:0;z-index:-2;background:url(img/stackfort/hero.jpg) 64% 50%/cover;animation:kb 30s ease-in-out infinite alternate}
+.s-sf::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,20,12,.92) 0%,rgba(8,20,12,.6) 40%,rgba(8,20,12,0) 66%),linear-gradient(0deg,var(--bg) 0%,transparent 24%)}
+.sftag{display:block;font:700 15px var(--font);letter-spacing:.32em;text-transform:uppercase;color:#ffe7a8}
+.s-sf .btn.pri{background:linear-gradient(180deg,#ffd86a,#f2b62e 55%,#c97f12);color:#2a1700;box-shadow:0 10px 30px -8px rgba(242,182,46,.6),inset 0 -3px 0 rgba(0,0,0,.18)}
+.sfph{display:none}
+@media (max-width:900px){.s-sf .sfph{display:block;height:380px}.s-sf .rbg{background-position:62% 40%}.s-sf::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(8,20,12,.8) 45%,rgba(8,20,12,.3) 100%)}}
 .pfc[style*="e2b34f"] .btn.pri{background:linear-gradient(180deg,#f2c86a,#d99a2b 55%,#a8621a);color:#2a1300}
 .st.gold{background:#a8621a}
 @media (max-width:900px) and (min-width:521px){html .switch .sw small[data-l]{display:none!important}.sw span{min-width:0}.sw b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}}
@@ -687,14 +696,44 @@ footer .fbot{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-bet
     </div>
   </div>
  </div>
+ <div class="slide s-sf" data-game="stackfort" aria-label="Stackfort">
+  <div class="rbg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="presents"><img src="img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"><span data-l="tr">sunar</span><span data-l="en">presents</span></div>
+      <h2 class="sbtitle"><img src="img/stackfort/logo.webp" alt="Stackfort" width="1338" height="394" loading="lazy"></h2>
+      <div class="sftag"><span data-l="tr">Yığ · Kur · Savun</span><span data-l="en">Stack · Build · Defend</span></div>
+      <p class="lead" data-l="tr" style="margin-top:16px">Ağaç kes, odunları sırtında kule gibi yığ, kesik çizgili karelere taşı. Kuleler, maden, pazar ve kışla bir bir yükselsin; akşam iskeletler ormandan çıktığında köyünü Dönen Balta ile savun.</p>
+      <p class="lead" data-l="en" style="margin-top:16px">Chop trees, stack the logs on your back like a tower and carry them to the dashed squares. Raise towers, a mine, a market and barracks, then defend your village with the Whirling Axe when the skeletons march out at dusk.</p>
+      <div class="ctas">
+        <a class="btn pri" href="stackfort/oyna/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <span><small data-l="tr">Ücretsiz · indirmeden</small><small data-l="en">Free · no download</small><b data-l="tr">Tarayıcıda oyna</b><b data-l="en">Play in browser</b></span>
+        </a>
+        <a class="btn ghost" href="stackfort/"><span data-l="tr">Oyunu keşfet ›</span><span data-l="en">Discover the game ›</span></a>
+      </div>
+      <div class="chips">
+        <span class="chip"><span data-l="tr">Yeni</span><span data-l="en">New</span></span>
+        <span class="chip"><span data-l="tr">13 yapı · ★5 yükseltme</span><span data-l="en">13 buildings · ★5 upgrades</span></span>
+        <span class="chip"><span data-l="tr">Bilgisayar ve telefon</span><span data-l="en">Desktop and phone</span></span>
+      </div>
+    </div>
+    <div class="phones sfph" aria-hidden="true">
+      <div class="phone p1"><img src="img/stackfort/p-carry.jpg" alt="" width="540" height="960" loading="lazy"></div>
+      <div class="phone p2"><img src="img/stackfort/p-menu.jpg" alt="" width="540" height="960" loading="lazy"></div>
+      <div class="phone p3"><img src="img/stackfort/p-fight.jpg" alt="" width="540" height="960" loading="lazy"></div>
+    </div>
+  </div>
+ </div>
   <div class="switch">
     <div class="wrap" role="tablist">
       <span class="swlbl"><span data-l="tr">Oyunlar</span><span data-l="en">Games</span></span>
-      <button class="sw on" role="tab" aria-selected="true" data-go="0" style="--sa:#ffb627"><img src="img/cargo-empire-icon.png" alt="" width="46" height="46"><span><b>Cargo Empire</b><small data-l="tr">Tycoon · Strateji</small><small data-l="en">Tycoon · Strategy</small></span><i></i></button>
+      <button class="sw on" role="tab" aria-selected="true" data-go="0" style="--sa:#ffb627"><img src="img/cargo-empire-icon.png" alt="" width="46" height="46"><span><b>Cargo Empire</b><small data-l="tr">Tycoon</small><small data-l="en">Tycoon</small></span><i></i></button>
       <button class="sw" role="tab" aria-selected="false" data-go="1" style="--sa:#ffd36b"><img src="img/mozaika/icon-192.png" alt="" width="46" height="46"><span><b>Mozaika</b><small data-l="tr">Bulmaca</small><small data-l="en">Puzzle</small></span><i></i></button>
       <button class="sw" role="tab" aria-selected="false" data-go="2" style="--sa:#a07bff"><img src="img/cag-kirigi/icon-192.png" alt="" width="46" height="46"><span><b>Riftlords</b><small data-l="tr">Strateji</small><small data-l="en">Strategy</small></span><i></i></button>
-      <button class="sw" role="tab" aria-selected="false" data-go="3" style="--sa:#ff5fa2"><img src="img/harf-carsisi/icon-192.png" alt="" width="46" height="46"><span><b>Harf Çarşısı</b><small data-l="tr">Kelime · Yeni</small><small data-l="en">Word · New</small></span><i></i></button>
-      <button class="sw" role="tab" aria-selected="false" data-go="4" style="--sa:#e2b34f"><img src="img/seven-banners/icon-192.png" alt="" width="46" height="46"><span><b>Seven Banners</b><small data-l="tr">Aksiyon RPG · Yeni</small><small data-l="en">Action RPG · New</small></span><i></i></button>
+      <button class="sw" role="tab" aria-selected="false" data-go="3" style="--sa:#ff5fa2"><img src="img/harf-carsisi/icon-192.png" alt="" width="46" height="46"><span><b>Harf Çarşısı</b><small data-l="tr">Kelime</small><small data-l="en">Word</small></span><i></i></button>
+      <button class="sw" role="tab" aria-selected="false" data-go="4" style="--sa:#e2b34f"><img src="img/seven-banners/icon-192.png" alt="" width="46" height="46"><span><b>Seven Banners</b><small data-l="tr">Aksiyon RPG</small><small data-l="en">Action RPG</small></span><i></i></button>
+      <button class="sw" role="tab" aria-selected="false" data-go="5" style="--sa:#f2c14e"><img src="img/stackfort/icon-192.png" alt="" width="46" height="46"><span><b>Stackfort</b><small data-l="tr">Savunma · Yeni</small><small data-l="en">Defense · New</small></span><i></i></button>
     </div>
   </div>
 </section>
@@ -768,6 +807,18 @@ footer .fbot{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-bet
           <div class="plat">Web · <span data-l="tr">bilgisayar ve telefon</span><span data-l="en">desktop &amp; phone</span></div>
         </div>
       </article>
+      <article class="pfc wide rv" style="--ga:#f2c14e;--g1:#0f2a18">
+        <a class="pfb" href="stackfort/" aria-label="Stackfort"><img src="img/stackfort/card.jpg" alt="Stackfort" width="1024" height="500" loading="lazy"><span class="st gold"><span data-l="tr">Yeni · Tarayıcıda oynanabilir</span><span data-l="en">New · Playable in browser</span></span></a>
+        <div class="pfi">
+          <img class="ic" src="img/stackfort/icon-512.png" alt="" width="512" height="512" loading="lazy">
+          <div class="gt"><span data-l="tr">Rahat oyun · Köy savunması</span><span data-l="en">Casual · Village defense</span></div>
+          <h3>Stackfort</h3>
+          <p><span data-l="tr">Ağaç kes, odunu sırtında yığ, köyünü kur: kuleler, altın madeni, pazar, kışla ve kale surları. Akşam gelen iskelet akınlarını kulelerle ve Dönen Balta ile durdur.</span><span data-l="en">Chop trees, stack logs on your back and build your village: towers, a gold mine, a market, barracks and castle walls. Hold off the skeleton raids at dusk with your towers and the Whirling Axe.</span></p>
+          <ul class="facts"><li><b>13</b><span data-l="tr">yapı</span><span data-l="en">buildings</span></li><li><b>★5</b><span data-l="tr">yükseltme</span><span data-l="en">upgrades</span></li><li><b>∞</b><span data-l="tr">dalga</span><span data-l="en">waves</span></li></ul>
+          <div class="pfa"><a class="btn pri" href="stackfort/oyna/"><span data-l="tr">Hemen oyna</span><span data-l="en">Play now</span></a><a class="btn ghost" href="stackfort/"><span data-l="tr">Oyunu incele</span><span data-l="en">Explore</span></a></div>
+          <div class="plat">Web · <span data-l="tr">bilgisayar ve telefon</span><span data-l="en">desktop &amp; phone</span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -823,7 +874,7 @@ footer .fbot{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-bet
       <p><span data-l="tr">İstanbul’dan dünyaya bağımsız oyun stüdyosu.</span><span data-l="en">An independent game studio from Istanbul, made for the world.</span></p>
     </div>
     <nav aria-label="Oyunlar / Games"><h4><span data-l="tr">Oyunlar</span><span data-l="en">Games</span></h4>
-      <a href="cargo-empire/">Cargo Empire</a><a href="mozaika/">Mozaika</a><a href="cag-kirigi/">Riftlords</a><a href="harf-carsisi/">Harf Çarşısı</a><a href="seven-banners/">Seven Banners</a></nav>
+      <a href="cargo-empire/">Cargo Empire</a><a href="mozaika/">Mozaika</a><a href="cag-kirigi/">Riftlords</a><a href="harf-carsisi/">Harf Çarşısı</a><a href="seven-banners/">Seven Banners</a><a href="stackfort/">Stackfort</a></nav>
     <nav aria-label="Şirket / Company"><h4><span data-l="tr">Şirket</span><span data-l="en">Company</span></h4>
       <a href="#studyo"><span data-l="tr">Hakkımızda</span><span data-l="en">About us</span></a><a href="#yaklasim"><span data-l="tr">Yaklaşımımız</span><span data-l="en">Our approach</span></a><a href="medya/ilen-games-press-kit.zip" download><span data-l="tr">Basın kiti</span><span data-l="en">Press kit</span></a><a href="mailto:ilengames.dev@gmail.com"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a></nav>
     <nav aria-label="Yasal / Legal"><h4><span data-l="tr">Yasal</span><span data-l="en">Legal</span></h4>
@@ -942,7 +993,7 @@ footer .fbot{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-bet
     hero.addEventListener('mouseleave',arm);
     var sx=null; hero.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
     hero.addEventListener('touchend',function(e){ if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>60){ hero.classList.add('paused'); go(cur+(dx<0?1:-1)); clearTimeout(t); } },{passive:true});
-    if(/[?#&]mozaika/.test(location.href)) go(1); else if(/[?#&]cag-kirigi/.test(location.href)) go(2); else if(/[?#&]harf-carsisi/.test(location.href)) go(3); else if(/[?#&]seven-banners/.test(location.href)) go(4); else arm();
+    if(/[?#&]mozaika/.test(location.href)) go(1); else if(/[?#&]cag-kirigi/.test(location.href)) go(2); else if(/[?#&]harf-carsisi/.test(location.href)) go(3); else if(/[?#&]seven-banners/.test(location.href)) go(4); else if(/[?#&]stackfort/.test(location.href)) go(5); else arm();
   })();
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; e.target.classList.add('in'); e.target.querySelectorAll('[data-count]').forEach(count); io.unobserve(e.target); }); }, {threshold: .15});
