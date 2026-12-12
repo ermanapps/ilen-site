@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testçi ol — İlen Games</title>
+<meta name="description" content="İlen Games oyunlarını herkesten önce oyna: Cargo Empire Android kapalı testine katıl, geri bildirimin oyunu şekillendirsin.">
+<meta name="theme-color" content="#0b1520">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ilengames.com/test/">
+<meta property="og:title" content="Testçi ol · İlen Games">
+<meta property="og:description" content="Cargo Empire Android kapalı testine katıl, oyunu herkesten önce oyna.">
+<meta property="og:image" content="https://ilengames.com/img/cargo-empire.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="İlen Games">
+<link rel="icon" href="../favicon.png">
+<link rel="canonical" href="https://ilengames.com/test/">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Saira Stencil One';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/saira-stencil-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Saira Stencil One';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/saira-stencil-one-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#0b1520;--panel:#122232;--panel2:#16293b;--fg:#eaf2f9;--muted:#9fb4c6;--dim:#6f8597;--acc:#ffb627;--acc2:#ff8a00;--go:#3ddc97;--line:#22394d;--r:20px;
+--font:'Barlow',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--head:'Barlow Condensed','Barlow',sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,rgba(255,182,39,.10),transparent 60%),var(--bg);color:var(--fg);font:17px/1.6 var(--font);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+[data-l]{display:none!important}
+html[lang="tr"] [data-l="tr"],html[lang="en"] [data-l="en"]{display:revert!important}
+h1,h2,h3{line-height:1.04;margin:0;font-family:var(--head);font-weight:800;text-transform:uppercase}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:76px}
+.nav .logo img{height:46px;width:auto}
+.nav .back{margin-left:auto;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:10px}
+.nav .back:hover{color:var(--fg);background:rgba(255,255,255,.06)}
+.lang{display:flex;gap:4px}
+.lang button{min-width:40px;height:36px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;font:700 13px var(--font);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#2a1800}
+.hero{padding:40px 0 24px}
+.hero h1{font-size:clamp(44px,9vw,84px);margin:10px 0 14px}
+.hero h1 span{color:var(--acc)}
+.lead{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:640px;margin:0}
+.game{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:start;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-top:28px}
+.game>img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+.game h2{font-size:clamp(30px,5vw,40px)}
+.game .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(61,220,151,.14);color:var(--go);margin:6px 0 10px}
+.game .tag.soon{background:rgba(255,255,255,.08);color:var(--muted)}
+.game p{margin:0 0 6px;color:var(--muted)}
+html[lang="tr"] .game .btn [data-l="tr"],html[lang="en"] .game .btn [data-l="en"]{display:inline!important}
+html[lang="tr"] .game .btn [data-l="en"],html[lang="en"] .game .btn [data-l="tr"]{display:none!important}
+.steps{list-style:none;counter-reset:s;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 60px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:13px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#2a1800;font:800 18px var(--head)}
+html[lang="tr"] .steps [data-l="tr"],html[lang="en"] .steps [data-l="en"]{display:block!important}
+.steps b{color:var(--fg);margin-bottom:2px}
+.steps .act{margin-top:10px}
+.steps .act .btn[data-l]{display:inline-flex!important}
+html[lang="tr"] .steps .act .btn[data-l="en"],html[lang="en"] .steps .act .btn[data-l="tr"]{display:none!important}
+.steps span{color:var(--muted);font-size:15px}
+.steps .btn span{color:inherit;font-size:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 22px;border-radius:14px;font:700 17px var(--font);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(180deg,#ffd15c,var(--acc) 50%,var(--acc2));color:#2a1800;box-shadow:0 10px 30px -8px rgba(255,160,20,.5)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.btn svg{width:20px;height:20px;flex:none}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px}
+.why div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:18px}
+.why h3{font-size:22px;margin-bottom:6px;color:var(--acc)}
+.why p{margin:0;color:var(--muted);font-size:15px}
+.faq{margin-top:40px}
+.faq h2{font-size:clamp(28px,4.5vw,38px);margin-bottom:12px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;list-style-position:outside}
+details p{color:var(--muted);margin:8px 0 0}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a{color:var(--muted);text-decoration:none}
+@media (max-width:560px){.game{grid-template-columns:minmax(0,1fr);padding:18px}.game>img{width:72px;height:72px;border-radius:16px}.nav .back{display:none}.lang{margin-left:auto}.btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="../" aria-label="İlen Games"><img src="../img/ilen-logo-white.png" alt="İlen Games" width="560" height="301"></a>
+  <a class="back" href="../"><span data-l="tr">← Ana sayfa</span><span data-l="en">← Home</span></a>
+  <div class="lang" role="group" aria-label="Language"><button data-set="tr">TR</button><button data-set="en">EN</button></div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span data-l="tr">Kapalı test</span><span data-l="en">Closed test</span></div>
+    <h1><span data-l="tr">Testçi <span>ol</span></span><span data-l="en">Become a <span>tester</span></span></h1>
+    <p class="lead" data-l="tr">Oyunlarımızı mağazaya çıkmadan önce sen oyna. Bulduğun her hata, söylediğin her fikir oyunun son hâlini şekillendirir. Ücretsizdir, istediğin zaman ayrılabilirsin.</p>
+    <p class="lead" data-l="en">Play our games before they hit the store. Every bug you find and every idea you share shapes the final game. It is free and you can leave any time.</p>
+  </section>
+
+  <article class="game" id="cargo-empire">
+    <img src="../img/cargo-empire-icon.png" alt="" width="96" height="96">
+    <div>
+      <h2 lang="en">Cargo Empire</h2>
+      <span class="tag"><span data-l="tr">Android · Testçi alıyoruz</span><span data-l="en">Android · Recruiting testers</span></span>
+      <p data-l="tr">Tek bir panelvanla başla; kamyon, gemi, tren ve uçakla dünya çapında bir lojistik imparatorluğu kur. 8 dil, çevrimdışı kazanç, büyük ihaleler.</p>
+      <p data-l="en">Start with a single van and build a worldwide logistics empire with trucks, ships, trains and planes. 8 languages, offline earnings, big tenders.</p>
+      <ol class="steps">
+        <li><b data-l="tr">Gmail adresini gönder</b><b data-l="en">Send us your Gmail address</b>
+          <span data-l="tr">Google Play'de kullandığın Google hesabının adresini e-postayla bize yaz. Adresini sadece test listesine eklemek için kullanırız.</span>
+          <span data-l="en">Email us the address of the Google account you use on Google Play. We only use it to add you to the tester list.</span>
+          <div class="act">          <a class="btn pri" data-l="tr" href="mailto:ilengames.dev@gmail.com?subject=Cargo%20Empire%20test%C3%A7i%20olmak%20istiyorum&body=Merhaba%2C%20Cargo%20Empire%20kapal%C4%B1%20testine%20kat%C4%B1lmak%20istiyorum.%20Google%20Play%20hesab%C4%B1mda%20kulland%C4%B1%C4%9F%C4%B1m%20Gmail%20adresi%3A%20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Testçi olmak istiyorum</a>
+          <a class="btn pri" data-l="en" href="mailto:ilengames.dev@gmail.com?subject=Cargo%20Empire%20tester%20sign-up&body=Hi%2C%20I%27d%20like%20to%20join%20the%20Cargo%20Empire%20closed%20test.%20The%20Gmail%20address%20I%20use%20on%20Google%20Play%3A%20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>I want to test</a></div></li>
+        <li><b data-l="tr">Onay e-postasını bekle</b><b data-l="en">Wait for our confirmation</b>
+          <span data-l="tr">Seni listeye ekleyince kısa bir yanıt göndeririz (genelde 1 gün içinde).</span>
+          <span data-l="en">Once you are on the list we send a short reply (usually within a day).</span></li>
+        <li><b data-l="tr">Testçi olmayı kabul et</b><b data-l="en">Accept the test invitation</b>
+          <span data-l="tr">Aynı Google hesabıyla aşağıdaki bağlantıyı aç ve "Test kullanıcısı ol" düğmesine dokun.</span>
+          <span data-l="en">Open the link below with the same Google account and tap "Become a tester".</span>
+          <div class="act"><a class="btn ghost" href="https://play.google.com/apps/testing/com.ilengames.cargoempire" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .4.4.6.7.4l10.6-9.4a.5.5 0 0 0 0-.8L4.7 2.2c-.3-.2-.7 0-.7.4Zm12.8 7.1 2.9 1.7c.4.2.4.8 0 1.1l-2.9 1.7-2.6-2.3 2.6-2.2Z"/></svg><span data-l="tr">Google Play test bağlantısı</span><span data-l="en">Google Play test link</span></a></div></li>
+        <li><b data-l="tr">Oyunu indir ve 14 gün yanında tut</b><b data-l="en">Install and keep it for 14 days</b>
+          <span data-l="tr">Google, oyunun yayına çıkması için testçilerin oyunu en az 14 gün yüklü tutmasını istiyor. Arada bir açıp oynaman bize çok yardımcı olur.</span>
+          <span data-l="en">Google requires testers to keep the game installed for at least 14 days before it can launch. Opening it now and then helps us a lot.</span></li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="game" id="mozaika">
+    <img src="../img/mozaika/icon-192.png" alt="" width="96" height="96">
+    <div>
+      <h2 lang="en">Mozaika</h2>
+      <span class="tag soon"><span data-l="tr">Android · Yakında</span><span data-l="en">Android · Coming soon</span></span>
+      <p data-l="tr">Türk çinilerinden ilham alan blok bulmaca. Kapalı testi çok yakında açıyoruz; Cargo Empire için yazarken Mozaika'yı da istediğini belirtirsen seni ilk sıraya ekleriz.</p>
+      <p data-l="en">A block puzzle inspired by Turkish tiles. Its closed test opens very soon; mention Mozaika in your email and we will put you first in line.</p>
+    </div>
+  </article>
+
+  <section class="why">
+    <div><h3 data-l="tr">Herkesten önce</h3><h3 data-l="en">Before everyone</h3><p data-l="tr">Yeni özellikleri ilk sen görürsün.</p><p data-l="en">You see new features first.</p></div>
+    <div><h3 data-l="tr">Sesin duyulur</h3><h3 data-l="en">You are heard</h3><p data-l="tr">Küçük bir stüdyoyuz; her e-postayı okuruz.</p><p data-l="en">We are a small studio; we read every email.</p></div>
+    <div><h3 data-l="tr">Tamamen ücretsiz</h3><h3 data-l="en">Completely free</h3><p data-l="tr">Test sürümünde reklamlar deneme reklamıdır.</p><p data-l="en">Ads in the test build are test ads only.</p></div>
+  </section>
+
+  <section class="faq">
+    <h2><span data-l="tr">Sık sorulanlar</span><span data-l="en">FAQ</span></h2>
+    <details><summary><span data-l="tr">iPhone'da test edebilir miyim?</span><span data-l="en">Can I test on iPhone?</span></summary><p data-l="tr">Şimdilik test yalnızca Android'de. Beklerken oyunu <a href="../oyna/">tarayıcıda oynayabilirsin</a>.</p><p data-l="en">For now the test is Android only. Meanwhile you can <a href="../oyna/">play it in your browser</a>.</p></details>
+    <details><summary><span data-l="tr">Bağlantı "uygulama bulunamadı" diyor</span><span data-l="en">The link says "app not found"</span></summary><p data-l="tr">Henüz listeye eklenmemiş olabilirsin ya da Play'de farklı bir Google hesabı açık olabilir. Onay e-postamızı bekle ve doğru hesabı seçtiğinden emin ol.</p><p data-l="en">You may not be on the list yet, or a different Google account is active in Play. Wait for our confirmation and make sure the right account is selected.</p></details>
+    <details><summary><span data-l="tr">İlerlemem yayında silinir mi?</span><span data-l="en">Will my progress be wiped at launch?</span></summary><p data-l="tr">Hayır. Test sürümünden yayın sürümüne geçince kayıt telefonunda kalır.</p><p data-l="en">No. Your save stays on your phone when the test build updates to the release.</p></details>
+    <details><summary><span data-l="tr">Testten nasıl ayrılırım?</span><span data-l="en">How do I leave the test?</span></summary><p data-l="tr">Test bağlantısını açıp "Programdan ayrıl" demen yeterli. İstersen adresini listeden silmemiz için bize yaz.</p><p data-l="en">Open the test link and tap "Leave the program". Email us if you want your address removed from the list.</p></details>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 İlen Games · İstanbul</span>
+  <nav>
+    <a href="../privacy/"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
+    <a href="../cargo-empire/">Cargo Empire</a>
+    <a href="../mozaika/">Mozaika</a>
+    <a href="mailto:ilengames.dev@gmail.com"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a>
+  </nav>
+</div></footer>
+<script>
+(function(){
+  var saved; try { saved = localStorage.getItem('ilen-site-lang'); } catch (e) {}
+  var lang = saved || ((navigator.language || 'en').slice(0, 2) === 'tr' ? 'tr' : 'en');
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.title = l === 'tr' ? 'Testçi ol — İlen Games' : 'Become a tester — İlen Games';
+    document.querySelectorAll('[data-set]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === l); });
+    try { localStorage.setItem('ilen-site-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('[data-set]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
