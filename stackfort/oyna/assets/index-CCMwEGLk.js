@@ -4102,7 +4102,7 @@ uniform float uT;`).replace("#include <begin_vertex>",`#include <begin_vertex>
 #hHint{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center;display:none;font:900 16px system-ui;text-shadow:0 2px 4px rgba(0,0,0,.5);white-space:nowrap}
 #hHint .fg{width:70px;height:70px;margin:0 auto 6px;position:relative}#hHint .fg i{position:absolute;left:24px;top:24px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.35);animation:drag 1.6s ease-in-out infinite}
 @keyframes drag{0%{transform:translate(-20px,10px)}50%{transform:translate(20px,-14px)}100%{transform:translate(-20px,10px)}}
-#hHint small{display:block;font:700 12px system-ui;opacity:.85;margin-top:2px}
+#hHint small{display:block;font:700 12px system-ui;opacity:.85;margin-top:2px}@media (hover:none) and (pointer:coarse){#hHint small{display:none}}
 #hCall.pulse{animation:cp .8s infinite}@keyframes cp{50%{transform:scale(1.08);box-shadow:0 3px 0 #5a120a,0 0 0 6px rgba(255,120,90,.35)}}
 #hQ b:has(#hEra:not(:empty)){display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}#hQ #hEra{display:inline-block;margin:-2px -4px 0 10px;padding:2px 8px;border-radius:9px;background:rgba(154,216,255,.18);border:1px solid rgba(154,216,255,.5);font:inherit;color:#bfe6ff;letter-spacing:.06em;text-shadow:none;pointer-events:auto;cursor:pointer}#hQ #hEra:empty{display:none}#hQ #hEra::after{content:' ›'}
 .era{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%) scale(.6);opacity:0;text-align:center;pointer-events:none;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .35s;width:min(92vw,440px)}
