@@ -1,7 +1,7 @@
 // Çevrimdışı oynama (yalnızca web sürümü). Her istek önce ağdan denenir; ağ yoksa ya da 4 sn'de yanıt
 // gelmezse önbellekteki kopya verilir. İlk açılışta oyunun tüm dosyaları arka planda önbelleğe alınır.
 // Yayın betiği (web/stamp-sw.mjs) ad, sürüm ve dosya listesini doldurur; her yayın yeni önbellek demektir.
-const C = 'ilen-harf-202612221707', FILES = ["./","manifest.webmanifest","fonts/Alegreya-latin-c01893.woff2","fonts/Alegreya-latin-ext-ded4e4.woff2","fonts/Inter-latin-1795f6.woff2","fonts/Inter-latin-ext-cd91c1.woff2","fonts/fonts.css"];
+const C = 'ilen-harf-202612250717', FILES = ["./","manifest.webmanifest","fonts/Alegreya-latin-c01893.woff2","fonts/Alegreya-latin-ext-ded4e4.woff2","fonts/Inter-latin-1795f6.woff2","fonts/Inter-latin-ext-cd91c1.woff2","fonts/fonts.css"];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(C).then((x) => x.addAll(FILES)).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
   .then((ks) => Promise.all(ks.filter((k) => k.startsWith('ilen-harf-') && k !== C).map((k) => caches.delete(k))))
