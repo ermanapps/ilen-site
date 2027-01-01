@@ -4134,9 +4134,9 @@ body.lefty #hAb{right:auto;left:16px}body.lefty #hAb2{right:auto;left:22px}
 .pnl h2{margin:0 0 14px;text-align:center;font:900 26px Georgia,serif;color:#fff2c8;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 .opt{display:flex;align-items:center;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.12);font:800 16px system-ui}
 .tg{width:58px;height:32px;border-radius:20px;background:rgba(0,0,0,.35);position:relative;border:0;cursor:pointer;transition:background .2s}
-.tg::after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tg::before{content:'';position:absolute;inset:-8px -6px}.tg::after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
 .tg.on{background:#4ccf5a}.tg.on::after{left:30px}
-.seg{display:flex;background:rgba(0,0,0,.3);border-radius:12px;padding:3px}.seg button{border:0;background:none;color:#fff;font:800 13px system-ui;padding:7px 9px;border-radius:9px;cursor:pointer}.seg button.on{background:#ffc83a;color:#4a2a00}
+.seg{display:flex;background:rgba(0,0,0,.3);border-radius:12px;padding:3px}.seg button{border:0;background:none;color:#fff;font:800 13px system-ui;padding:11px 9px;border-radius:9px;cursor:pointer}.seg button.on{background:#ffc83a;color:#4a2a00}
 .how{display:grid;gap:10px}.how div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:10px}
 .how i{flex:0 0 46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:900 24px system-ui;font-style:normal}
 .how b{display:block;font:900 15px system-ui}.how span{font:600 13px/1.35 system-ui;opacity:.9}
